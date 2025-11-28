@@ -1,9 +1,13 @@
 import { Typography, Avatar, Grid } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
+import { useTranslation } from "react-i18next";
+
 
 function PageHeader() {
+  const { t } = useTranslation();
+
   const user = {
-    name: 'Catherine Pike',
+    name: t("welcome") as any,
     avatar: '/static/images/avatars/1.jpg'
   };
   const theme = useTheme();
@@ -24,10 +28,10 @@ function PageHeader() {
       </Grid>
       <Grid item>
         <Typography variant="h3" component="h3" gutterBottom>
-          Welcome, {user.name}!
+           {user.name}!
         </Typography>
         <Typography variant="subtitle2">
-          Today is a good day to start trading crypto assets!
+          {t("title") as any}
         </Typography>
       </Grid>
     </Grid>

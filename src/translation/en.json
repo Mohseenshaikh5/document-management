@@ -1,0 +1,14 @@
+{
+  "Sign_in":"Sign in",
+  "signTitle":"Fill in the fields below to sign into your account.",
+  "welcome": "Welcome, Catherine Pike!",
+  "title": "Today is a good day to start trading crypto assets!",
+  "logout": "Logout",
+  "forgetPassword":"Lost password",
+  "forgetPasswordCaption":"Lost password?",
+  "forgetEmailCaption":"Enter your email and we will send reset instructions.",
+  "reset_PassWord":"Reset PassWord",
+  "passWord":"Password",
+  "email_address":"Email Address"
+
+}

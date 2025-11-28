@@ -4,38 +4,34 @@ import { RouteObject } from 'react-router';
 
 import SidebarLayout from 'src/layouts/SidebarLayout';
 import BaseLayout from 'src/layouts/BaseLayout';
+import ProtectedRoute from './utils/protectRout';
 
 import SuspenseLoader from 'src/components/SuspenseLoader';
 
 const Loader = (Component) => (props) =>
-  (
-    <Suspense fallback={<SuspenseLoader />}>
-      <Component {...props} />
-    </Suspense>
-  );
+(
+  <Suspense fallback={<SuspenseLoader />}>
+    <Component {...props} />
+  </Suspense>
+);
 
 // Pages
 
-const Overview = Loader(lazy(() => import('src/content/overview')));
+
+// Auth
+const LoginAuth = Loader(
+  lazy(() => import('src/content/pages/auth/loginAuth'))
+);
+const ForgotPassword = Loader(
+  lazy(()=>import('src/content/pages/auth/forgetPassword'))
+)
 
 // Dashboards
 
 const Crypto = Loader(lazy(() => import('src/content/dashboards/Crypto')));
 
-// Applications
 
-const Messenger = Loader(
-  lazy(() => import('src/content/applications/Messenger'))
-);
-const Transactions = Loader(
-  lazy(() => import('src/content/applications/Transactions'))
-);
-const UserProfile = Loader(
-  lazy(() => import('src/content/applications/Users/profile'))
-);
-const UserSettings = Loader(
-  lazy(() => import('src/content/applications/Users/settings'))
-);
+
 
 // Components
 
@@ -78,12 +74,26 @@ const StatusMaintenance = Loader(
 
 const routes: RouteObject[] = [
   {
+    path: '/account',
+      element: <BaseLayout />,
+    children: [
+      {
+        path: 'login',
+        element: <LoginAuth />
+      },
+         {
+        path: 'forgotPassword',
+        element: <ForgotPassword />
+      },
+    ]
+  },
+  {
     path: '',
     element: <BaseLayout />,
     children: [
       {
         path: '/',
-        element: <Overview />
+        element: <LoginAuth />
       },
       {
         path: 'overview',
@@ -122,7 +132,11 @@ const routes: RouteObject[] = [
   },
   {
     path: 'dashboards',
-    element: <SidebarLayout />,
+    element: (
+      <ProtectedRoute>
+    <SidebarLayout />
+    </ProtectedRoute>
+    ),
     children: [
       {
         path: '',
@@ -132,10 +146,7 @@ const routes: RouteObject[] = [
         path: 'crypto',
         element: <Crypto />
       },
-      {
-        path: 'messenger',
-        element: <Messenger />
-      }
+
     ]
   },
   {
@@ -146,10 +157,7 @@ const routes: RouteObject[] = [
         path: '',
         element: <Navigate to="transactions" replace />
       },
-      {
-        path: 'transactions',
-        element: <Transactions />
-      },
+
       {
         path: 'profile',
         children: [
@@ -157,14 +165,7 @@ const routes: RouteObject[] = [
             path: '',
             element: <Navigate to="details" replace />
           },
-          {
-            path: 'details',
-            element: <UserProfile />
-          },
-          {
-            path: 'settings',
-            element: <UserSettings />
-          }
+ 
         ]
       }
     ]
