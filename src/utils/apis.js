@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const baseUrl = "https://legal-api.faimsoft.com/";
+const baseUrl = "https://api.safe-drop.com/";
 
 
 

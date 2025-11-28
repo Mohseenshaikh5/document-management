@@ -30,10 +30,11 @@ const ForgotPassword = () => {
       <Card
         sx={{
           width: 450,
+
           p: 5,
           borderRadius: 1,
-          boxShadow: theme.shadows[3],
-          backgroundColor: theme.palette.background.paper
+          // boxShadow: theme.shadows[3],
+          // backgroundColor: theme.palette.background.paper
         }}
       >
         <Typography variant="h3"
@@ -53,8 +54,8 @@ const ForgotPassword = () => {
           initialValues={{ email: "" }}
           validationSchema={Yup.object({
             email: Yup.string()
-              .email("Invalid Email")
-              .required("Email required"),
+              .email(t("invalid_Email"))
+              .required(t("email_required")),
           })}
           onSubmit={(values) => {
             console.log("Password reset email:", values);

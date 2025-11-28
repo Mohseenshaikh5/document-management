@@ -1,14 +1,30 @@
 {
   "Sign_in":"Sign in",
   "signTitle":"Fill in the fields below to sign into your account.",
+  "signUpTitle":"Fill in the fields below to sign up into your new account.",
+  "creatAccount":"have an account? ",
   "welcome": "Welcome, Catherine Pike!",
   "title": "Today is a good day to start trading crypto assets!",
   "logout": "Logout",
   "forgetPassword":"Lost password",
   "forgetPasswordCaption":"Lost password?",
   "forgetEmailCaption":"Enter your email and we will send reset instructions.",
-  "reset_PassWord":"Reset PassWord",
+  "reset_PassWord":"Reset Password",
   "passWord":"Password",
-  "email_address":"Email Address"
+  "email_address":"Email Address",
+  "email_required":"Email is required",
+  "password_required":"Password is required",
+  "invalid_Email":"Invalid Email",
+  "Sign_up":"Sign up",
+  "signIn_Account":"Already have an account? ",
+  "first_name":"first name",
+  "last_name":"last name",
+  "mobile":"mobile",
+  "firstName_required":"first name is required",
+  "lastName_required":"last name is required",
+  "mobileNo":"mobile number is required"
+
+
+  
 
 }

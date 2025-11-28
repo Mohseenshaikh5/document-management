@@ -22,6 +22,10 @@ const Loader = (Component) => (props) =>
 const LoginAuth = Loader(
   lazy(() => import('src/content/pages/auth/loginAuth'))
 );
+
+const SignUpAuth = Loader(
+  lazy(()=> import('src/content/pages/auth/signUp'))
+)
 const ForgotPassword = Loader(
   lazy(()=>import('src/content/pages/auth/forgetPassword'))
 )
@@ -30,10 +34,6 @@ const ForgotPassword = Loader(
 
 const Crypto = Loader(lazy(() => import('src/content/dashboards/Crypto')));
 
-
-
-
-// Components
 
 
 
@@ -60,6 +60,10 @@ const routes: RouteObject[] = [
       {
         path: 'login',
         element: <LoginAuth />
+      },
+         {
+        path: 'signUp',
+        element: <SignUpAuth />
       },
          {
         path: 'forgotPassword',

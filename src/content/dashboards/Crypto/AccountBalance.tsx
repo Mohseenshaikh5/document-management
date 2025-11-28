@@ -18,6 +18,9 @@ import TrendingUp from '@mui/icons-material/TrendingUp';
 import Text from 'src/components/Text';
 import Chart from 'react-apexcharts';
 import type { ApexOptions } from 'apexcharts';
+import { useSSR } from 'react-i18next';
+import { useState } from 'react';
+import CommonDialog from '../../../utils/commenModel';
 
 const AvatarSuccess = styled(Avatar)(
   ({ theme }) => `
@@ -57,6 +60,8 @@ const ListItemAvatarWrapper = styled(ListItemAvatar)(
 
 function AccountBalance() {
   const theme = useTheme();
+
+  const [open,setOpen] = useState(false);
 
   const chartOptions: ApexOptions = {
     chart: {
@@ -128,6 +133,7 @@ function AccountBalance() {
   const chartSeries = [10, 20, 25, 45];
 
   return (
+    <>
     <Card>
       <Grid spacing={0} container>
         <Grid item xs={12} md={6}>
@@ -181,7 +187,7 @@ function AccountBalance() {
                 </Button>
               </Grid>
               <Grid sm item>
-                <Button fullWidth variant="contained">
+                <Button fullWidth variant="contained" onClick={()=>setOpen(true)}>
                   Receive
                 </Button>
               </Grid>
@@ -329,6 +335,20 @@ function AccountBalance() {
         </Grid>
       </Grid>
     </Card>
+
+       <CommonDialog
+        open={open}
+        title="Delete Item?"
+        content="Are you sure you want to delete this item?"
+        onClose={() => setOpen(false)}
+        onConfirm={() => {
+          console.log("Item deleted");
+          setOpen(false);
+        }}
+        confirmText="Delete"
+        cancelText="Cancel"
+      />
+    </>
   );
 }
 

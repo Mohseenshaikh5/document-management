@@ -7,6 +7,10 @@ import {
   Link,
   Grid
 } from "@mui/material";
+import IconButton from "@mui/material/IconButton";
+import InputAdornment from "@mui/material/InputAdornment";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { Helmet } from "react-helmet-async";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -18,6 +22,7 @@ import { useLoginMutation } from "src/reduxServer/services/auth/auth";
 import { loginSuccess } from "src/reduxServer/slices/userSlice";
 import { useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 
 
 
@@ -28,10 +33,6 @@ interface LoginForm {
   password: string;
 }
 
-const schema = Yup.object({
-  username: Yup.string().email("Invalid username").required("username is required"),
-  password: Yup.string().required("Password is required"),
-}).required();
 
 const LoginAuth = () => {
 
@@ -42,6 +43,16 @@ const LoginAuth = () => {
 
 
   const [loginuser, { isLoading, error }] = useLoginMutation();
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleTogglePassword = () => {
+    setShowPassword((prev) => !prev);
+  };
+
+  const schema = Yup.object({
+    username: Yup.string().email(t("invalid_Email")).required(t("email_required")),
+    password: Yup.string().required(t("password_required")),
+  }).required();
 
 
   const {
@@ -99,8 +110,8 @@ const LoginAuth = () => {
             maxWidth: 500,
             p: 5,
             borderRadius: 1,
-            boxShadow: theme.shadows[3],
-            backgroundColor: theme.palette.background.paper
+            // boxShadow: theme.shadows[3],
+            // backgroundColor: theme.palette.background.paper
           }}
         >
           {/* Heading */}
@@ -122,6 +133,7 @@ const LoginAuth = () => {
             <TextField
               fullWidth
               label={t("email_address")}
+              type="email"
               variant="outlined"
               {...register("username")}
               error={Boolean(errors.username)}
@@ -138,7 +150,7 @@ const LoginAuth = () => {
             <TextField
               fullWidth
               label={t("passWord")}
-              type="password"
+              type={showPassword ? "text" : "password"}
               variant="outlined"
               {...register("password")}
               error={Boolean(errors.password)}
@@ -148,6 +160,15 @@ const LoginAuth = () => {
                 "& .MuiInputBase-root": {
                   backgroundColor: theme.palette.background.default
                 }
+              }}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton onClick={handleTogglePassword} edge="end">
+                      {showPassword ? <VisibilityOff /> : <Visibility />}
+                    </IconButton>
+                  </InputAdornment>
+                )
               }}
             />
 
@@ -186,6 +207,17 @@ const LoginAuth = () => {
               {isLoading ? `${t("Sign_in")}...` : t("Sign_in")}
             </Button>
           </form>
+          <Box mt={2}
+            textAlign={{ xs: "center", sm: "center" }}
+
+          >
+            <Typography variant="h5">
+              {t("creatAccount")}
+              <Link
+                href="/account/signUp" underline="always"
+                sx={{ color: theme.palette.primary.main }}>{t("Sign_up")}</Link>
+            </Typography>
+          </Box>
         </Card>
       </Box>
     </>
