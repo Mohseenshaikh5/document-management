@@ -1,6 +1,17 @@
 {
   "compilerOptions": {
     "baseUrl": ".",
+    "paths": {
+      "@components/*": ["src/components/*"],
+      "@content/*": ["src/content/*"],
+      "@layouts/*": ["src/layouts/*"],
+      "@contexts/*": ["src/contexts/*"],
+      "@models/*": ["src/models/*"],
+      "@reduxServer/*": ["src/reduxServer/*"],
+      "@theme/*": ["src/theme/*"],
+      "@translation/*": ["src/translation/*"],
+      "@utils/*": ["src/utils/*"]
+    },
     "target": "es6",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,

@@ -19,7 +19,8 @@ function PageHeader() {
           sx={{
             mr: 2,
             width: theme.spacing(8),
-            height: theme.spacing(8)
+            height: theme.spacing(8),
+            ml:2
           }}
           variant="rounded"
           alt={user.name}
