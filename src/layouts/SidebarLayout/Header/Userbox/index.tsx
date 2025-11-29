@@ -23,6 +23,8 @@ import AccountBoxTwoToneIcon from '@mui/icons-material/AccountBoxTwoTone';
 import LockOpenTwoToneIcon from '@mui/icons-material/LockOpenTwoTone';
 import AccountTreeTwoToneIcon from '@mui/icons-material/AccountTreeTwoTone';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch } from "react-redux";
+import { logout } from "../../../../reduxServer/slices/userSlice";
 
 const UserBoxButton = styled(Button)(
   ({ theme }) => `
@@ -69,6 +71,8 @@ function HeaderUserbox() {
 
   const ref = useRef<any>(null);
   const [isOpen, setOpen] = useState<boolean>(false);
+    const dispatch = useDispatch();
+
 
   const handleOpen = (): void => {
     setOpen(true);
@@ -78,9 +82,10 @@ function HeaderUserbox() {
     setOpen(false);
   };
 
-  const onLogOut = ()=>{
-navigete("/")
-  }
+    const handleLogout = () => {
+    dispatch(logout());
+    navigete("/")
+  };
 
   return (
     <>
@@ -141,7 +146,7 @@ navigete("/")
         </List>
         <Divider />
         <Box sx={{ m: 1 }}>
-          <Button color="primary" fullWidth onClick={onLogOut}>
+          <Button color="primary" fullWidth onClick={handleLogout}>
             <LockOpenTwoToneIcon sx={{ mr: 1 }} />
             Sign out
           </Button>
