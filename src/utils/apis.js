@@ -1,12 +1,13 @@
 import axios from "axios";
 
-const baseUrl = "https://api.safe-drop.com/";
+// const baseUrl = "http://localhost:8000/";
+const baseUrl = "https://legal-api.faimsoft.com/";
 
 
 
 const apiUrl = {
   baseUrl: `${baseUrl}`,
-  login: `${baseUrl}en/account/sign-in/`,
+  login: `${baseUrl}auth/sign-in/`,
  
 };
 
