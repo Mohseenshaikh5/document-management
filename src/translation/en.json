@@ -3,7 +3,7 @@
   "signTitle":"Fill in the fields below to sign into your account.",
   "signUpTitle":"Fill in the fields below to sign up into your new account.",
   "creatAccount":"have an account? ",
-  "welcome": "Welcome, Catherine Pike!",
+  "welcome": "Welcome,",
   "title": "Today is a good day to start trading crypto assets!",
   "logout": "Logout",
   "forgetPassword":"Lost password",
@@ -23,8 +23,5 @@
   "firstName_required":"first name is required",
   "lastName_required":"last name is required",
   "mobileNo":"mobile number is required"
-
-
-  
 
 }

@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { apiUrl, baseUrl } from "../../../utils/apis";
 
-export const loginAuth  = createApi({
+export const loginAuth = createApi({
   reducerPath: "authApi",
   baseQuery: fetchBaseQuery({
     baseUrl,
@@ -16,10 +16,19 @@ export const loginAuth  = createApi({
       }),
       invalidatesTags: ["Auth"],
     }),
+
+    signUp: builder.mutation({
+      query: (bodyData) => ({
+        url: apiUrl.signUp,
+        method: "POST",
+        body: bodyData,
+      }),
+    }),
   }),
 });
 
-export const { useLoginMutation } = loginAuth
+export const { useLoginMutation, useSignUpMutation } = loginAuth;
+
 
 
 

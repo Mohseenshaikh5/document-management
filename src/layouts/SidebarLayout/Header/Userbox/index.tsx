@@ -25,6 +25,7 @@ import AccountTreeTwoToneIcon from '@mui/icons-material/AccountTreeTwoTone';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from "react-redux";
 import { logout } from "../../../../reduxServer/slices/userSlice";
+import { getUserBasicDetails } from '../../../../utils/session';
 
 const UserBoxButton = styled(Button)(
   ({ theme }) => `
@@ -63,10 +64,12 @@ const UserBoxDescription = styled(Typography)(
 
 function HeaderUserbox() {
   const navigete = useNavigate()
+  const userProfile = getUserBasicDetails()
+
   const user = {
-    name: 'Catherine Pike',
-    avatar: '/static/images/avatars/1.jpg',
-    jobtitle: 'Project Manager'
+    name: `${userProfile?.first_name} ${userProfile?.last_name}`,
+    avatar: userProfile.mobile,
+    jobtitle: userProfile.mobile
   };
 
   const ref = useRef<any>(null);

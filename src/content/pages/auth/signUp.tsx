@@ -5,12 +5,17 @@ import {
     TextField,
     Button,
     Link,
-    Grid
+    Grid,
+    Stack,
+    FormControlLabel,
+    Radio, 
+    RadioGroup, 
 } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import { Controller } from "react-hook-form";
 import { Helmet } from "react-helmet-async";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -18,11 +23,10 @@ import * as Yup from "yup";
 import { showToast } from "src/utils/toastfy";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "@mui/material";
-import { useLoginMutation } from "src/reduxServer/services/auth/auth";
-import { loginSuccess } from "src/reduxServer/slices/userSlice";
 import { useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
+import { useSignUpMutation } from "src/reduxServer/services/auth/auth";
 
 
 
@@ -35,6 +39,9 @@ interface LoginForm {
     email: string;
     gender: string;
     password: string;
+    female: string;
+    male: string
+
 }
 
 
@@ -46,7 +53,7 @@ const SignUpAuth = () => {
     const { t } = useTranslation()
 
 
-    const [loginuser, { isLoading, error }] = useLoginMutation();
+    const [signUpUser, { isLoading, error }] = useSignUpMutation();
     const [showPassword, setShowPassword] = useState(false);
 
     const handleTogglePassword = () => {
@@ -56,9 +63,9 @@ const SignUpAuth = () => {
     const schema = Yup.object({
         first_name: Yup.string().required(t("firstName_required")),
         last_name: Yup.string().required(t("lastName_required")),
-        mobile: Yup.string().required(t("mobileNo")),
+        mobile: Yup.string().required(t("mobileNo_required")),
         email: Yup.string().email(t("invalid_Email")).required(t("email_required")),
-        gender: Yup.string().required(t("email_required")),
+        gender: Yup.string().required(t("gender required")),
         password: Yup.string().required(t("password_required")),
     }).required();
 
@@ -66,7 +73,8 @@ const SignUpAuth = () => {
     const {
         register,
         handleSubmit,
-        formState: { errors }
+        formState: { errors },
+        control,
     } = useForm<LoginForm>({
         resolver: yupResolver(schema) as any
     });
@@ -75,30 +83,33 @@ const SignUpAuth = () => {
     const onSubmit = async (data: LoginForm) => {
         const payload = {
             first_name: data.first_name,
+            last_name:data.last_name,
+            mobile:data.mobile,
+            email:data.email,
             password: data.password,
-            app: "admin",
+            gender:data.gender
+            
         };
 
         try {
-            const res: any = await loginuser(payload).unwrap();
+            const res: any = await signUpUser(payload).unwrap();
 
             if (res.code === 200) {
-                dispatch(loginSuccess({ user: res.user, token: res?.data?.access }));
 
-                showToast("success", "Login Successfully");
-                navigate("/dashboards/crypto");
+                showToast("success",res.msg || "Account created successfully");
+                navigate("/account/login");
             } else {
-                showToast("error", res.message || "Login failed");
+                showToast("error", res.msg || "SignUp failed");
             }
         } catch (err: any) {
-            showToast("error", err?.data?.message || "Invalid credentials");
+            showToast("error", err?.data?.msg || " Invalid Details");
         }
     };
 
     return (
         <>
             <Helmet>
-                <title>Login - Auth</title>
+                <title>SignUp - Auth</title>
             </Helmet>
 
             <Box
@@ -152,7 +163,7 @@ const SignUpAuth = () => {
                             }}
                         />
 
-                                <TextField
+                        <TextField
                             fullWidth
                             label={t("last_name")}
                             type="text"
@@ -168,9 +179,9 @@ const SignUpAuth = () => {
                             }}
                         />
 
-                        
-                    
-                              <TextField
+
+
+                        <TextField
                             fullWidth
                             label={t("email_address")}
                             type="email"
@@ -186,7 +197,7 @@ const SignUpAuth = () => {
                             }}
                         />
 
-                                    <TextField
+                        <TextField
                             fullWidth
                             label={t("mobile")}
                             type="text"
@@ -228,8 +239,35 @@ const SignUpAuth = () => {
                             }}
                         />
 
-                    
+                        <Stack spacing={2}>
+                            <label>Gender</label>
 
+                            <Controller
+                                name="gender"
+                                control={control}
+                                rules={{ required: "Gender is required" }}
+                                render={({ field }) => (
+                                    <RadioGroup {...field} row>
+                                        <FormControlLabel
+                                            value="M"
+                                            control={<Radio />}
+                                            label="Male"
+                                        />
+                                        <FormControlLabel
+                                            value="F"
+                                            control={<Radio />}
+                                            label="Female"
+                                        />
+                                    </RadioGroup>
+                                )}
+                            />
+
+                            {errors.gender && (
+                                <Typography color="error">
+                                    {errors.gender.message}
+                                </Typography>
+                            )}
+                        </Stack>
 
                         <Button
                             fullWidth
@@ -248,26 +286,26 @@ const SignUpAuth = () => {
                             {isLoading ? `${t("Sign_up")}...` : t("Sign_up")}
                         </Button>
                     </form>
-                        <Grid container alignItems="center" sx={{ mt: 1, mb: 3 }}>
-                            <Grid item xs={12} sm={7}>
+                    <Grid container alignItems="center" sx={{ mt: 1, mb: 3 }}>
+                        <Grid item xs={12} sm={7}>
 
-                            </Grid>
+                        </Grid>
 
-                            <Grid
-                                item
-                                xs={12}
-                                // lg={5}
-                                textAlign={{ xs: "center", sm: "center" }}
-                            >
-                                <Typography variant="h5">
-                                    {t("signIn_Account")} 
+                        <Grid
+                            item
+                            xs={12}
+                            // lg={5}
+                            textAlign={{ xs: "center", sm: "center" }}
+                        >
+                            <Typography variant="h5">
+                                {t("signIn_Account")}
 
                                 <Link
                                     href="/account/login" underline="always"
                                     sx={{ color: theme.palette.primary.main }}>{t("Sign_in")}</Link>
-                                    </Typography>
-                            </Grid>
+                            </Typography>
                         </Grid>
+                    </Grid>
                 </Card>
             </Box>
         </>

@@ -23,6 +23,7 @@ import { loginSuccess } from "src/reduxServer/slices/userSlice";
 import { useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
+import { setAccessTkenSession, setAccountSession } from "../../../utils/session";
 
 
 
@@ -68,14 +69,13 @@ const LoginAuth = () => {
     const payload = {
       username: data.username,
       password: data.password,
-      app: "admin",
     };
 
     try {
       const res: any = await loginuser(payload).unwrap();
 
       if (res.code === 200) {
-        dispatch(loginSuccess({ user: res.user, token: res?.data?.access }));
+        dispatch(loginSuccess({ user: setAccountSession(res), token: setAccessTkenSession(res?.data?.access) }));
 
         showToast("success", "Login Successfully");
         navigate("/dashboards/crypto");
@@ -110,8 +110,6 @@ const LoginAuth = () => {
             maxWidth: 500,
             p: 5,
             borderRadius: 1,
-            // boxShadow: theme.shadows[3],
-            // backgroundColor: theme.palette.background.paper
           }}
         >
           {/* Heading */}

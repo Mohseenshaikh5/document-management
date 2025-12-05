@@ -1,6 +1,5 @@
 import axios from "axios";
 
-// const baseUrl = "http://localhost:8000/";
 const baseUrl = "https://legal-api.faimsoft.com/";
 
 
@@ -8,6 +7,7 @@ const baseUrl = "https://legal-api.faimsoft.com/";
 const apiUrl = {
   baseUrl: `${baseUrl}`,
   login: `${baseUrl}auth/sign-in/`,
+  signUp:`${baseUrl}auth/sign-up/`,
  
 };
 
@@ -437,9 +437,9 @@ export function apiCallSecureGetWithBody(api, data, response, onError) {
     .get(api, {
       headers: {
         Authorization: `Bearer ${accessToken}`,
-        "Content-Type": "application/json", // Set content type for the body
+        "Content-Type": "application/json", 
       },
-      data: data, // Attach data to the request body
+      data: data, 
     })
     .then((res) => {
       console.log("result", res.data);

@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { setLanguageKey } from "../../utils/session";
 
-const savedLanguage = localStorage.getItem("appLanguage") || "en";
+const savedLanguage = sessionStorage.getItem("appLanguage") || "en";
 
 const languageSlice = createSlice({
   name: "language",
@@ -10,7 +11,7 @@ const languageSlice = createSlice({
   reducers: {
     setLanguage: (state, action) => {
       state.lang = action.payload;
-      localStorage.setItem("appLanguage", action.payload);  
+      setLanguageKey(action.payload) 
     }
   }
 });
