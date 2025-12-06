@@ -7,6 +7,7 @@ import BaseLayout from 'src/layouts/BaseLayout';
 import ProtectedRoute from './utils/protectRout';
 
 import SuspenseLoader from 'src/components/SuspenseLoader';
+import FaqsPage from '@content/pages/faqs';
 
 const Loader = (Component) => (props) =>
 (
@@ -30,6 +31,7 @@ const ForgotPassword = Loader(
   lazy(()=>import('src/content/pages/auth/forgetPassword'))
 )
 
+const FaqsPages = Loader( lazy(()=>import('src/content/pages/faqs/index')))
 // Dashboards
 
 const Crypto = Loader(lazy(() => import('src/content/dashboards/Crypto')));
@@ -152,6 +154,21 @@ const routes: RouteObject[] = [
  
         ]
       }
+    ]
+  },
+    {
+    path: 'Frequently-Asked-Questions',
+    element: <SidebarLayout />,
+    children: [
+      {
+        path: '',
+        element: <Navigate to="transactions" replace />
+      },
+
+     {
+      path:"faq",
+      element:<FaqsPages />
+     }
     ]
   },
   {

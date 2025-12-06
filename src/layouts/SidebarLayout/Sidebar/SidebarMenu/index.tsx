@@ -206,7 +206,31 @@ function SidebarMenu() {
             
           </SubMenuWrapper>
         </List>
-
+ <List
+          component="div"
+          subheader={
+            <ListSubheader component="div" disableSticky>
+              FAQ
+            </ListSubheader>
+          }
+        >
+          <SubMenuWrapper>
+            <List component="div">
+              <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/Frequently-Asked-Questions/faq"
+                  // startIcon={<BrightnessLowTwoToneIcon />}
+                >
+                  FAQ
+                </Button>
+              </ListItem>
+            </List>
+            
+          </SubMenuWrapper>
+        </List>
       </MenuWrapper>
     </>
   );

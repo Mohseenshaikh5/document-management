@@ -22,6 +22,8 @@
   "mobile":"mobile",
   "firstName_required":"first name is required",
   "lastName_required":"last name is required",
-  "mobileNo":"mobile number is required"
+  "mobileNo":"mobile number is required",
+  "faq":"FREQUENTLY ASKED QUESTIONS",
+  "addFaq":"Add New FAQ"
 
 }
