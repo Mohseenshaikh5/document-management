@@ -37,7 +37,7 @@ const Accordions: React.FC<Props> = ({ items, onEdit, onDelete }  ) => {
                       <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
 
             <Typography sx={{ fontWeight: "bold" }}>
-              {item.title} / {item.Sub_title}
+              {item.title}  {item.Sub_title}
             </Typography>
                           <Stack direction="row" spacing={1}>
                 {onEdit && (

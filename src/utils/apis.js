@@ -8,7 +8,8 @@ const apiUrl = {
   baseUrl: `${baseUrl}`,
   login: `${baseUrl}auth/sign-in/`,
   signUp:`${baseUrl}auth/sign-up/`,
-  faqUrl:`${baseUrl}core/faqs/`
+  faqUrl:`${baseUrl}core/faqs/`,
+  
  
 };
 

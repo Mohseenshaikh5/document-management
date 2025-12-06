@@ -3,7 +3,7 @@ import { apiUrl, baseUrl } from "../../../utils/apis";
 
 // FAQ Item Type
 export interface FaqItem {
-    id: number;
+    id: number | string;
     question_en: string;
     answer_en: string;
     question_ar: string;
@@ -68,7 +68,7 @@ export const faqApiFetching = createApi({
             }),
             invalidatesTags: ["Faq"],
         }),
-        updateFaq: builder.mutation<FaqItem, { id: number; data: Partial<FaqItem>, }>({
+        updateFaq: builder.mutation<FaqItem, { id: number | string; data: Partial<FaqItem>, }>({
             query: ({ id, data }) => ({
                 url: `${apiUrl.faqUrl}${id}/`,
                 method: "PUT",
