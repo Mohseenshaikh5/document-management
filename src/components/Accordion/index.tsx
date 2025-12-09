@@ -59,7 +59,7 @@ const Accordions: React.FC<Props> = ({ items, onEdit, onDelete }  ) => {
             {/* English Content */}
             <Typography sx={{ mb: 2 }}>{item.content}</Typography>
 
-            <Divider sx={{ my: 2 }} />
+            {/* <Divider sx={{ my: 2 }} /> */}
 
             {/* Arabic Content */}
             <Typography >

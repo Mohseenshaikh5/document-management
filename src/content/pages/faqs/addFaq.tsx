@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -41,8 +41,7 @@ const DialogForm: React.FC<DialogFormProps> = ({
     },
   });
 
-  // Reset form when dialog opens/closes
-  React.useEffect(() => {
+  useEffect(() => {
     reset(initialValues);
   }, [initialValues, reset]);
 
@@ -53,7 +52,6 @@ const DialogForm: React.FC<DialogFormProps> = ({
       <form onSubmit={handleSubmit(onSubmit)}>
         <DialogContent dividers>
           <Grid container spacing={2}>
-            {/* QUESTION EN */}
             <Grid item xs={12}>
               <TextField
                 fullWidth
@@ -64,7 +62,6 @@ const DialogForm: React.FC<DialogFormProps> = ({
               />
             </Grid>
 
-            {/* QUESTION AR */}
             <Grid item xs={12}>
               <TextField
                 fullWidth
@@ -75,7 +72,6 @@ const DialogForm: React.FC<DialogFormProps> = ({
               />
             </Grid>
 
-            {/* ANSWER EN */}
             <Grid item xs={12}>
               <TextField
                 fullWidth
@@ -88,7 +84,6 @@ const DialogForm: React.FC<DialogFormProps> = ({
               />
             </Grid>
 
-            {/* ANSWER AR */}
             <Grid item xs={12}>
               <TextField
                 fullWidth

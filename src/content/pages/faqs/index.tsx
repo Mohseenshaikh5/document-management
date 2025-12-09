@@ -24,7 +24,7 @@ interface FaqFormValues {
 }
 
 const defaultFaqValues: FaqFormValues = {
-  id:"",
+  id: "",
   question_en: "",
   question_ar: "",
   answer_en: "",
@@ -45,59 +45,51 @@ const FaqsPage = () => {
   const [updateFaq] = useUpdateFaqMutation();
   const [deleteFaq] = useDeleteFaqMutation();
 
-//   const faqList =
-//     data?.data?.map((faq) => ({
-//       id: faq.id,
-//       title: faq.question_en,
-//       Sub_title: faq.question_ar,
-//       content: faq.answer_en,
-//       Sub_content: faq.answer_ar,
-//     })) || []
 
-const faqList =
-  data?.data?.flatMap((faq: any) => [
-    {
-      id: faq.id,
-      title: faq.question_en,
-      Sub_title: "",
-      content: faq.answer_en,
-      Sub_content: "",
-      lang: "en",
-      full: faq,        
-    },
-    {
-      id: faq.id,
-      title: faq.question_ar,
-      Sub_title: "",
-      content: faq.answer_ar,
-      Sub_content: "",
-      lang: "ar",
-      full: faq,        
-    }
-  ]) || [];
+  const faqList =
+    data?.data?.flatMap((faq: any) => [
+      {
+        id: faq.id,
+        title: faq.question_en,
+        Sub_title: "",
+        content: faq.answer_en,
+        Sub_content: "",
+        lang: "en",
+        full: faq,
+      },
+      {
+        id: faq.id,
+        title: faq.question_ar,
+        Sub_title: "",
+        content: faq.answer_ar,
+        Sub_content: "",
+        lang: "ar",
+        full: faq,
+      }
+    ]) || [];
 
 
   const resetForm = () => setFaqForm(defaultFaqValues);
 
-const handleEdit = (item: any) => {
-  const f = item.full; // ⭐ Get original full FAQ
+  const handleEdit = (item: any) => {
+    const f = item.full;
 
-  setFaqForm({
-    id: f.id,
-    question_en: f.question_en,
-    question_ar: f.question_ar,
-    answer_en: f.answer_en,
-    answer_ar: f.answer_ar,
-  });
+    setFaqForm({
+      id: f.id,
+      question_en: f.question_en,
+      question_ar: f.question_ar,
+      answer_en: f.answer_en,
+      answer_ar: f.answer_ar,
+    });
 
-  setOpenModel(true);
-};
+    setOpenModel(true);
+  };
   const handleModalClose = () => {
     resetForm();
     setOpenModel(false);
   };
 
-  const handleSubmit = async (form: FaqFormValues) => {
+   const handleSubmit = async (form: FaqFormValues) => {
     try {
       if (faqForm.id) {
         const res = await updateFaq({
@@ -118,8 +110,8 @@ const handleEdit = (item: any) => {
       showToast("error", err?.data?.message || "Something went wrong");
     }
   };
-
   const handleDeleteClick = (item: any) => {
+    console.log("Delete Values>>>>>",item)
     setDeleteTarget({
       id: item.id,
       question_en: item.title,
@@ -151,7 +143,7 @@ const handleEdit = (item: any) => {
       <PageTitleWrapper>
         <PageHeader
           title={t("faq")}
-          buttonLabel={t("addFaq")}
+          buttonLabel={t("addNew")}
           onButtonClick={() => setOpenModel(true)}
         />
       </PageTitleWrapper>
@@ -180,7 +172,7 @@ const handleEdit = (item: any) => {
 
       <DialogForm
         open={openModel}
-        title={faqForm.id ? t("editeFaq") : t("addFaq")}
+        title={faqForm.id ? t("editeFaq") : t("addNew")}
         onClose={handleModalClose}
         onSubmit={handleSubmit}
         initialValues={faqForm}

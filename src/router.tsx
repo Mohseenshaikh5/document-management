@@ -32,6 +32,10 @@ const ForgotPassword = Loader(
 )
 
 const FaqsPages = Loader( lazy(()=>import('src/content/pages/faqs/index')))
+const Specializations = Loader( lazy(()=>import('src/content/pages/specializations/index')))
+const Consultations = Loader( lazy(()=>import('src/content/pages/consultations/index')))
+
+
 // Dashboards
 
 const Crypto = Loader(lazy(() => import('src/content/dashboards/Crypto')));
@@ -157,7 +161,7 @@ const routes: RouteObject[] = [
     ]
   },
     {
-    path: 'Frequently-Asked-Questions',
+    path: 'Page',
     element: <SidebarLayout />,
     children: [
       {
@@ -168,6 +172,14 @@ const routes: RouteObject[] = [
      {
       path:"faq",
       element:<FaqsPages />
+     },
+          {
+      path:"specializations",
+      element:<Specializations />
+     },
+               {
+      path:"consultations",
+      element:<Consultations />
      }
     ]
   },

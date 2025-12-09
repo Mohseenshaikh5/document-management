@@ -33,10 +33,8 @@ export const faqApiFetching = createApi({
         prepareHeaders: (headers) => {
             const token = sessionStorage.getItem("token");
 
-            // Always send JSON header
             headers.set("Content-Type", "application/json");
 
-            // Add Authorization only if token exists
             if (token) {
                 headers.set("Authorization", `Bearer ${token}`);
             }
@@ -48,7 +46,6 @@ export const faqApiFetching = createApi({
     tagTypes: ["Faq"],
 
     endpoints: (builder) => ({
-        // ⭐ GET FAQ LIST
         getFaqList: builder.query<FaqResponse, void>({
             query: () => ({
                 url: apiUrl.faqUrl,
@@ -59,7 +56,6 @@ export const faqApiFetching = createApi({
 
         }),
 
-        // ⭐ SIGN UP API
         postFaq: builder.mutation({
             query: (bodyData: FaqPayload) => ({
                 url: apiUrl.faqUrl,
@@ -86,7 +82,6 @@ export const faqApiFetching = createApi({
     }),
 });
 
-// Auto-generated hooks
 export const { useGetFaqListQuery, usePostFaqMutation, useUpdateFaqMutation,useDeleteFaqMutation } = faqApiFetching;
 
 

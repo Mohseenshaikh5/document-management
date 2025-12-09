@@ -18,9 +18,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
       container
       alignItems="center"
       justifyContent="space-between"
-    //   sx={{ mb: 2 }}
     >
-      {/* LEFT SIDE — Title + Subtitle */}
       <Grid item>
         <Box>
           <Typography variant="h4" fontWeight="bold">
@@ -35,7 +33,6 @@ const PageHeader: React.FC<PageHeaderProps> = ({
         </Box>
       </Grid>
 
-      {/* RIGHT SIDE — Button */}
       <Grid item>
         {buttonLabel && (
           <Button variant="contained" onClick={onButtonClick}>
