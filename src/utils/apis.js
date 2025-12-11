@@ -10,7 +10,7 @@ const apiUrl = {
   signUp:`${baseUrl}auth/sign-up/`,
   faqUrl:`${baseUrl}core/faqs/`,
   specializations:`${baseUrl}core/specializations/`,
-  consultations:`${baseUrl}workflow/consultations`
+  consultations:`${baseUrl}workflow/consultations/`
   
  
 };

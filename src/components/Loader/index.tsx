@@ -6,7 +6,7 @@ interface LoaderProps {
   fullScreen?: boolean;
 }
 
-const Loader: React.FC<LoaderProps> = ({ size = 40, fullScreen = false }) => {
+const Loader: React.FC<LoaderProps> = ({ size = 50, fullScreen = false }) => {
   return (
     <Box
       sx={{
@@ -15,6 +15,7 @@ const Loader: React.FC<LoaderProps> = ({ size = 40, fullScreen = false }) => {
         alignItems: "center",
         width: fullScreen ? "100vw" : "100%",
         height: fullScreen ? "100vh" : "100%",
+        marginTop:25
       }}
     >
       <CircularProgress size={size} />

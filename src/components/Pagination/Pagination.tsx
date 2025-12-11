@@ -1,61 +1,38 @@
 import React from "react";
-import { Box, Pagination, Select, MenuItem, Typography } from "@mui/material";
+import Pagination from "@mui/material/Pagination";
+import Stack from "@mui/material/Stack";
 
-interface ReusablePaginationProps {
-  page: number;
-  limit: number;
-  total: number;
+interface MuiPaginationProps {
+  currentPage: number;
+  totalItems: number;
+  itemsPerPage: number;
   onPageChange: (page: number) => void;
-  onLimitChange?: (limit: number) => void;
-  limitOptions?: number[];
 }
 
-const ReusablePagination: React.FC<ReusablePaginationProps> = ({
-  page,
-  limit,
-  total,
+const Paginations: React.FC<MuiPaginationProps> = ({
+  currentPage,
+  totalItems,
+  itemsPerPage,
   onPageChange,
-  onLimitChange,
-  limitOptions = [5, 10, 20, 50]
 }) => {
-  
-  const totalPages = Math.ceil(total / limit);
+  const totalPages = Math.ceil(totalItems / itemsPerPage);
+
+  if (totalPages <= 1) return null;
 
   return (
-    <Box
-      display="flex"
-      justifyContent="space-between"
-      alignItems="center"
-      mt={2}
-    >
-      {/* Rows Per Page */}
-      {onLimitChange && (
-        <Box display="flex" alignItems="center">
-          <Typography mr={1}>Rows per page:</Typography>
-          <Select
-            size="small"
-            value={limit}
-            onChange={(e) => onLimitChange(Number(e.target.value))}
-          >
-            {limitOptions.map((opt) => (
-              <MenuItem key={opt} value={opt}>
-                {opt}
-              </MenuItem>
-            ))}
-          </Select>
-        </Box>
-      )}
-
-      {/* Pagination */}
+    <Stack spacing={2} alignItems="center" mt={3}>
       <Pagination
         count={totalPages}
-        page={page}
-        onChange={(e, value) => onPageChange(value)}
+        page={currentPage}
+        onChange={(_, page) => onPageChange(page)}
+        variant="outlined"
         color="primary"
         shape="rounded"
+        showFirstButton
+        showLastButton
       />
-    </Box>
+    </Stack>
   );
 };
 
-export default ReusablePagination;
+export default Paginations;

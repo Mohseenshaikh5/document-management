@@ -46,6 +46,11 @@ export interface ConsultationsResponse {
     case: ConsultationsApiItem[];
 }
 
+export interface ConsultationDetailsResponse {
+    success: boolean;
+    consultation: ConsultationsApiItem;
+}
+
 // Payload for Creating New Consultation
 export interface ConsultationsPayload {
     client_id: string;
@@ -104,17 +109,24 @@ export const ConsultationsApiFetching = createApi({
             }),
             invalidatesTags: ["consultations"],
         }),
-        deleteConsultations: builder.mutation<{ success: boolean; message: string }, number>({
+        deleteConsultations: builder.mutation<{ success: boolean; message: string }, string>({
             query: (id) => ({
                 url: `${apiUrl.consultations}${id}/`,
                 method: "DELETE",
             }),
             invalidatesTags: ["consultations"], 
         }),
+      getDetailsConsultations: builder.mutation<ConsultationDetailsResponse, string>({
+    query: (id) => ({
+        url: `${apiUrl.consultations}${id}/`,
+        method: "GET",
+    }),
+}),
+
     }),
 });
 
-export const { useGetConsultationsListQuery,usePostConsultationsMutation,useDeleteConsultationsMutation,useUpdateConsultationsMutation } = ConsultationsApiFetching;
+export const { useGetConsultationsListQuery,usePostConsultationsMutation,useDeleteConsultationsMutation,useUpdateConsultationsMutation,useGetDetailsConsultationsMutation } = ConsultationsApiFetching;
 
 
 

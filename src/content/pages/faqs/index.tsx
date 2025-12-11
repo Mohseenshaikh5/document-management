@@ -159,7 +159,7 @@ const FaqsPage = () => {
           {isLoading ? (
             <Loader size={60} />
           ) : (
-            <Card>
+            <Card sx={{ minHeight: "500px" }}>
               <Accordions
                 items={faqList}
                 onEdit={handleEdit}

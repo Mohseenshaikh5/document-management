@@ -25,15 +25,16 @@ const LoginAuth = Loader(
 );
 
 const SignUpAuth = Loader(
-  lazy(()=> import('src/content/pages/auth/signUp'))
+  lazy(() => import('src/content/pages/auth/signUp'))
 )
 const ForgotPassword = Loader(
-  lazy(()=>import('src/content/pages/auth/forgetPassword'))
+  lazy(() => import('src/content/pages/auth/forgetPassword'))
 )
 
-const FaqsPages = Loader( lazy(()=>import('src/content/pages/faqs/index')))
-const Specializations = Loader( lazy(()=>import('src/content/pages/specializations/index')))
-const Consultations = Loader( lazy(()=>import('src/content/pages/consultations/index')))
+const FaqsPages = Loader(lazy(() => import('src/content/pages/faqs/index')))
+const Specializations = Loader(lazy(() => import('src/content/pages/specializations/index')))
+const Consultations = Loader(lazy(() => import('src/content/pages/consultations/index')))
+const ConsultationDetails = Loader(lazy(() => import('src/content/pages/consultations/details')))
 
 
 // Dashboards
@@ -61,17 +62,17 @@ const StatusMaintenance = Loader(
 const routes: RouteObject[] = [
   {
     path: '/account',
-      element: <BaseLayout />,
+    element: <BaseLayout />,
     children: [
       {
         path: 'login',
         element: <LoginAuth />
       },
-         {
+      {
         path: 'signUp',
         element: <SignUpAuth />
       },
-         {
+      {
         path: 'forgotPassword',
         element: <ForgotPassword />
       },
@@ -124,8 +125,8 @@ const routes: RouteObject[] = [
     path: 'dashboards',
     element: (
       <ProtectedRoute>
-    <SidebarLayout />
-    </ProtectedRoute>
+        <SidebarLayout />
+      </ProtectedRoute>
     ),
     children: [
       {
@@ -155,12 +156,12 @@ const routes: RouteObject[] = [
             path: '',
             element: <Navigate to="details" replace />
           },
- 
+
         ]
       }
     ]
   },
-    {
+  {
     path: 'Page',
     element: <SidebarLayout />,
     children: [
@@ -169,18 +170,23 @@ const routes: RouteObject[] = [
         element: <Navigate to="transactions" replace />
       },
 
-     {
-      path:"faq",
-      element:<FaqsPages />
-     },
-          {
-      path:"specializations",
-      element:<Specializations />
-     },
-               {
-      path:"consultations",
-      element:<Consultations />
-     }
+      {
+        path: "faq",
+        element: <FaqsPages />
+      },
+      {
+        path: "specializations",
+        element: <Specializations />
+      },
+      {
+        path: "consultations",
+        element: <Consultations />
+      },
+      {
+        path: "consultations-Details/:id",
+        element: <ConsultationDetails />
+      }
+
     ]
   },
   {
@@ -191,7 +197,7 @@ const routes: RouteObject[] = [
         path: '',
         element: <Navigate to="buttons" replace />
       },
-   
+
     ]
   }
 ];

@@ -56,7 +56,7 @@ const DialogForm: React.FC<DialogFormProps> = ({
               <TextField
                 fullWidth
                 label="Question (English)"
-                {...register("question_en", { required: "Required" })}
+                {...register("question_en", { required: "This Field is Required" })}
                 error={!!errors.question_en}
                 helperText={errors.question_en?.message}
               />
@@ -66,7 +66,7 @@ const DialogForm: React.FC<DialogFormProps> = ({
               <TextField
                 fullWidth
                 label="Question (Arabic)"
-                {...register("question_ar", { required: "Required" })}
+                {...register("question_ar", { required: "This Field is Required" })}
                 error={!!errors.question_ar}
                 helperText={errors.question_ar?.message}
               />
@@ -78,7 +78,7 @@ const DialogForm: React.FC<DialogFormProps> = ({
                 multiline
                 rows={3}
                 label="Answer (English)"
-                {...register("answer_en", { required: "Required" })}
+                {...register("answer_en", { required: "This Field is Required" })}
                 error={!!errors.answer_en}
                 helperText={errors.answer_en?.message}
               />
@@ -90,7 +90,7 @@ const DialogForm: React.FC<DialogFormProps> = ({
                 multiline
                 rows={3}
                 label="Answer (Arabic)"
-                {...register("answer_ar", { required: "Required" })}
+                {...register("answer_ar", { required: "This Field isRequired" })}
                 error={!!errors.answer_ar}
                 helperText={errors.answer_ar?.message}
               />

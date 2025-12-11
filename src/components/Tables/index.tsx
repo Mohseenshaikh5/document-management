@@ -9,10 +9,9 @@ import {
   TableHead,
   TablePagination,
   TableRow,
-  Typography,
-  IconButton,
-  Tooltip
+
 } from "@mui/material";
+
 
 interface Column  {
   key: string;
@@ -58,8 +57,8 @@ const Tables: React.FC<ReusableTableProps> = ({
 
   return (
     <Box>
-      <TableContainer>
-        <Table>
+      <TableContainer sx={{ maxHeight: 600, overflow: "auto" }}>
+        <Table stickyHeader>
           <TableHead>
             <TableRow>
               {selectable && (
@@ -110,9 +109,10 @@ const Tables: React.FC<ReusableTableProps> = ({
               </TableRow>
             ))}
           </TableBody>
+
         </Table>
       </TableContainer>
-
+{data?.length === 0 ? (""):(
       <Box p={2}>
         <TablePagination
           component="div"
@@ -124,6 +124,7 @@ const Tables: React.FC<ReusableTableProps> = ({
           rowsPerPageOptions={[5, 10, 25, 50]}
         />
       </Box>
+      )}
     </Box>
   );
 };
