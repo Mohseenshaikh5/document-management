@@ -1,17 +1,21 @@
-import { Grid, Typography, Button, Box } from "@mui/material";
+import { Grid, Box } from "@mui/material";
+import PageButton from "../../components/PageButton/index";
+import PageTypography from "../../components/PageTypography/PageTypography";
 
 export interface PageHeaderProps {
   title: string;
   subtitle?: string;
   buttonLabel?: string;
   onButtonClick?: () => void;
+  startIcon?: React.ReactNode;
 }
 
 const PageHeader: React.FC<PageHeaderProps> = ({
   title,
   subtitle,
   buttonLabel,
-  onButtonClick
+  startIcon,
+  onButtonClick,
 }) => {
   return (
     <Grid
@@ -21,23 +25,23 @@ const PageHeader: React.FC<PageHeaderProps> = ({
     >
       <Grid item>
         <Box>
-          <Typography variant="h4" fontWeight="bold">
+          <PageTypography variant="h4" fontWeight="bold">
             {title.toLocaleUpperCase()}
-          </Typography>
+          </PageTypography>
 
           {subtitle && (
-            <Typography variant="subtitle2" color="text.secondary">
+            <PageTypography variant="subtitle2" color="text.secondary">
               {subtitle}
-            </Typography>
+            </PageTypography>
           )}
         </Box>
       </Grid>
 
       <Grid item>
         {buttonLabel && (
-          <Button variant="contained" onClick={onButtonClick}>
+          <PageButton variant="contained" onClick={onButtonClick} startIcon={startIcon}>
             {buttonLabel}
-          </Button>
+          </PageButton>
         )}
       </Grid>
     </Grid>

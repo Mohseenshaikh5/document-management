@@ -14,6 +14,7 @@ import Loader from "../../../components/Loader";
 import { showToast } from "../../../utils/toastfy";
 import { useTranslation } from "react-i18next";
 import CommonDialog from "../../../utils/commenModel";
+import { PageIcons } from "../../../assets/icons";
 
 interface formValues {
   id?: number | string;
@@ -147,6 +148,7 @@ const Specializations = () => {
           title={t("Specialization")}
           buttonLabel={t("addNew")}
           onButtonClick={() => setOpenModel(true)}
+          startIcon={<PageIcons.Add/>}
         />
       </PageTitleWrapper>
 

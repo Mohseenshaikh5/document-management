@@ -1,22 +1,21 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { apiUrl, baseUrl } from "../../../utils/apis";
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { apiUrl, baseUrl } from '../../../utils/apis';
 
 export const loginAuth = createApi({
-  reducerPath: "authApi",
+  reducerPath: 'authApi',
   baseQuery: fetchBaseQuery({
-    baseUrl,
+    baseUrl
   }),
-  tagTypes: ["Auth"],
+  tagTypes: ['Auth'],
   endpoints: (builder) => ({
     login: builder.mutation({
       query: (credentials) => ({
         url: apiUrl.login,
-        method: "POST",
-        body: credentials,
+        method: 'POST',
+        body: credentials
       }),
-      invalidatesTags: ["Auth"],
+      invalidatesTags: ['Auth']
     }),
-
     signUp: builder.mutation({
       query: (bodyData) => ({
         url: apiUrl.signUp,
@@ -24,12 +23,39 @@ export const loginAuth = createApi({
         body: bodyData,
       }),
     }),
-  }),
+
+    sendResetEmail: builder.mutation({
+      query: (body) => ({
+        url: apiUrl.sendResetEmail,
+        method: 'POST',
+        body: body
+      }),
+      invalidatesTags: ['Auth']
+    }),
+
+    verifyOtp: builder.mutation({
+      query: (body) => ({
+        url: apiUrl.verifyOtp,
+        method: 'POST',
+        body: body
+      }),
+      invalidatesTags: ['Auth']
+    }),
+
+    resetPassword: builder.mutation({
+      query: (body) => ({
+        url: apiUrl.resetPassword,
+        method: 'POST',
+        body: body
+      }),
+      invalidatesTags: ['Auth']
+    })
+  })
 });
 
-export const { useLoginMutation, useSignUpMutation } = loginAuth;
-
-
-
-
-
+export const {
+  useLoginMutation,
+  useSendResetEmailMutation,
+  useVerifyOtpMutation,
+  useResetPasswordMutation, useSignUpMutation
+} = loginAuth;

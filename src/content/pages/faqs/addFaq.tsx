@@ -9,6 +9,8 @@ import {
   TextField
 } from "@mui/material";
 import { useForm } from "react-hook-form";
+import FormInput from "../../../components/FormFields/FormFields";
+import PageButton from "../../../components/PageButton/index";
 
 interface DialogFormProps {
   open: boolean;
@@ -24,13 +26,14 @@ const DialogForm: React.FC<DialogFormProps> = ({
   initialValues,
   onClose,
   onSubmit,
-  
+
 }) => {
 
   const {
     register,
     handleSubmit,
     reset,
+    control,
     formState: { errors }
   } = useForm({
     defaultValues: initialValues || {
@@ -53,58 +56,60 @@ const DialogForm: React.FC<DialogFormProps> = ({
         <DialogContent dividers>
           <Grid container spacing={2}>
             <Grid item xs={12}>
-              <TextField
+              <FormInput
+                name="question_en"
                 fullWidth
                 label="Question (English)"
-                {...register("question_en", { required: "This Field is Required" })}
-                error={!!errors.question_en}
-                helperText={errors.question_en?.message}
+                rules={{ required: "This Field is Required" }}
+                control={control}
               />
             </Grid>
 
             <Grid item xs={12}>
-              <TextField
+              <FormInput
                 fullWidth
+                name="question_ar"
                 label="Question (Arabic)"
-                {...register("question_ar", { required: "This Field is Required" })}
-                error={!!errors.question_ar}
-                helperText={errors.question_ar?.message}
+                control={control}
+                rules={{ required: "This Field is Required" }}
+
               />
             </Grid>
 
             <Grid item xs={12}>
-              <TextField
+              <FormInput
                 fullWidth
                 multiline
+                name="answer_en"
                 rows={3}
+                control={control}
                 label="Answer (English)"
-                {...register("answer_en", { required: "This Field is Required" })}
-                error={!!errors.answer_en}
-                helperText={errors.answer_en?.message}
+                rules={{ required: "This Field is Required" }}
               />
             </Grid>
 
             <Grid item xs={12}>
-              <TextField
+              <FormInput
+                name="answer_ar"
                 fullWidth
                 multiline
                 rows={3}
+                control={control}
                 label="Answer (Arabic)"
-                {...register("answer_ar", { required: "This Field isRequired" })}
-                error={!!errors.answer_ar}
-                helperText={errors.answer_ar?.message}
+                rules={{ required: "This Field isRequired" }}
+
               />
             </Grid>
           </Grid>
         </DialogContent>
 
         <DialogActions>
-          <Button onClick={onClose} color="primary">
+          <PageButton onClick={onClose} variant="outlined">
             Cancel
-          </Button>
-          <Button type="submit" variant="contained" color="primary">
+          </PageButton>
+          <PageButton type="submit" variant="contained" color="primary">
             Save
-          </Button>
+          </PageButton>
         </DialogActions>
       </form>
     </Dialog>

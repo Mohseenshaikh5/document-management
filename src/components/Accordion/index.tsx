@@ -10,8 +10,8 @@ import {
   IconButton
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
+import { PageIcons } from "src/assets/icons";
+import PageTypography from "../../components/PageTypography/PageTypography";
 
 interface DualLanguageItem {
   id: number | string;
@@ -36,18 +36,18 @@ const Accordions: React.FC<Props> = ({ items, onEdit, onDelete }  ) => {
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                       <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
 
-            <Typography sx={{ fontWeight: "bold" }}>
+            <PageTypography sx={{ fontWeight: "bold" }}>
               {item.title}  {item.Sub_title}
-            </Typography>
+            </PageTypography>
                           <Stack direction="row" spacing={1}>
                 {onEdit && (
                   <IconButton size="small" color="primary" onClick={(e) => { e.stopPropagation(); onEdit(item); }}>
-                    <EditIcon />
+                    <PageIcons.Edit />
                   </IconButton>
                 )}
                 {onDelete && (
                   <IconButton size="small" color="error" onClick={(e) => { e.stopPropagation(); onDelete(item); }}>
-                    <DeleteIcon />
+                    <PageIcons.Delete />
                   </IconButton>
                 )}
               </Stack>
@@ -57,14 +57,12 @@ const Accordions: React.FC<Props> = ({ items, onEdit, onDelete }  ) => {
           <AccordionDetails>
 
             {/* English Content */}
-            <Typography sx={{ mb: 2 }}>{item.content}</Typography>
-
-            {/* <Divider sx={{ my: 2 }} /> */}
+            <PageTypography sx={{ mb: 2 }}>{item.content}</PageTypography>
 
             {/* Arabic Content */}
-            <Typography >
+            <PageTypography >
               {item.Sub_content}
-            </Typography>
+            </PageTypography>
 
           </AccordionDetails>
         </Accordion>

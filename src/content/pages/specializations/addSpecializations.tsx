@@ -9,7 +9,8 @@ import {
   TextField
 } from "@mui/material";
 import { useForm } from "react-hook-form";
-
+import FormInput from "../../../components/FormFields/FormFields";
+import PageButton from "../../../components/PageButton/index";
 interface SpecializationsFormProps {
   open: boolean;
   title: string;
@@ -31,6 +32,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
     register,
     handleSubmit,
     reset,
+    control,
     formState: { errors }
   } = useForm({
     defaultValues: initialValues || {
@@ -53,58 +55,59 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
         <DialogContent dividers>
           <Grid container spacing={2}>
             <Grid item xs={12}>
-              <TextField
+              <FormInput
+              name="name_en"
                 fullWidth
+                control={control}
                 label="Name (English)"
-                {...register("name_en", { required: "Required" })}
-                error={!!errors.name_en}
-                helperText={errors.name_en?.message}
+                rules={{ required: "Name is Required" }}
               />
             </Grid>
 
             <Grid item xs={12}>
-              <TextField
+              <FormInput
+              name="name_ar"
                 fullWidth
                 label="Name (Arabic)"
-                {...register("name_ar", { required: "Required" })}
-                error={!!errors.name_ar}
-                helperText={errors.name_ar?.message}
+                rules={{ required: "Required" }}
+                              control={control}
+
               />
             </Grid>
 
             <Grid item xs={12}>
-              <TextField
+              <FormInput
+              name="description_en"
                 fullWidth
                 multiline
                 rows={3}
                 label="Description (English)"
-                {...register("description_en", { required: "Required" })}
-                error={!!errors.description_en}
-                helperText={errors.description_en?.message}
+                rules={{ required: "Description is Required" }}
+                control={control}
               />
             </Grid>
 
             <Grid item xs={12}>
-              <TextField
+              <FormInput
+              name="description_ar"
                 fullWidth
                 multiline
                 rows={3}
                 label="Description (Arabic)"
-                {...register("description_ar", { required: "Required" })}
-                error={!!errors.description_ar}
-                helperText={errors.description_ar?.message}
+                rules={{ required: "Description is Required" }}
+                control={control}
               />
             </Grid>
           </Grid>
         </DialogContent>
 
         <DialogActions>
-          <Button onClick={onClose} color="primary">
+          <PageButton onClick={onClose} variant="outlined">
             Cancel
-          </Button>
-          <Button type="submit" variant="contained" color="primary">
+          </PageButton>
+          <PageButton type="submit" variant="contained" color="primary">
             Save
-          </Button>
+          </PageButton>
         </DialogActions>
       </form>
     </Dialog>

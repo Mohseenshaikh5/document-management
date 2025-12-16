@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Box, Card, Container } from "@mui/material";
+import { PageIcons } from "../../../assets/icons";
 import Accordions from "../../../components/Accordion";
 import PageTitleWrapper from "../../../components/PageTitleWrapper";
 import PageHeader from "../../../components/pageHeader";
@@ -144,6 +145,7 @@ const FaqsPage = () => {
         <PageHeader
           title={t("faq")}
           buttonLabel={t("addNew")}
+          startIcon={<PageIcons.Add/>}
           onButtonClick={() => setOpenModel(true)}
         />
       </PageTitleWrapper>

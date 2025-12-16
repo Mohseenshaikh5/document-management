@@ -238,6 +238,16 @@ function SidebarMenu() {
                   Consultations
                 </Button>
               </ListItem>
+                <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/Page/lawyer"
+                >
+                  Lawyer
+                </Button>
+              </ListItem>
             </List>
           </SubMenuWrapper>
         </List>

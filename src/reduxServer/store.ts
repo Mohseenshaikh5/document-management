@@ -6,6 +6,7 @@ import languageReducer from '../reduxServer/slices/languageSlice'
 import { faqApiFetching } from "./services/faqs";
 import { specializationsApiFetching } from "./services/specializations";
 import { ConsultationsApiFetching } from "./services/consultations";
+import { profileApi } from "./services/userAccount";
 
 export const store = configureStore({
 
@@ -17,6 +18,8 @@ export const store = configureStore({
     [faqApiFetching.reducerPath]: faqApiFetching.reducer,
     [specializationsApiFetching.reducerPath]: specializationsApiFetching.reducer,
      [ConsultationsApiFetching.reducerPath]: ConsultationsApiFetching.reducer,
+     [profileApi.reducerPath]: profileApi.reducer,
+
 
 
 
@@ -27,6 +30,8 @@ export const store = configureStore({
       faqApiFetching.middleware,
       specializationsApiFetching.middleware,
       ConsultationsApiFetching.middleware,
+      profileApi.middleware,
+
 
 
     ),

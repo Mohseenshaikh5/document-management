@@ -112,7 +112,7 @@ const LoginAuth = () => {
             borderRadius: 1,
           }}
         >
-          {/* Heading */}
+         
           <Typography variant="h3" fontWeight={700}>
             {t("Sign_in")}
           </Typography>
@@ -144,7 +144,7 @@ const LoginAuth = () => {
               }}
             />
 
-            {/* Password */}
+            
             <TextField
               fullWidth
               label={t("passWord")}

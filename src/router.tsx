@@ -10,39 +10,44 @@ import SuspenseLoader from 'src/components/SuspenseLoader';
 import FaqsPage from '@content/pages/faqs';
 
 const Loader = (Component) => (props) =>
-(
-  <Suspense fallback={<SuspenseLoader />}>
-    <Component {...props} />
-  </Suspense>
-);
+  (
+    <Suspense fallback={<SuspenseLoader />}>
+      <Component {...props} />
+    </Suspense>
+  );
 
 // Pages
-
 
 // Auth
 const LoginAuth = Loader(
   lazy(() => import('src/content/pages/auth/loginAuth'))
 );
 
-const SignUpAuth = Loader(
-  lazy(() => import('src/content/pages/auth/signUp'))
-)
+
+
+const SignUpAuth = Loader(lazy(() => import('src/content/pages/auth/signUp')));
 const ForgotPassword = Loader(
   lazy(() => import('src/content/pages/auth/forgetPassword'))
-)
+);
+const VerifyOtp = Loader(
+  lazy(() => import('src/content/pages/auth/verifyOtp'))
+);
+const ResetPassword = Loader(
+  lazy(() => import('src/content/pages/auth/resetPassword'))
+);
 
 const FaqsPages = Loader(lazy(() => import('src/content/pages/faqs/index')))
 const Specializations = Loader(lazy(() => import('src/content/pages/specializations/index')))
 const Consultations = Loader(lazy(() => import('src/content/pages/consultations/index')))
 const ConsultationDetails = Loader(lazy(() => import('src/content/pages/consultations/details')))
+const UserProfile = Loader(lazy(() => import('src/content/pages/userProfile/index')))
+const LawyerManagement = Loader(lazy(() => import('src/content/pages/lawyer/index')))
+
 
 
 // Dashboards
 
 const Crypto = Loader(lazy(() => import('src/content/dashboards/Crypto')));
-
-
-
 
 // Status
 
@@ -76,6 +81,14 @@ const routes: RouteObject[] = [
         path: 'forgotPassword',
         element: <ForgotPassword />
       },
+      {
+        path: 'verifyOtp',
+        element: <VerifyOtp />
+      },
+      {
+        path: 'resetPassword',
+        element: <ResetPassword />
+      }
     ]
   },
   {
@@ -136,8 +149,7 @@ const routes: RouteObject[] = [
       {
         path: 'crypto',
         element: <Crypto />
-      },
-
+      }
     ]
   },
   {
@@ -155,8 +167,7 @@ const routes: RouteObject[] = [
           {
             path: '',
             element: <Navigate to="details" replace />
-          },
-
+          }
         ]
       }
     ]
@@ -185,8 +196,15 @@ const routes: RouteObject[] = [
       {
         path: "consultations-Details/:id",
         element: <ConsultationDetails />
+      },
+  {
+        path: "userProfile",
+        element: <UserProfile />
+      },
+        {
+        path: "lawyer",
+        element: <LawyerManagement />
       }
-
     ]
   },
   {
@@ -196,8 +214,7 @@ const routes: RouteObject[] = [
       {
         path: '',
         element: <Navigate to="buttons" replace />
-      },
-
+      }
     ]
   }
 ];

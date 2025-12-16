@@ -24,3 +24,5 @@ const NoDataFound: React.FC<NoDataProps> = ({ message = "No Data Found" }) => {
 };
 
 export default NoDataFound;
+
+  
