@@ -1,20 +1,25 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Box, Card, Container } from "@mui/material";
+import { useTranslation } from "react-i18next";
+
 import { PageIcons } from "../../../assets/icons";
 import Accordions from "../../../components/Accordion";
 import PageTitleWrapper from "../../../components/PageTitleWrapper";
 import PageHeader from "../../../components/pageHeader";
 import DialogForm from "./addFaq";
+import Loader from "../../../components/Loader";
+import CommonDialog from "../../../utils/commenModel";
+import { showToast } from "../../../utils/toastfy";
+
 import {
   useDeleteFaqMutation,
   useGetFaqListQuery,
   usePostFaqMutation,
   useUpdateFaqMutation,
 } from "../../../reduxServer/services/faqs";
-import Loader from "../../../components/Loader";
-import { showToast } from "../../../utils/toastfy";
-import { useTranslation } from "react-i18next";
-import CommonDialog from "../../../utils/commenModel";
+import NoDataFound from "../../../components/NoDataFpound";
+
+/* ===================== TYPES ===================== */
 
 interface FaqFormValues {
   id?: number | string;
@@ -24,7 +29,14 @@ interface FaqFormValues {
   answer_ar: string;
 }
 
-const defaultFaqValues: FaqFormValues = {
+interface DeleteTarget {
+  id: number;
+  question: string;
+}
+
+/* ===================== CONSTANTS ===================== */
+
+const DEFAULT_FAQ_VALUES: FaqFormValues = {
   id: "",
   question_en: "",
   question_ar: "",
@@ -32,13 +44,14 @@ const defaultFaqValues: FaqFormValues = {
   answer_ar: "",
 };
 
-const FaqsPage = () => {
+/* ===================== COMPONENT ===================== */
+
+const FaqsPage: React.FC = () => {
   const { t } = useTranslation();
 
-  const [openModel, setOpenModel] = useState(false);
-  const [faqForm, setFaqForm] = useState<FaqFormValues>(defaultFaqValues);
-
-  const [deleteTarget, setDeleteTarget] = useState<any>(null);
+  const [openModal, setOpenModal] = useState(false);
+  const [faqForm, setFaqForm] = useState<FaqFormValues>(DEFAULT_FAQ_VALUES);
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
   const [openAlert, setOpenAlert] = useState(false);
 
   const { data, isLoading, refetch } = useGetFaqListQuery();
@@ -46,98 +59,102 @@ const FaqsPage = () => {
   const [updateFaq] = useUpdateFaqMutation();
   const [deleteFaq] = useDeleteFaqMutation();
 
+  /* ===================== MEMOIZED FAQ LIST ===================== */
 
-  const faqList =
-    data?.data?.flatMap((faq: any) => [
-      {
-        id: faq.id,
-        title: faq.question_en,
-        Sub_title: "",
-        content: faq.answer_en,
-        Sub_content: "",
-        lang: "en",
-        full: faq,
-      },
-      {
-        id: faq.id,
-        title: faq.question_ar,
-        Sub_title: "",
-        content: faq.answer_ar,
-        Sub_content: "",
-        lang: "ar",
-        full: faq,
-      }
-    ]) || [];
+const faqList = useMemo(() => {
+  if (!data?.data) return [];
+
+  return data?.data.flatMap((faq: any) => [
+    {
+      id: faq.id,
+      title: faq.question_en,
+      Sub_title: "",
+      content: faq.answer_en,
+      Sub_content: "",
+      lang: "en",
+      full: faq,
+    },
+    {
+      id: faq.id,
+      title: faq.question_ar,
+      Sub_title: "",
+      content: faq.answer_ar,
+      Sub_content: "",
+      lang: "ar",
+      full: faq,
+    },
+  ]);
+}, [data]);
 
 
-  const resetForm = () => setFaqForm(defaultFaqValues);
+  /* ===================== HANDLERS ===================== */
 
-  const handleEdit = (item: any) => {
-    const f = item.full;
+  const resetForm = () => setFaqForm(DEFAULT_FAQ_VALUES);
 
+  const handleEdit = ({ full }: any) => {
     setFaqForm({
-      id: f.id,
-      question_en: f.question_en,
-      question_ar: f.question_ar,
-      answer_en: f.answer_en,
-      answer_ar: f.answer_ar,
+      id: full.id,
+      question_en: full.question_en,
+      question_ar: full.question_ar,
+      answer_en: full.answer_en,
+      answer_ar: full.answer_ar,
     });
 
-    setOpenModel(true);
+    setOpenModal(true);
   };
+
   const handleModalClose = () => {
     resetForm();
-    setOpenModel(false);
+    setOpenModal(false);
   };
 
-   const handleSubmit = async (form: FaqFormValues) => {
+  const handleSubmit = async (form: FaqFormValues) => {
     try {
-      if (faqForm.id) {
-        const res = await updateFaq({
-          id: faqForm.id,
-          data: form,
-        }).unwrap();
+      const action = faqForm.id
+        ? updateFaq({ id: faqForm.id, data: form })
+        : addFaq(form);
 
-        showToast("success", res.message);
-      } else {
-        const res = await addFaq(form).unwrap();
-        showToast("success", res.message);
-      }
+      const res = await action.unwrap();
 
+      showToast("success", res.message);
       refetch();
       handleModalClose();
     } catch (err: any) {
       console.error("FAQ Submit Error:", err);
-      showToast("error", err?.data?.message || "Something went wrong");
+      showToast("error", err?.data?.message || t("somethingWentWrong"));
+      handleModalClose();
     }
   };
+
   const handleDeleteClick = (item: any) => {
-    console.log("Delete Values>>>>>",item)
     setDeleteTarget({
       id: item.id,
-      question_en: item.title,
-      question_ar: item.sub_title,
-      answer_en: item.content,
-      answer_ar: item.sub_content,
+      question: item.title,
     });
     setOpenAlert(true);
   };
 
   const confirmDelete = async () => {
-    if (!deleteTarget?.id) return;
+    if (!deleteTarget) return;
 
     try {
       const res = await deleteFaq(deleteTarget.id).unwrap();
       showToast("success", res.message);
       refetch();
-    } catch (err) {
-      console.error(err);
-      showToast("error", "Failed to delete FAQ");
+    } catch {
+      showToast("error", t("deleteFailed"));
+    } finally {
+      setOpenAlert(false);
+      setDeleteTarget(null);
     }
-
-    setOpenAlert(false);
-    setDeleteTarget(null);
   };
+  if (isLoading) {
+    return <Loader  />;
+  }
+    if (!data?.data) {
+      return <NoDataFound />; // OR <PageNotFound />
+    }
+  /* ===================== RENDER ===================== */
 
   return (
     <>
@@ -145,36 +162,26 @@ const FaqsPage = () => {
         <PageHeader
           title={t("faq")}
           buttonLabel={t("addNew")}
-          startIcon={<PageIcons.Add/>}
-          onButtonClick={() => setOpenModel(true)}
+          startIcon={<PageIcons.Add />}
+          onButtonClick={() => setOpenModal(true)}
         />
       </PageTitleWrapper>
 
-      <Box
-        sx={{
-          height: "calc(100vh - 180px)",
-          overflowY: "auto",
-          padding: 2,
-        }}
-      >
+      <Box sx={{ height: "calc(100vh - 180px)", overflowY: "auto", p: 2 }}>
         <Container maxWidth="lg">
-          {isLoading ? (
-            <Loader size={60} />
-          ) : (
-            <Card sx={{ minHeight: "500px" }}>
+            <Card sx={{ minHeight: 500 }}>
               <Accordions
                 items={faqList}
                 onEdit={handleEdit}
                 onDelete={handleDeleteClick}
               />
             </Card>
-          )}
         </Container>
       </Box>
 
       <DialogForm
-        open={openModel}
-        title={faqForm.id ? t("editeFaq") : t("addNew")}
+        open={openModal}
+        title={faqForm.id ? t("editFaq") : t("addNew")}
         onClose={handleModalClose}
         onSubmit={handleSubmit}
         initialValues={faqForm}
@@ -183,10 +190,10 @@ const FaqsPage = () => {
       <CommonDialog
         open={openAlert}
         onClose={() => setOpenAlert(false)}
-        title="Are you sure you want to delete this FAQ?"
-        content={deleteTarget?.question_en}
+        title={t("confirmDelete")}
+        content={deleteTarget?.question}
         onConfirm={confirmDelete}
-        confirmText="Confirm"
+        confirmText={t("confirm")}
       />
     </>
   );

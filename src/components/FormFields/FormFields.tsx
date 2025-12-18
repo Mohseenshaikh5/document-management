@@ -9,7 +9,7 @@ const FormInput = ({
   type = "text",
   select = false,
   options = [],
-  multiple = false,  // ✅ new prop for multi-select
+  multiple = false,  
   ...rest
 }) => {
   return (
@@ -26,22 +26,29 @@ const FormInput = ({
           error={!!error}
           helperText={error?.message}
           fullWidth
-          SelectProps={{
-            multiple,
-            value: field.value || [],
-            onChange: (event) => {
-              field.onChange(event.target.value);
+         {...(select && {
+            SelectProps: {
+              multiple,
+              renderValue: multiple
+                ? (selected) => (
+                    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
+                      {(selected as string[])?.map((value) => {
+                        const option = options.find(
+                          (o) => o.value === value
+                        );
+                        return (
+                          <Chip
+                            key={value}
+                            label={option?.label || value}
+                            size="small"
+                          />
+                        );
+                      })}
+                    </Box>
+                  )
+                : undefined,
             },
-            renderValue: (selected) => (
-              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
-                {Array.isArray(selected) &&
-                  selected.map((value) => {
-                    const option = options.find((o) => o.value === value);
-                    return <Chip key={value} label={option?.label || value} size="small" />;
-                  })}
-              </Box>
-            ),
-          }}
+          })}
           {...rest}
         >
           {select &&
@@ -57,3 +64,4 @@ const FormInput = ({
 };
 
 export default FormInput;
+

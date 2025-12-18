@@ -1,96 +1,95 @@
-import Tables from "../../../components/Tables";
+import { useMemo, useState } from "react";
+import {
+  Box,
+  Card,
+  Container,
+  IconButton,
+  Tooltip,
+} from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { Box, Card, Container, IconButton, Tooltip } from "@mui/material";
-import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Tables from "../../../components/Tables";
 import PageTitleWrapper from "../../../components/PageTitleWrapper";
 import PageHeader from "../../../components/pageHeader";
-import { useGetConsultationsListQuery, useDeleteConsultationsMutation } from "../../../reduxServer/services/consultations";
-import { formatDMY, getStatusColor } from "../../../utils/help";
-import { MaleImage, FemaleImage } from "../../../utils/image";
-import { baseUrl } from "../../../utils/apis";
 import Loader from "../../../components/Loader";
 import Footer from "../../../components/Footer";
-import { showToast } from "../../../utils/toastfy";
-import CommonDialog from "../../../utils/commenModel";
-import { useNavigate } from "react-router-dom";
 import NoDataFound from "../../../components/NoDataFpound";
+import CommonDialog from "../../../utils/commenModel";
+import {
+  useGetConsultationsListQuery,
+  useDeleteConsultationsMutation,
+} from "../../../reduxServer/services/consultations";
 
-
-interface ConsultationsValues {
-  client_id?: number | string;
-  lawyer_id: number | string;
-  title: string;
-  description: string;
-  consultation_type: string;
-  status: string;
-  scheduled_time: string;
-
-
-
-}
-
-
+import { formatDMY, getStatusColor, getAvatar } from "../../../utils/help";
+import { showToast } from "../../../utils/toastfy";
 
 const Consultations = () => {
-  const [page, setPage] = useState(0);
-  const [limit, setLimit] = useState(10);
-  const [getData, setGetData] = useState([])
-  const [deleteData, setDeleteData] = useState({
-    title: "",
-    id: ""
-  })
-  const [openAlert, setOpenAlert] = useState(false);
   const navigate = useNavigate();
 
+  // Pagination
+  const [page, setPage] = useState(0);
+  const [limit, setLimit] = useState(10);
 
+  // Dialog State
+  const [openDelete, setOpenDelete] = useState(false);
+  const [selectedRow, setSelectedRow] = useState<any>(null);
 
-  const { data, isLoading, refetch } = useGetConsultationsListQuery()
-  const [deleteConsultation] = useDeleteConsultationsMutation()
-  const ImgUrl = `${baseUrl}accounts`
+  // API
+  const { data, isLoading, refetch } = useGetConsultationsListQuery();
+  const [deleteConsultation] = useDeleteConsultationsMutation();
 
-  useEffect(() => {
-    if (data?.case) {
-      const formatted = data.case.map((item) => ({
-        id: item.id,
-        pic: item.client.pic,
-        gender: item.client.gender,
-        full_name: `${item.client.first_name} ${item.client.last_name}`,
-        title: item.title,
-        consultation_type: item.consultation_type,
-        status: item.status,
-        status_color: getStatusColor(item.status),
-        scheduled_time: formatDMY(item?.scheduled_time),
-        client_id: item.client.id,
-      }));
+  /* -------------------- FORMAT DATA -------------------- */
+  const consultations = useMemo(() => {
+    if (!data?.case) return [];
 
-      setGetData(formatted);
-    }
+    return data.case.map((item: any) => ({
+      id: item.id,
+      pic: item.client.pic,
+      gender: item.client.gender,
+      full_name: `${item.client.first_name} ${item.client.last_name}`,
+      title: item.title,
+      consultation_type: item.consultation_type,
+      status: item.status,
+      status_color: getStatusColor(item.status),
+      scheduled_time: formatDMY(item.scheduled_time),
+      client_id: item.client.id,
+    }));
   }, [data]);
 
-  const paginatedData = useMemo(() => {
-    return getData.slice(page * limit, page * limit + limit);
-  }, [getData, page, limit]);
+  const paginatedData = useMemo(
+    () => consultations.slice(page * limit, page * limit + limit),
+    [consultations, page, limit]
+  );
 
-  console.log("paginatedData>>>", getData)
-
-
-  const getAvatar = (pic?: string, gender?: string): string => {
-    console.log("MaleImage>>>>", `${ImgUrl}${pic}`)
-    if (pic) return `${ImgUrl}${pic}`;
-    if (gender === "M") return MaleImage;
-    if (gender === "F") return FemaleImage;
-
-    return MaleImage;
+  /* -------------------- HANDLERS -------------------- */
+  const handleEdit = (row: any) => {
+    navigate(`/Page/consultations-Details/${row.id}`);
   };
 
+  const handleDeleteClick = (row: any) => {
+    setSelectedRow(row);
+    setOpenDelete(true);
+  };
 
+  const confirmDelete = async () => {
+    try {
+      await deleteConsultation(selectedRow.id).unwrap();
+      showToast("success", "Consultation deleted successfully");
+      refetch();
+    } catch (error: any) {
+      showToast("error", error?.data?.msg || "Delete failed");
+    } finally {
+      setOpenDelete(false);
+    }
+  };
 
+  /* -------------------- TABLE COLUMNS -------------------- */
   const columns = [
     {
       key: "pic",
       label: "User",
-      render: (row) => (
+      render: (row: any) => (
         <img
           src={getAvatar(row.pic, row.gender)}
           alt="avatar"
@@ -104,13 +103,13 @@ const Consultations = () => {
       ),
     },
     {
-      key: "full_name", label: "Name",
-      render: (row) => (
+      key: "full_name",
+      label: "Name",
+      render: (row: any) => (
         <span
-          onClick={() => navigate(`/Page/consultations-Details/${row.id}`)}
+          onClick={() => handleEdit(row)}
           style={{
-            color: "blue",
-            textDecoration: "underline",
+            color: "#1976d2",
             cursor: "pointer",
           }}
         >
@@ -122,104 +121,71 @@ const Consultations = () => {
     {
       key: "status",
       label: "Status",
-      render: (row) => (
-        <span style={{ color: row.status_color }}>
-          {row.status}
-        </span>
-      )
+      render: (row: any) => (
+        <span style={{ color: row.status_color }}>{row.status}</span>
+      ),
     },
     { key: "scheduled_time", label: "Scheduled Time" },
-
   ];
 
-
-
-  const handleEdit = (row: any) => {
-    console.log("Update Data>>>>>", row)
-
-
-
-  }
-  const handleDelete = (row: any) => {
-    setOpenAlert(true)
-    setDeleteData(row)
-    console.log("Delete id>>>", row)
-  };
-
-  const confirmDelete = async () => {
-    if (!deleteData?.id) return;
-
-    try {
-      const res = await deleteConsultation(deleteData?.id).unwrap();
-      showToast("success", res.message);
-      refetch();
-      setOpenAlert(false)
-    } catch (err) {
-      console.error(err);
-      showToast("error", err?.data?.details || "Failed to delete Consultation");
-      setOpenAlert(false)
-    }
-  }
-
+  /* -------------------- RENDER -------------------- */
   return (
     <>
       <PageTitleWrapper>
-        <PageHeader
-          title={"Consultations List"}
-        />
+        <PageHeader title="Consultations List" />
       </PageTitleWrapper>
-      <Container maxWidth="lg" >
-        <Box >
-          <Card sx={{ minHeight: "500px", }}>
-            {
-              isLoading ? (
-                <Loader />
-              ) : getData.length === 0 ? (
-                <Box sx={{ display: "flex", justifyContent: "center", p: 5 }}>
-                  <NoDataFound />
-                </Box>
-              ) : (
-                <Tables
-                  columns={columns}
-                  data={paginatedData}     
-                  total={getData.length}
-                  page={page}
-                  limit={limit}
-                  onPageChange={(e, newPage) => setPage(newPage)}
-                  onLimitChange={(e) => {
-                    setLimit(parseInt(e.target.value));
-                    setPage(0);
-                  }}
-                  actions={(row) => (
-                    <>
-                      <Tooltip title="Edit">
-                        <IconButton onClick={() => handleEdit(row)}>
-                          <EditIcon />
-                        </IconButton>
-                      </Tooltip>
 
-                      <Tooltip title="Delete">
-                        <IconButton color="error" onClick={() => handleDelete(row)}>
-                          <DeleteIcon />
-                        </IconButton>
-                      </Tooltip>
-                    </>
-                  )}
-                />
-              )
-            }
+      <Container maxWidth="lg">
+        <Card sx={{ minHeight: 500 }}>
+          {isLoading ? (
+            <Loader />
+          ) : consultations.length === 0 ? (
+            <Box display="flex" justifyContent="center" p={5}>
+              <NoDataFound />
+            </Box>
+          ) : (
+            <Tables
+              columns={columns}
+              data={paginatedData}
+              total={consultations.length}
+              page={page}
+              limit={limit}
+              onPageChange={(_, newPage) => setPage(newPage)}
+              onLimitChange={(e) => {
+                setLimit(Number(e.target.value));
+                setPage(0);
+              }}
+              actions={(row: any) => (
+                <>
+                  <Tooltip title="Edit">
+                    <IconButton onClick={() => handleEdit(row)}>
+                      <EditIcon />
+                    </IconButton>
+                  </Tooltip>
 
+                  <Tooltip title="Delete">
+                    <IconButton
+                      color="error"
+                      onClick={() => handleDeleteClick(row)}
+                    >
+                      <DeleteIcon />
+                    </IconButton>
+                  </Tooltip>
+                </>
+              )}
+            />
+          )}
+        </Card>
 
-          </Card>
-          <Footer />
-        </Box>
+        <Footer />
       </Container>
 
+      {/* Delete Confirmation */}
       <CommonDialog
-        open={openAlert}
-        onClose={() => setOpenAlert(false)}
-        title="Are you sure you want to delete this Consultation ?"
-        content={deleteData?.title}
+        open={openDelete}
+        onClose={() => setOpenDelete(false)}
+        title="Delete Consultation?"
+        content={selectedRow?.title}
         onConfirm={confirmDelete}
         confirmText="Confirm"
       />

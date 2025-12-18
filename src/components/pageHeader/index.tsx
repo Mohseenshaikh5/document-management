@@ -1,5 +1,5 @@
 import { Grid, Box } from "@mui/material";
-import PageButton from "../../components/PageButton/index";
+import PageButton from "../../components/PageButton";
 import PageTypography from "../../components/PageTypography/PageTypography";
 
 export interface PageHeaderProps {
@@ -8,6 +8,7 @@ export interface PageHeaderProps {
   buttonLabel?: string;
   onButtonClick?: () => void;
   startIcon?: React.ReactNode;
+  children?: React.ReactNode; // 👈 NEW
 }
 
 const PageHeader: React.FC<PageHeaderProps> = ({
@@ -16,17 +17,16 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   buttonLabel,
   startIcon,
   onButtonClick,
+  children,
 }) => {
   return (
-    <Grid
-      container
-      alignItems="center"
-      justifyContent="space-between"
-    >
+    <Grid container alignItems="center" justifyContent="space-between" spacing={2}>
+      
+      {/* LEFT CONTENT */}
       <Grid item>
         <Box>
           <PageTypography variant="h4" fontWeight="bold">
-            {title.toLocaleUpperCase()}
+            {title.toUpperCase()}
           </PageTypography>
 
           {subtitle && (
@@ -37,13 +37,23 @@ const PageHeader: React.FC<PageHeaderProps> = ({
         </Box>
       </Grid>
 
+      {/* RIGHT CONTENT */}
       <Grid item>
-        {buttonLabel && (
-          <PageButton variant="contained" onClick={onButtonClick} startIcon={startIcon}>
-            {buttonLabel}
-          </PageButton>
-        )}
+        <Box display="flex" alignItems="center" gap={2}>
+          {children} {/* 👈 Any extra content */}
+          
+          {buttonLabel && (
+            <PageButton
+              variant="contained"
+              onClick={onButtonClick}
+              startIcon={startIcon}
+            >
+              {buttonLabel}
+            </PageButton>
+          )}
+        </Box>
       </Grid>
+
     </Grid>
   );
 };

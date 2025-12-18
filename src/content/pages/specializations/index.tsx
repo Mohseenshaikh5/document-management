@@ -111,6 +111,7 @@ const Specializations = () => {
     } catch (err: any) {
       console.error("FAQ Submit Error:", err);
       showToast("error", err?.data?.message || "Something went wrong");
+      handleModalClose();
     }
   };
   const handleDeleteClick = (item: any) => {

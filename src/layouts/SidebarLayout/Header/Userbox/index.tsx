@@ -69,8 +69,8 @@ function HeaderUserbox() {
 
   const user = {
     name: `${userProfile?.first_name} ${userProfile?.last_name}`,
-    avatar:apiUrl.imgUrl+userProfile.pic,
-    jobtitle: userProfile.mobile
+    avatar:apiUrl?.imgUrl+userProfile?.pic,
+    jobtitle: userProfile?.mobile
   };
 
   const ref = useRef<any>(null);

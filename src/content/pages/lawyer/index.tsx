@@ -1,96 +1,191 @@
-import Tables from "../../../components/Tables";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import {
+  Box,
+  Card,
+  Container,
+  IconButton,
+  TextField,
+  Tooltip,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+  Stack,
+} from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { Box, Card, Container, IconButton, Tooltip } from "@mui/material";
-import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import Tables from "../../../components/Tables";
 import PageTitleWrapper from "../../../components/PageTitleWrapper";
 import PageHeader from "../../../components/pageHeader";
-import { useGetConsultationsListQuery, useDeleteConsultationsMutation } from "../../../reduxServer/services/consultations";
-import { formatDMY, getStatusColor } from "../../../utils/help";
-import { MaleImage, FemaleImage } from "../../../utils/image";
-import { baseUrl } from "../../../utils/apis";
 import Loader from "../../../components/Loader";
 import Footer from "../../../components/Footer";
-import { showToast } from "../../../utils/toastfy";
-import CommonDialog from "../../../utils/commenModel";
-import { useNavigate } from "react-router-dom";
 import NoDataFound from "../../../components/NoDataFpound";
+import PageButton from "../../../components/PageButton";
+import AppChip from "../../../components/pageStatusLable/AppChip";
 
+import AddLawyer from "./components/addLawyer";
+import CommonDialog from "../../../utils/commenModel";
+import { showToast } from "../../../utils/toastfy";
+import { getAvatar } from "../../../utils/help";
+import { useForm } from "react-hook-form";
 
-interface ConsultationsValues {
-  client_id?: number | string;
-  lawyer_id: number | string;
-  title: string;
-  description: string;
-  consultation_type: string;
-  status: string;
-  scheduled_time: string;
+import {
+  useGetLawyerListQuery,
+  useDeleteLawyerMutation,
+  useActiveLeLawyerStatusMutation,
+  useLazySearchLawyersQuery,
+} from "../../../reduxServer/services/lawyer";
+import FormInput from "../../../components/FormFields/FormFields";
 
-
-
-}
-
+import { PageIcons } from "src/assets/icons";
+import { Search } from "@mui/icons-material";
 
 
 const LawyerPage = () => {
-  const [page, setPage] = useState(0);
-  const [limit, setLimit] = useState(10);
-  const [getData, setGetData] = useState([])
-  const [deleteData, setDeleteData] = useState({
-    title: "",
-    id: ""
-  })
-  const [openAlert, setOpenAlert] = useState(false);
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
+  // Pagination
+  const [page, setPage] = useState(0);
+  const [limit, setLimit] = useState(10);
+
+  // UI State
+  const [openAddModal, setOpenAddModal] = useState(false);
+  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  const [openStatusDialog, setOpenStatusDialog] = useState(false);
+
+  // Data State
+  const [selectedLawyer, setSelectedLawyer] = useState<any>(null);
+  const statusLawyerRef = useRef<any>(null);
+
+  // API
+  const { data, isLoading, refetch } = useGetLawyerListQuery();
+  const [deleteLawyer] = useDeleteLawyerMutation();
+  const [toggleLawyerStatus] = useActiveLeLawyerStatusMutation();
+  const [
+  triggerSearch,
+  { data: searchData, isLoading: isSearchLoading },
+] = useLazySearchLawyersQuery();
 
 
-  const { data, isLoading, refetch } = useGetConsultationsListQuery()
-  const [deleteConsultation] = useDeleteConsultationsMutation()
-  const ImgUrl = `${baseUrl}accounts`
+  const { control, watch ,reset} = useForm({
+    defaultValues: {
+      search_by: "",
+      serach: "",
+    },
+  });
 
-  useEffect(() => {
-    if (data?.case) {
-      const formatted = data.case.map((item) => ({
-        id: item.id,
-        pic: item.client.pic,
-        gender: item.client.gender,
-        full_name: `${item.client.first_name} ${item.client.last_name}`,
-        title: item.title,
-        consultation_type: item.consultation_type,
-        status: item.status,
-        status_color: getStatusColor(item.status),
-        scheduled_time: formatDMY(item?.scheduled_time),
-        client_id: item.client.id,
-      }));
-
-      setGetData(formatted);
-    }
-  }, [data]);
-
-  const paginatedData = useMemo(() => {
-    return getData.slice(page * limit, page * limit + limit);
-  }, [getData, page, limit]);
-
-  console.log("paginatedData>>>", getData)
+  const searchBy = watch("search_by");
+  const searchText = watch("serach");
 
 
-  const getAvatar = (pic?: string, gender?: string): string => {
-    console.log("MaleImage>>>>", `${ImgUrl}${pic}`)
-    if (pic) return `${ImgUrl}${pic}`;
-    if (gender === "M") return MaleImage;
-    if (gender === "F") return FemaleImage;
 
-    return MaleImage;
+
+  
+  /* -------------------- DATA FORMAT -------------------- */
+const lawyers = useMemo(() => {
+  const source =
+    searchData?.data?.length > 0
+      ? searchData.data
+      : data?.data ?? [];
+
+  return source.map((item: any) => ({
+    id: item.id,
+    pic: item.pic,
+    email: item.email,
+    gender: item.gender,
+    full_name: `${item.first_name} ${item.last_name}`,
+    first_name: item.first_name,
+    last_name: item.last_name,
+    mobile: item.mobile,
+    status: item.is_active,
+    lawyer_profile: item.lawyer_profile,
+  }));
+}, [data, searchData]);
+
+
+  const paginatedData = useMemo(
+    () => lawyers.slice(page * limit, page * limit + limit),
+    [lawyers, page, limit]
+  );
+
+const handleSearch = async () => {
+
+  try {
+    await triggerSearch({
+      search: searchText,
+      search_by: searchBy,
+    }).unwrap();
+
+    reset({
+      search_by: "",
+      serach: "",
+    });
+  } catch (error) {
+    showToast("error", "Search failed");
+  }
+};
+
+  /* -------------------- HANDLERS -------------------- */
+  const handleAdd = () => {
+    setSelectedLawyer(null);
+    setOpenAddModal(true);
+  };
+
+  const handleEdit = (row: any) => {
+    setSelectedLawyer(row);
+    setOpenAddModal(true);
+  };
+
+  const handleDeleteClick = (row: any) => {
+    setSelectedLawyer(row);
+    setOpenDeleteDialog(true);
   };
 
 
+  const confirmDelete = async () => {
+    try {
+      await deleteLawyer(selectedLawyer.id).unwrap();
+      showToast("success", "Lawyer deleted successfully");
+      refetch();
+    } catch (error: any) {
+      showToast("error", error?.data?.msg || "Delete failed");
+    } finally {
+      setOpenDeleteDialog(false);
+    }
+  };
 
+  const handleStatusClick = (row: any) => {
+    statusLawyerRef.current = row;
+    setOpenStatusDialog(true);
+  };
+
+  const confirmStatusChange = async () => {
+    try {
+      const action = statusLawyerRef.current.status ? "deactivate" : "activate";
+      await toggleLawyerStatus({
+        id: statusLawyerRef.current.id,
+        action,
+      }).unwrap();
+
+      showToast("success", `Lawyer ${action}d successfully`);
+      refetch();
+    } catch {
+      showToast("error", "Failed to update lawyer status");
+    } finally {
+      setOpenStatusDialog(false);
+    }
+  };
+
+  /* -------------------- TABLE COLUMNS -------------------- */
   const columns = [
     {
       key: "pic",
       label: "User",
-      render: (row) => (
+      render: (row: any) => (
         <img
           src={getAvatar(row.pic, row.gender)}
           alt="avatar"
@@ -104,123 +199,147 @@ const LawyerPage = () => {
       ),
     },
     {
-      key: "full_name", label: "Name",
-      render: (row) => (
+      key: "full_name",
+      label: "Name",
+      render: (row: any) => (
         <span
-          onClick={() => navigate(`/Page/consultations-Details/${row.id}`)}
-          style={{
-            color: "blue",
-            textDecoration: "underline",
-            cursor: "pointer",
-          }}
-        >
+          style={{ color: "#1976d2" }}>
           {row.full_name}
         </span>
       ),
     },
-    { key: "title", label: "Consultation Title" },
+    { key: "email", label: "Email" },
+    { key: "mobile", label: "Mobile No" },
     {
       key: "status",
       label: "Status",
-      render: (row) => (
-        <span style={{ color: row.status_color }}>
-          {row.status}
-        </span>
-      )
+      render: (row: any) => (
+        <PageButton variant="text" onClick={() => handleStatusClick(row)}>
+          <AppChip
+            label={row.status ? "Active" : "Inactive"}
+            variantType={row.status ? "success" : "error"}
+          />
+        </PageButton>
+      ),
     },
-    { key: "scheduled_time", label: "Scheduled Time" },
-
   ];
 
+  const option = [
+    { value: "", label: "All" },
+    { value: "name", label: "Name" },
+    { value: "email", label: "Email" },
+    { value: "mobile", label: "Mobile No" },
+    { value: "license_number", label: "License Number" }
+  ];
 
-
-  const handleEdit = (row: any) => {
-    console.log("Update Data>>>>>", row)
-
-
-
-  }
-  const handleDelete = (row: any) => {
-    setOpenAlert(true)
-    setDeleteData(row)
-    console.log("Delete id>>>", row)
-  };
-
-  const confirmDelete = async () => {
-    if (!deleteData?.id) return;
-
-    try {
-      const res = await deleteConsultation(deleteData?.id).unwrap();
-      showToast("success", res.message);
-      refetch();
-      setOpenAlert(false)
-    } catch (err) {
-      console.error(err);
-      showToast("error", err?.data?.details || "Failed to delete Consultation");
-      setOpenAlert(false)
-    }
-  }
-
+  /* -------------------- RENDER -------------------- */
   return (
     <>
       <PageTitleWrapper>
         <PageHeader
-          title={"Consultations List"}
-        />
+          title="Lawyer List"
+          buttonLabel={t("addNew")}
+          startIcon={<PageIcons.Add />}
+          onButtonClick={handleAdd}
+
+        >
+          <Stack direction="row" spacing={2} alignItems="center">
+          <FormInput
+            name="search_by"
+            label="Search Lawyer"
+            type="search"
+            variant="outlined"
+            select={true}
+          //  value={searchValue}
+          
+            options={option}
+            control={control}
+            rules={{ "required": "" }}
+          />
+          <FormInput
+            name="serach"
+            label="Search Lawyer"
+            type="search"
+            variant="outlined"
+            // value={serachs}
+            control={control}
+            rules={{ "required": "" }}
+          />
+ <PageButton variant="contained" onClick={handleSearch}>
+        Search
+      </PageButton>
+      </Stack>
+        </PageHeader>
       </PageTitleWrapper>
-      <Container maxWidth="lg" >
-        <Box >
-          <Card sx={{ minHeight: "500px", }}>
-            {
-              isLoading ? (
-                <Loader />
-              ) : getData.length === 0 ? (
-                <Box sx={{ display: "flex", justifyContent: "center", p: 5 }}>
-                  <NoDataFound />
-                </Box>
-              ) : (
-                <Tables
-                  columns={columns}
-                  data={paginatedData}     
-                  total={getData.length}
-                  page={page}
-                  limit={limit}
-                  onPageChange={(e, newPage) => setPage(newPage)}
-                  onLimitChange={(e) => {
-                    setLimit(parseInt(e.target.value));
-                    setPage(0);
-                  }}
-                  actions={(row) => (
-                    <>
-                      <Tooltip title="Edit">
-                        <IconButton onClick={() => handleEdit(row)}>
-                          <EditIcon />
-                        </IconButton>
-                      </Tooltip>
 
-                      <Tooltip title="Delete">
-                        <IconButton color="error" onClick={() => handleDelete(row)}>
-                          <DeleteIcon />
-                        </IconButton>
-                      </Tooltip>
-                    </>
-                  )}
-                />
-              )
-            }
+      <Container maxWidth="lg">
+        <Card sx={{ minHeight: 500 }}>
+          {isLoading ? (
+            <Loader />
+          ) : lawyers.length === 0 ? (
+            <Box display="flex" justifyContent="center" p={5}>
+              <NoDataFound />
+            </Box>
+          ) : (
+            <Tables
+              columns={columns}
+              data={paginatedData}
+              total={lawyers.length}
+              page={page}
+              limit={limit}
+              onPageChange={(_, newPage) => setPage(newPage)}
+              onLimitChange={(e) => {
+                setLimit(Number(e.target.value));
+                setPage(0);
+              }}
+              actions={(row: any) => (
+                <>
+                  <Tooltip title="Edit">
+                    <IconButton onClick={() => handleEdit(row)}>
+                      <EditIcon />
+                    </IconButton>
+                  </Tooltip>
 
-
-          </Card>
-          <Footer />
-        </Box>
+                  <Tooltip title="Delete">
+                    <IconButton
+                      color="error"
+                      onClick={() => handleDeleteClick(row)}
+                    >
+                      <DeleteIcon />
+                    </IconButton>
+                  </Tooltip>
+                </>
+              )}
+            />
+          )}
+        </Card>
+        <Footer />
       </Container>
 
+      {/* Add / Edit */}
+      <AddLawyer
+        open={openAddModal}
+        onCancel={() => setOpenAddModal(false)}
+        UpdateData={selectedLawyer}
+      />
+
+      {/* Delete Dialog */}
       <CommonDialog
-        open={openAlert}
-        onClose={() => setOpenAlert(false)}
-        title="Are you sure you want to delete this Consultation ?"
-        content={deleteData?.title}
+        open={openDeleteDialog}
+        onClose={() => setOpenDeleteDialog(false)}
+        title="Delete Lawyer?"
+        content={selectedLawyer?.full_name}
         onConfirm={confirmDelete}
+        confirmText="Confirm"
+      />
+
+      {/* Status Dialog */}
+      <CommonDialog
+        open={openStatusDialog}
+        onClose={() => setOpenStatusDialog(false)}
+        title="Change Lawyer Status?"
+        content={statusLawyerRef.current?.full_name}
+        onConfirm={confirmStatusChange}
         confirmText="Confirm"
       />
     </>
@@ -228,4 +347,3 @@ const LawyerPage = () => {
 };
 
 export default LawyerPage;
-

@@ -1,4 +1,9 @@
 import { format } from 'date-fns';
+import { MaleImage, FemaleImage } from "../utils/image";
+import { apiUrl } from "../utils/apis";
+
+
+const ImgUrl = apiUrl.imgUrl;
 
 export const formatDMY = (dateString: string): string => {
   if (!dateString) return "-";
@@ -20,7 +25,7 @@ export const formatDMY = (dateString: string): string => {
 
   return format(date, "MMMM d, yyyy, hh:mm a");
 };
-export const getStatusColor = (status: string): string => {
+export const getStatusColor = (status: string ): string => {
   const colors: Record<string, string> = {
     pending: "#f59e0b",   // yellow
     completed: "#16a34a", // green
@@ -30,4 +35,23 @@ export const getStatusColor = (status: string): string => {
   };
 
   return colors[status.toLowerCase()] || "#6b7280"; // default gray
+};
+
+export const getAvatar = (
+  pic?: string,
+  gender?: string
+): string => {
+  if (pic) {
+    return `${ImgUrl}${pic}`;
+  }
+
+  if (gender === "M") {
+    return MaleImage;
+  }
+
+  if (gender === "F") {
+    return FemaleImage;
+  }
+
+  return MaleImage;
 };

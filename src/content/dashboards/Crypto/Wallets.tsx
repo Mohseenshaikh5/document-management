@@ -7,12 +7,15 @@ import {
   Typography,
   Avatar,
   alpha,
-  Tooltip,
-  CardActionArea,
   styled
 } from '@mui/material';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
+import PeopleTwoToneIcon from '@mui/icons-material/PeopleTwoTone';
+import GavelTwoToneIcon from '@mui/icons-material/GavelTwoTone';
+import WorkTwoToneIcon from '@mui/icons-material/WorkTwoTone';
+import AssignmentIndTwoToneIcon from '@mui/icons-material/AssignmentIndTwoTone';
 
+// Keeping your original styled components
 const AvatarWrapper = styled(Avatar)(
   ({ theme }) => `
     margin: ${theme.spacing(2, 0, 1, -0.5)};
@@ -24,187 +27,103 @@ const AvatarWrapper = styled(Avatar)(
     border-radius: 60px;
     height: ${theme.spacing(5.5)};
     width: ${theme.spacing(5.5)};
+    font-size: ${theme.typography.pxToRem(50)};
     background: ${
       theme.palette.mode === 'dark'
         ? theme.colors.alpha.trueWhite[30]
         : alpha(theme.colors.alpha.black[100], 0.07)
     };
   
-    img {
-      background: ${theme.colors.alpha.trueWhite[100]};
-      padding: ${theme.spacing(0.5)};
-      display: block;
-      border-radius: inherit;
-      height: ${theme.spacing(4.5)};
-      width: ${theme.spacing(4.5)};
+    .MuiSvgIcon-root {
+      width: ${theme.spacing(3)};
+      height: ${theme.spacing(3)};
     }
 `
 );
 
-const AvatarAddWrapper = styled(Avatar)(
-  ({ theme }) => `
-        background: ${theme.colors.alpha.black[10]};
-        color: ${theme.colors.primary.main};
-        width: ${theme.spacing(8)};
-        height: ${theme.spacing(8)};
-`
-);
 
-const CardAddAction = styled(Card)(
-  ({ theme }) => `
-        border: ${theme.colors.primary.main} dashed 1px;
-        height: 100%;
-        color: ${theme.colors.primary.main};
-        transition: ${theme.transitions.create(['all'])};
-        
-        .MuiCardActionArea-root {
-          height: 100%;
-          justify-content: center;
-          align-items: center;
-          display: flex;
-        }
-        
-        .MuiTouchRipple-root {
-          opacity: .2;
-        }
-        
-        &:hover {
-          border-color: ${theme.colors.alpha.black[70]};
-        }
-`
-);
+function LegalStats() {
+  const stats = [
+    {
+      title: 'Total Users',
+      value: '2,543',
+      subValue: '+12% from last month',
+      icon: <PeopleTwoToneIcon color="primary" />,
+      label: 'Clients'
+    },
+    {
+      title: 'Total Lawyers',
+      value: '840',
+      subValue: '45 currently online',
+      icon: <GavelTwoToneIcon color="warning" />,
+      label: 'Professionals'
+    },
+    {
+      title: 'Total Cases',
+      value: '1,240',
+      subValue: 'Lifetime cases',
+      icon: <WorkTwoToneIcon color="success" />,
+      label: 'Legal Matters'
+    },
+    {
+      title: 'Consultations',
+      value: '156',
+      subValue: '88 scheduled today',
+      icon: <AssignmentIndTwoToneIcon color="info" />,
+      label: 'Appointments'
+    }
+  ];
 
-function Wallets() {
   return (
     <>
-      <Box
+      {/* <Box
         display="flex"
         alignItems="center"
         justifyContent="space-between"
-        sx={{
-          pb: 3
-        }}
+        sx={{ pb: 3 }}
       >
-        <Typography variant="h3">Wallets</Typography>
+        <Typography variant="h3">Platform Overview</Typography>
         <Button
           size="small"
           variant="outlined"
           startIcon={<AddTwoToneIcon fontSize="small" />}
         >
-          Add new wallet
+          Generate Report
         </Button>
-      </Box>
-      <Grid container spacing={3}>
-        <Grid xs={12} sm={6} md={3} item>
-          <Card
-            sx={{
-              px: 1
-            }}
-          >
-            <CardContent>
-              <AvatarWrapper>
-                <img
-                  alt="BTC"
-                  src="/static/images/placeholders/logo/bitcoin.png"
-                />
-              </AvatarWrapper>
-              <Typography variant="h5" noWrap>
-                Bitcoin
-              </Typography>
-              <Typography variant="subtitle1" noWrap>
-                BTC
-              </Typography>
-              <Box
-                sx={{
-                  pt: 3
-                }}
-              >
-                <Typography variant="h3" gutterBottom noWrap>
-                  $3,586.22
+      </Box> */}
+
+      <Grid container spacing={3} mt={1}>
+        {stats.map((stat, index) => (
+          <Grid key={index} xs={12} sm={6} md={3} item>
+            <Card sx={{ px: 1 }}>
+              <CardContent>
+                <AvatarWrapper>
+                  {stat.icon}
+                </AvatarWrapper>
+                <Typography variant="h5" noWrap>
+                  {stat.title}
                 </Typography>
-                <Typography variant="subtitle2" noWrap>
-                  1.25843 BTC
+                <Typography variant="subtitle1" noWrap>
+                  {stat.label}
                 </Typography>
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-        <Grid xs={12} sm={6} md={3} item>
-          <Card
-            sx={{
-              px: 1
-            }}
-          >
-            <CardContent>
-              <AvatarWrapper>
-                <img
-                  alt="Ripple"
-                  src="/static/images/placeholders/logo/ripple.png"
-                />
-              </AvatarWrapper>
-              <Typography variant="h5" noWrap>
-                Ripple
-              </Typography>
-              <Typography variant="subtitle1" noWrap>
-                XRP
-              </Typography>
-              <Box
-                sx={{
-                  pt: 3
-                }}
-              >
-                <Typography variant="h3" gutterBottom noWrap>
-                  $586.83
-                </Typography>
-                <Typography variant="subtitle2" noWrap>
-                  5,783 XRP
-                </Typography>
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-        <Grid xs={12} sm={6} md={3} item>
-          <Card
-            sx={{
-              px: 1
-            }}
-          >
-            <CardContent>
-              <AvatarWrapper>
-                <img
-                  alt="Cardano"
-                  src="/static/images/placeholders/logo/cardano.png"
-                />
-              </AvatarWrapper>
-              <Typography variant="h5" noWrap>
-                Cardano
-              </Typography>
-              <Typography variant="subtitle1" noWrap>
-                ADA
-              </Typography>
-              <Box
-                sx={{
-                  pt: 3
-                }}
-              >
-                <Typography variant="h3" gutterBottom noWrap>
-                  $54,985.00
-                </Typography>
-                <Typography variant="subtitle2" noWrap>
-                  34,985 ADA
-                </Typography>
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-        <Grid xs={12} sm={6} md={3} item>
-          <Tooltip arrow title="Click to add a new wallet">
+                <Box sx={{ pt: 3 }}>
+                  <Typography variant="h3" gutterBottom noWrap>
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="subtitle2" noWrap color="text.secondary">
+                    {stat.subValue}
+                  </Typography>
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
+        ))}
+
+        {/* Keeping your Action Card for adding new cases/users */}
+        {/* <Grid xs={12} sm={6} md={3} item>
+          <Tooltip arrow title="Click to create a new case file">
             <CardAddAction>
-              <CardActionArea
-                sx={{
-                  px: 1
-                }}
-              >
+              <CardActionArea sx={{ px: 1 }}>
                 <CardContent>
                   <AvatarAddWrapper>
                     <AddTwoToneIcon fontSize="large" />
@@ -213,10 +132,10 @@ function Wallets() {
               </CardActionArea>
             </CardAddAction>
           </Tooltip>
-        </Grid>
+        </Grid> */}
       </Grid>
     </>
   );
 }
 
-export default Wallets;
+export default LegalStats;

@@ -121,7 +121,7 @@ const Tables: React.FC<ReusableTableProps> = ({
           onRowsPerPageChange={onLimitChange}
           page={page}
           rowsPerPage={limit}
-          rowsPerPageOptions={[5, 10, 25, 50]}
+          rowsPerPageOptions={[5, 10,]}
         />
       </Box>
       )}

@@ -23,7 +23,9 @@ const apiUrl = {
   AdminStaff:`${baseUrl}accounts/admin-staff-profile/`,
 
   // lawyer 
-  lawyer:`${baseUrl}manage/lawyers/`
+  lawyerUrl:`${baseUrl}manage/lawyers/`,
+  ActiveLawyer:`${baseUrl}manage/lawyers/`,
+  searchLawyer:`${baseUrl}manage/lawyers/?`,
 
 };
 

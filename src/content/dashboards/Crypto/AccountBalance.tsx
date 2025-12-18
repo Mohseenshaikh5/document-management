@@ -1,355 +1,142 @@
-import {
-  Button,
-  Card,
-  Box,
-  Grid,
-  Typography,
-  useTheme,
-  styled,
-  Avatar,
-  Divider,
-  alpha,
-  ListItem,
-  ListItemText,
-  List,
-  ListItemAvatar
-} from '@mui/material';
-import TrendingUp from '@mui/icons-material/TrendingUp';
-import Text from 'src/components/Text';
+import React from 'react';
+import { Card, Grid, Box, Typography, useTheme, styled, Divider, List, ListItem, ListItemText, alpha } from '@mui/material';
 import Chart from 'react-apexcharts';
-import type { ApexOptions } from 'apexcharts';
-import { useSSR } from 'react-i18next';
-import { useState } from 'react';
-import CommonDialog from '../../../utils/commenModel';
+import { ApexOptions } from 'apexcharts';
+import TrendingUp from '@mui/icons-material/TrendingUp';
 
-const AvatarSuccess = styled(Avatar)(
-  ({ theme }) => `
-      background-color: ${theme.colors.success.main};
-      color: ${theme.palette.success.contrastText};
-      width: ${theme.spacing(8)};
-      height: ${theme.spacing(8)};
-      box-shadow: ${theme.colors.shadows.success};
-`
-);
-
-const ListItemAvatarWrapper = styled(ListItemAvatar)(
-  ({ theme }) => `
-  min-width: 0;
+// Styled component for the success highlight
+const AvatarSuccess = styled(Box)(({ theme }) => `
+  background-color: ${theme.palette.success.light};
+  color: ${theme.palette.success.dark};
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: ${theme.spacing(1)};
-  padding: ${theme.spacing(0.5)};
-  border-radius: 60px;
-  background: ${
-    theme.palette.mode === 'dark'
-      ? theme.colors.alpha.trueWhite[30]
-      : alpha(theme.colors.alpha.black[100], 0.07)
-  };
+  border-radius: 8px;
+  margin-right: ${theme.spacing(2)};
+`);
 
-  img {
-    background: ${theme.colors.alpha.trueWhite[100]};
-    padding: ${theme.spacing(0.5)};
-    display: block;
-    border-radius: inherit;
-    height: ${theme.spacing(4.5)};
-    width: ${theme.spacing(4.5)};
-  }
-`
-);
-
-function AccountBalance() {
+const LegalCharts = () => {
   const theme = useTheme();
 
-  const [open,setOpen] = useState(false);
-
-  const chartOptions: ApexOptions = {
+  // 1. REVENUE ANALYTICS (Smooth Area Chart)
+  const revenueOptions: ApexOptions = {
     chart: {
+      id: 'revenue-analytics',
+      toolbar: { show: false },
       background: 'transparent',
-      stacked: false,
-      toolbar: {
-        show: false
+    },
+    stroke: { curve: 'smooth', width: 3 },
+    colors: [theme.palette.primary.main],
+    fill: {
+      type: 'gradient',
+      gradient: {
+        shadeIntensity: 1,
+        opacityFrom: 0.5,
+        opacityTo: 0.1,
+        stops: [0, 90, 100]
       }
     },
+    xaxis: {
+      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      labels: { style: { colors: theme.palette.text.secondary } },
+      axisBorder: { show: false },
+    },
+    yaxis: { labels: { show: false } },
+    grid: { borderColor: alpha(theme.palette.divider, 0.1) },
+    dataLabels: { enabled: false },
+    tooltip: { theme: theme.palette.mode }
+  };
+
+  // 2. ACTIVE CASE LOAD (Donut Chart)
+  const caseOptions: ApexOptions = {
+    chart: { background: 'transparent' },
+    labels: ['Active', 'Pending', 'Closed'],
+    colors: [theme.palette.primary.main, theme.palette.warning.main, theme.palette.success.main],
     plotOptions: {
       pie: {
         donut: {
-          size: '60%'
+          size: '75%',
+          labels: {
+            show: true,
+            total: {
+              show: true,
+              label: 'Total Cases',
+              color: theme.palette.text.primary,
+              formatter: () => '184'
+            }
+          }
         }
       }
     },
-    colors: ['#ff9900', '#1c81c2', '#333', '#5c6ac0'],
-    dataLabels: {
-      enabled: true,
-      formatter: function (val) {
-        return val + '%';
-      },
-      style: {
-        colors: [theme.colors.alpha.trueWhite[100]]
-      },
-      background: {
-        enabled: true,
-        foreColor: theme.colors.alpha.trueWhite[100],
-        padding: 8,
-        borderRadius: 4,
-        borderWidth: 0,
-        opacity: 0.3,
-        dropShadow: {
-          enabled: true,
-          top: 1,
-          left: 1,
-          blur: 1,
-          color: theme.colors.alpha.black[70],
-          opacity: 0.5
-        }
-      },
-      dropShadow: {
-        enabled: true,
-        top: 1,
-        left: 1,
-        blur: 1,
-        color: theme.colors.alpha.black[50],
-        opacity: 0.5
-      }
-    },
-    fill: {
-      opacity: 1
-    },
-    labels: ['Bitcoin', 'Ripple', 'Cardano', 'Ethereum'],
-    legend: {
-      labels: {
-        colors: theme.colors.alpha.trueWhite[100]
-      },
-      show: false
-    },
-    stroke: {
-      width: 0
-    },
-    theme: {
-      mode: theme.palette.mode
-    }
+    legend: { show: false },
+    stroke: { width: 0 },
+    dataLabels: { enabled: false },
+    theme: { mode: theme.palette.mode }
   };
 
-  const chartSeries = [10, 20, 25, 45];
-
   return (
-    <>
-    <Card>
-      <Grid spacing={0} container>
-        <Grid item xs={12} md={6}>
-          <Box p={4}>
-            <Typography
-              sx={{
-                pb: 3
-              }}
-              variant="h4"
-            >
-              Account Balance
-            </Typography>
-            <Box>
-              <Typography variant="h1" gutterBottom>
-                $54,584.23
-              </Typography>
-              <Typography
-                variant="h4"
-                fontWeight="normal"
-                color="text.secondary"
-              >
-                1.0045983485234 BTC
-              </Typography>
-              <Box
-                display="flex"
-                sx={{
-                  py: 4
-                }}
-                alignItems="center"
-              >
-                <AvatarSuccess
-                  sx={{
-                    mr: 2
-                  }}
-                  variant="rounded"
-                >
-                  <TrendingUp fontSize="large" />
-                </AvatarSuccess>
-                <Box>
-                  <Typography variant="h4">+ $3,594.00</Typography>
-                  <Typography variant="subtitle2" noWrap>
-                    this month
-                  </Typography>
+    <Box >
+      <Grid container spacing={2}>
+        
+        {/* REVENUE ANALYTICS CARD */}
+        <Grid item xs={7} >
+          <Card sx={{ height: '100%' }}>
+            <Grid container>
+              <Grid item xs={12} md={5}>
+                <Box p={4}>
+                  <Typography variant="h4" fontWeight="bold">Revenue Analytics</Typography>
+                  <Typography variant="h2" sx={{ my: 2 }}>$54,584</Typography>
+                  <Box display="flex" alignItems="center">
+                    <AvatarSuccess><TrendingUp /></AvatarSuccess>
+                    <Box>
+                      <Typography variant="h6" color="success.main">+$3,594</Typography>
+                      <Typography variant="caption" color="text.secondary">YTD Trend</Typography>
+                    </Box>
+                  </Box>
                 </Box>
-              </Box>
+              </Grid>
+              <Grid item xs={12} md={7} sx={{ position: 'relative' }}>
+                <Divider absolute orientation="vertical" sx={{ display: { xs: 'none', md: 'block' } }} />
+                <Box p={2}>
+                  <Chart options={revenueOptions} series={[{ name: 'Revenue', data: [31, 40, 28, 51, 42, 54] }]} type="area" height={250} />
+                </Box>
+              </Grid>
+            </Grid>
+          </Card>
+        </Grid>
+
+        {/* ACTIVE CASE LOAD CARD */}
+        <Grid item xs={5} >
+          <Card sx={{ height: '100%' }}>
+            <Box p={4}>
+              <Typography variant="h4" fontWeight="bold" mb={3}>Active Case Load</Typography>
+              <Grid container alignItems="center">
+                <Grid item xs={12} sm={7}>
+                  <Chart options={caseOptions} series={[45, 15, 20]} type="donut" height={230} />
+                </Grid>
+                <Grid item xs={12} sm={5}>
+                  <List disablePadding>
+                    {['Active', 'Pending', 'Closed'].map((status, i) => (
+                      <ListItem key={status} disableGutters>
+                        <ListItemText 
+                          primary={status} 
+                          secondary={`${[45, 15, 20][i]} Cases`}
+                          primaryTypographyProps={{ variant: 'subtitle1', fontWeight: 'bold' }} 
+                        />
+                      </ListItem>
+                    ))}
+                  </List>
+                </Grid>
+              </Grid>
             </Box>
-            <Grid container spacing={3}>
-              <Grid sm item>
-                <Button fullWidth variant="outlined">
-                  Send
-                </Button>
-              </Grid>
-              <Grid sm item>
-                <Button fullWidth variant="contained" onClick={()=>setOpen(true)}>
-                  Receive
-                </Button>
-              </Grid>
-            </Grid>
-          </Box>
+          </Card>
         </Grid>
-        <Grid
-          sx={{
-            position: 'relative'
-          }}
-          display="flex"
-          alignItems="center"
-          item
-          xs={12}
-          md={6}
-        >
-          <Box
-            component="span"
-            sx={{
-              display: { xs: 'none', md: 'inline-block' }
-            }}
-          >
-            <Divider absolute orientation="vertical" />
-          </Box>
-          <Box py={4} pr={4} flex={1}>
-            <Grid container spacing={0}>
-              <Grid
-                xs={12}
-                sm={5}
-                item
-                display="flex"
-                justifyContent="center"
-                alignItems="center"
-              >
-                <Chart
-                  height={250}
-                  options={chartOptions}
-                  series={chartSeries}
-                  type="donut"
-                />
-              </Grid>
-              <Grid xs={12} sm={7} item display="flex" alignItems="center">
-                <List
-                  disablePadding
-                  sx={{
-                    width: '100%'
-                  }}
-                >
-                  <ListItem disableGutters>
-                    <ListItemAvatarWrapper>
-                      <img
-                        alt="BTC"
-                        src="/static/images/placeholders/logo/bitcoin.png"
-                      />
-                    </ListItemAvatarWrapper>
-                    <ListItemText
-                      primary="BTC"
-                      primaryTypographyProps={{ variant: 'h5', noWrap: true }}
-                      secondary="Bitcoin"
-                      secondaryTypographyProps={{
-                        variant: 'subtitle2',
-                        noWrap: true
-                      }}
-                    />
-                    <Box>
-                      <Typography align="right" variant="h4" noWrap>
-                        20%
-                      </Typography>
-                      <Text color="success">+2.54%</Text>
-                    </Box>
-                  </ListItem>
-                  <ListItem disableGutters>
-                    <ListItemAvatarWrapper>
-                      <img
-                        alt="XRP"
-                        src="/static/images/placeholders/logo/ripple.png"
-                      />
-                    </ListItemAvatarWrapper>
-                    <ListItemText
-                      primary="XRP"
-                      primaryTypographyProps={{ variant: 'h5', noWrap: true }}
-                      secondary="Ripple"
-                      secondaryTypographyProps={{
-                        variant: 'subtitle2',
-                        noWrap: true
-                      }}
-                    />
-                    <Box>
-                      <Typography align="right" variant="h4" noWrap>
-                        10%
-                      </Typography>
-                      <Text color="error">-1.22%</Text>
-                    </Box>
-                  </ListItem>
-                  <ListItem disableGutters>
-                    <ListItemAvatarWrapper>
-                      <img
-                        alt="ADA"
-                        src="/static/images/placeholders/logo/cardano.png"
-                      />
-                    </ListItemAvatarWrapper>
-                    <ListItemText
-                      primary="ADA"
-                      primaryTypographyProps={{ variant: 'h5', noWrap: true }}
-                      secondary="Cardano"
-                      secondaryTypographyProps={{
-                        variant: 'subtitle2',
-                        noWrap: true
-                      }}
-                    />
-                    <Box>
-                      <Typography align="right" variant="h4" noWrap>
-                        40%
-                      </Typography>
-                      <Text color="success">+10.50%</Text>
-                    </Box>
-                  </ListItem>
-                  <ListItem disableGutters>
-                    <ListItemAvatarWrapper>
-                      <img
-                        alt="ETH"
-                        src="/static/images/placeholders/logo/ethereum.png"
-                      />
-                    </ListItemAvatarWrapper>
-                    <ListItemText
-                      primary="ETH"
-                      primaryTypographyProps={{ variant: 'h5', noWrap: true }}
-                      secondary="Ethereum"
-                      secondaryTypographyProps={{
-                        variant: 'subtitle2',
-                        noWrap: true
-                      }}
-                    />
-                    <Box>
-                      <Typography align="right" variant="h4" noWrap>
-                        30%
-                      </Typography>
-                      <Text color="error">-12.38%</Text>
-                    </Box>
-                  </ListItem>
-                </List>
-              </Grid>
-            </Grid>
-          </Box>
-        </Grid>
+
       </Grid>
-    </Card>
-
-       <CommonDialog
-        open={open}
-        title="Delete Item?"
-        content="Are you sure you want to delete this item?"
-        onClose={() => setOpen(false)}
-        onConfirm={() => {
-          console.log("Item deleted");
-          setOpen(false);
-        }}
-        confirmText="Delete"
-        cancelText="Cancel"
-      />
-    </>
+    </Box>
   );
-}
+};
 
-export default AccountBalance;
+export default LegalCharts;
