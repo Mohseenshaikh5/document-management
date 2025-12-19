@@ -1,29 +1,44 @@
-import axios from "axios";
+import axios from 'axios';
 
-const baseUrl = "https://legal-api.faimsoft.com/";
-
-
+// const baseUrl = "http://localhost:8000/";
+const baseUrl = 'https://legal-api.faimsoft.com/';
 
 const apiUrl = {
   baseUrl: `${baseUrl}`,
   login: `${baseUrl}auth/sign-in/`,
   signUp:`${baseUrl}auth/sign-up/`,
- 
+  faqUrl:`${baseUrl}core/faqs/`,
+  specializations:`${baseUrl}core/specializations/`,
+  consultations:`${baseUrl}workflow/consultations/`,
+  
+  sendResetEmail: `${baseUrl}auth/reset-send-email/`,
+  verifyOtp: `${baseUrl}auth/verify-email-otp/`,
+  resetPassword: `${baseUrl}auth/reset-password-email/`,
+  imgUrl:`${baseUrl}accounts`,
+
+  // user Account
+  profileUrl:`${baseUrl}accounts/profile/`,
+  account_Update:`${baseUrl}accounts/update-account/`,
+  lawyer_Profile:`${baseUrl}accounts/lawyer-profile/`,
+  AdminStaff:`${baseUrl}accounts/admin-staff-profile/`,
+
+  // lawyer 
+  lawyerUrl:`${baseUrl}manage/lawyers/`,
+  ActiveLawyer:`${baseUrl}manage/lawyers/`,
+  searchLawyer:`${baseUrl}manage/lawyers/?`,
+
 };
 
-const role = sessionStorage.getItem("role");
-
-
-
+const role = sessionStorage.getItem('role');
 
 export { baseUrl, apiUrl };
 
 export function apiCallUnsecureGet(api, response, error) {
-  console.log("apiCallSecureGet ", api);
+  console.log('apiCallSecureGet ', api);
   axios
     .get(api)
     .then((res) => {
-      console.warn("result", res);
+      console.warn('result', res);
       const result = res.data;
       if (result.code === 200) {
         response(result);
@@ -39,25 +54,25 @@ export function apiCallUnsecureGet(api, response, error) {
         console.log(`Error 2 >> ${err.request} `);
         error(err.request);
       } else {
-        console.log("Error 3 >>", err.message);
+        console.log('Error 3 >>', err.message);
         error(`Error >> ${err.message} `);
       }
       console.log(err.config);
       error(`Error 4 >> ${err.message} `);
     });
 }
-
+const accessToken = sessionStorage.getItem('accessToken') || '';
 export function apiCallSecureGet(api, response, error) {
-  console.log("apiCallSecureGet ", api);
-  console.log("token ", `Token ${accessToken} `);
+  console.log('apiCallSecureGet ', api);
+  console.log('token ', `Token ${accessToken} `);
   axios
     .get(api, {
       headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
+        Authorization: `Bearer ${accessToken}`
+      }
     })
     .then((res) => {
-      console.warn("result", res);
+      console.warn('result', res);
       const result = res.data;
       if (result.code === 200) {
         response(result);
@@ -73,7 +88,7 @@ export function apiCallSecureGet(api, response, error) {
         console.log(`Error 2 >> ${err.request} `);
         error(err.request);
       } else {
-        console.log("Error 3 >>", err.message);
+        console.log('Error 3 >>', err.message);
         error(`Error >> ${err.message} `);
       }
       console.log(err.config);
@@ -82,17 +97,17 @@ export function apiCallSecureGet(api, response, error) {
 }
 
 export function apiCallPostWithForm(api, form, response, error) {
-  console.log("uploadFile ", api);
+  console.log('uploadFile ', api);
 
   axios
     .post(api, form, {
       headers: {
-        "Content-Type": "multipart/form-data",
-        Authorization: `Bearer ${accessToken} `,
-      },
+        'Content-Type': 'multipart/form-data',
+        Authorization: `Bearer ${accessToken} `
+      }
     })
     .then((res) => {
-      console.warn("result", res);
+      console.warn('result', res);
       const result = res.data;
       if (result.code === 200) {
         response(result);
@@ -107,7 +122,7 @@ export function apiCallPostWithForm(api, form, response, error) {
         console.log(err.request);
         error(err.request);
       } else {
-        console.log("Error", err.message);
+        console.log('Error', err.message);
         error(`Error ${err.message} `);
       }
       console.log(err.config);
@@ -115,17 +130,17 @@ export function apiCallPostWithForm(api, form, response, error) {
 }
 
 export function apiCallPutWithForm(api, form, response, error) {
-  console.log("uploadFile ", api);
+  console.log('uploadFile ', api);
 
   axios
     .put(api, form, {
       headers: {
-        "Content-Type": "multipart/form-data",
-        Authorization: `Token ${accessToken} `,
-      },
+        'Content-Type': 'multipart/form-data',
+        Authorization: `Token ${accessToken} `
+      }
     })
     .then((res) => {
-      console.warn("result", res);
+      console.warn('result', res);
       const result = res.data;
       if (result.code === 200) {
         response(result);
@@ -140,15 +155,15 @@ export function apiCallPutWithForm(api, form, response, error) {
         console.log(err.request);
         error(err.request);
       } else {
-        console.log("Error", err.message);
+        console.log('Error', err.message);
         error(`Error ${err.message} `);
       }
-      console.log("Error", err.response);
+      console.log('Error', err.response);
     });
 }
 
 export function uploadFile(api, name, file, response, error) {
-  console.log("uploadFile ", api);
+  console.log('uploadFile ', api);
   console.log(name, file.name);
 
   const formData = new FormData();
@@ -156,12 +171,12 @@ export function uploadFile(api, name, file, response, error) {
   axios
     .post(api, formData, {
       headers: {
-        "Content-Type": "multipart/form-data",
-        Authorization: `Token ${accessToken} `,
-      },
+        'Content-Type': 'multipart/form-data',
+        Authorization: `Token ${accessToken} `
+      }
     })
     .then((res) => {
-      console.warn("result", res);
+      console.warn('result', res);
       const result = res.data;
       if (result.code === 200) {
         response(result);
@@ -176,7 +191,7 @@ export function uploadFile(api, name, file, response, error) {
         console.log(err.request);
         error(err.request);
       } else {
-        console.log("Error", err.message);
+        console.log('Error', err.message);
         error(`Error ${err.message} `);
       }
       console.log(err.config);
@@ -184,17 +199,17 @@ export function uploadFile(api, name, file, response, error) {
 }
 
 export function apiCallPostFormData(api, formData, response, error) {
-  console.log("apiCallPostFormData ", api);
+  console.log('apiCallPostFormData ', api);
 
   axios
     .post(api, formData, {
       headers: {
-        "Content-Type": "multipart/form-data",
-        Authorization: `Token ${accessToken} `,
-      },
+        'Content-Type': 'multipart/form-data',
+        Authorization: `Token ${accessToken} `
+      }
     })
     .then((res) => {
-      console.warn("result", res);
+      console.warn('result', res);
       const result = res.data;
       if (result.code === 200) {
         response(result);
@@ -209,7 +224,7 @@ export function apiCallPostFormData(api, formData, response, error) {
         console.log(err.request);
         error(err.request);
       } else {
-        console.log("Error", err.message);
+        console.log('Error', err.message);
         error(`Error ${err.message} `);
       }
       console.log(err.config);
@@ -218,15 +233,15 @@ export function apiCallPostFormData(api, formData, response, error) {
 
 export function apiCallSecureDelete(api, id, response, error) {
   const url = `${api}?id = ${id} `;
-  console.log("apiCallSecureDelete ", url);
+  console.log('apiCallSecureDelete ', url);
   axios
     .delete(url, {
       headers: {
-        Authorization: `Token ${accessToken} `,
-      },
+        Authorization: `Token ${accessToken} `
+      }
     })
     .then((res) => {
-      console.warn("result", res);
+      console.warn('result', res);
       const result = res.data;
       if (result.code === 200) {
         response(result);
@@ -241,7 +256,7 @@ export function apiCallSecureDelete(api, id, response, error) {
         console.log(err.request);
         error(err.request);
       } else {
-        console.log("Error", err.message);
+        console.log('Error', err.message);
         error(`Error ${err.message} `);
       }
       console.log(err.config);
@@ -249,12 +264,12 @@ export function apiCallSecureDelete(api, id, response, error) {
 }
 
 export function apiPostUnsecure(api, data, response, error) {
-  console.log("apiPostUnsecure ", api, "data ", data);
+  console.log('apiPostUnsecure ', api, 'data ', data);
 
   axios
     .post(api, data)
     .then((res) => {
-      console.warn("result", res);
+      console.warn('result', res);
 
       const result = res.data;
       if (result.code === 200) {
@@ -270,7 +285,7 @@ export function apiPostUnsecure(api, data, response, error) {
         console.log(err.request);
         error(err.request);
       } else {
-        console.log("Error", err.message);
+        console.log('Error', err.message);
         error(`Error ${err.message} `);
       }
       console.log(err.config);
@@ -278,16 +293,16 @@ export function apiPostUnsecure(api, data, response, error) {
 }
 
 export function apiPostSecure(api, data, response, onError) {
-  console.log("apiPostSecure ", api, "data ", data);
+  console.log('apiPostSecure ', api, 'data ', data);
 
   axios
     .post(api, data, {
       headers: {
-        Authorization: `Bearer ${accessToken} `,
-      },
+        Authorization: `Bearer ${accessToken} `
+      }
     })
     .then((res) => {
-      console.log("result", res.data);
+      console.log('result', res.data);
 
       const result = res.data;
 
@@ -299,7 +314,7 @@ export function apiPostSecure(api, data, response, onError) {
     })
     .catch((err) => {
       try {
-        console.log("error", err.response);
+        console.log('error', err.response);
 
         if (err.response) {
           onError(err.response.data.msg);
@@ -307,28 +322,28 @@ export function apiPostSecure(api, data, response, onError) {
           console.log(err.request);
           onError(err.request);
         } else {
-          console.log("Error", err.message);
+          console.log('Error', err.message);
           onError(`Error ${err.message} `);
         }
       } catch (e) {
         console.log(e);
-        onError("Something went wrong!");
+        onError('Something went wrong!');
       }
       console.log(err.config);
     });
 }
 
 export function apiPutSecure(api, data, response, error) {
-  console.log("apiPutSecure ", api, "data ", data);
+  console.log('apiPutSecure ', api, 'data ', data);
 
   axios
     .put(api, data, {
       headers: {
-        Authorization: `Bearer ${accessToken} `,
-      },
+        Authorization: `Bearer ${accessToken} `
+      }
     })
     .then((res) => {
-      console.warn("result", res);
+      console.warn('result', res);
 
       const result = res.data;
 
@@ -345,7 +360,7 @@ export function apiPutSecure(api, data, response, error) {
         console.log(err.request);
         error(err.request);
       } else {
-        console.log("Error", err.message);
+        console.log('Error', err.message);
         error(`Error ${err.message} `);
       }
       console.log(err.config);
@@ -356,11 +371,11 @@ export async function apiCallSecureDeleteUrl(api, response, error) {
   axios
     .delete(api, {
       headers: {
-        Authorization: `Token ${accessToken} `,
-      },
+        Authorization: `Token ${accessToken} `
+      }
     })
     .then((res) => {
-      console.warn("result", res);
+      console.warn('result', res);
       const result = res.data;
       if (result.code === 200) {
         response(result);
@@ -375,7 +390,7 @@ export async function apiCallSecureDeleteUrl(api, response, error) {
         console.log(err.request);
         error(err.request);
       } else {
-        console.log("Error", err.message);
+        console.log('Error', err.message);
         error(`Error ${err.message} `);
       }
       console.log(err.config);
@@ -383,20 +398,20 @@ export async function apiCallSecureDeleteUrl(api, response, error) {
 }
 
 export function apiDeleteSecureWithoutURL(api, data, response, onError) {
-  console.log("apiDeleteSecureWithoutURL ", api, "data ", data);
+  console.log('apiDeleteSecureWithoutURL ', api, 'data ', data);
   const token = accessToken;
-  console.log("token api", token);
+  console.log('token api', token);
 
   axios
     .delete(api, {
       headers: {
         Authorization: `Bearer ${token} `,
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json'
       },
-      data: data,
+      data: data
     })
     .then((res) => {
-      console.log("result", res.data);
+      console.log('result', res.data);
 
       const result = res.data;
 
@@ -408,7 +423,7 @@ export function apiDeleteSecureWithoutURL(api, data, response, onError) {
     })
     .catch((err) => {
       try {
-        console.log("error", err.response);
+        console.log('error', err.response);
 
         if (err.response) {
           onError(err.response.data.msg);
@@ -416,12 +431,12 @@ export function apiDeleteSecureWithoutURL(api, data, response, onError) {
           console.log(err.request);
           onError(err.request);
         } else {
-          console.log("Error", err.message);
+          console.log('Error', err.message);
           onError(`Error ${err.message} `);
         }
       } catch (e) {
         console.log(e);
-        onError("Something went wrong!");
+        onError('Something went wrong!');
       }
       console.log(err.config);
     });
@@ -430,19 +445,19 @@ export function apiDeleteSecureWithoutURL(api, data, response, onError) {
 export default apiCallUnsecureGet;
 //
 export function apiCallSecureGetWithBody(api, data, response, onError) {
-  console.log("apiGetSecure URL:", api);
-  console.log("apiGetSecure Data:", data);
+  console.log('apiGetSecure URL:', api);
+  console.log('apiGetSecure Data:', data);
 
   axios
     .get(api, {
       headers: {
         Authorization: `Bearer ${accessToken}`,
-        "Content-Type": "application/json", 
+        'Content-Type': 'application/json' // Set content type for the body
       },
-      data: data, 
+      data: data // Attach data to the request body
     })
     .then((res) => {
-      console.log("result", res.data);
+      console.log('result', res.data);
 
       const result = res.data;
 
@@ -454,7 +469,7 @@ export function apiCallSecureGetWithBody(api, data, response, onError) {
     })
     .catch((err) => {
       try {
-        console.log("error", err.response);
+        console.log('error', err.response);
 
         if (err.response) {
           onError(err.response.data.msg);
@@ -462,12 +477,12 @@ export function apiCallSecureGetWithBody(api, data, response, onError) {
           console.log(err.request);
           onError(err.request);
         } else {
-          console.log("Error", err.message);
+          console.log('Error', err.message);
           onError(`Error ${err.message}`);
         }
       } catch (e) {
         console.log(e);
-        onError("Something went wrong!");
+        onError('Something went wrong!');
       }
       console.log(err.config);
     });

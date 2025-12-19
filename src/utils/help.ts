@@ -1,0 +1,57 @@
+import { format } from 'date-fns';
+import { MaleImage, FemaleImage } from "../utils/image";
+import { apiUrl } from "../utils/apis";
+
+
+const ImgUrl = apiUrl.imgUrl;
+
+export const formatDMY = (dateString: string): string => {
+  if (!dateString) return "-";
+
+  const date = new Date(dateString);
+
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = date.getFullYear();
+
+  return `${day}-${month}-${year}`;
+};
+
+ export const formatDate = (dateString?: string) => {
+  if (!dateString) return "N/A";
+
+  const date = new Date(dateString);
+  if (isNaN(date.getTime())) return "Invalid Date";
+
+  return format(date, "MMMM d, yyyy, hh:mm a");
+};
+export const getStatusColor = (status: string ): string => {
+  const colors: Record<string, string> = {
+    pending: "#f59e0b",   // yellow
+    completed: "#16a34a", // green
+    rejected: "#dc2626",  // red
+    cancelled: "#ef4444", // light red
+    inprogress: "#3b82f6", // blue
+  };
+
+  return colors[status.toLowerCase()] || "#6b7280"; // default gray
+};
+
+export const getAvatar = (
+  pic?: string,
+  gender?: string
+): string => {
+  if (pic) {
+    return `${ImgUrl}${pic}`;
+  }
+
+  if (gender === "M") {
+    return MaleImage;
+  }
+
+  if (gender === "F") {
+    return FemaleImage;
+  }
+
+  return MaleImage;
+};

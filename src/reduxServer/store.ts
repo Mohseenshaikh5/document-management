@@ -3,6 +3,11 @@ import userReducer from './slices/userSlice'
 import { loginAuth } from "./services/auth/auth";
 import themeReducer from "../reduxServer/slices/themSlices";
 import languageReducer from '../reduxServer/slices/languageSlice'
+import { faqApiFetching } from "./services/faqs";
+import { specializationsApiFetching } from "./services/specializations";
+import { ConsultationsApiFetching } from "./services/consultations";
+import { profileApi } from "./services/userAccount";
+import { lawyerApi } from "./services/lawyer";
 
 export const store = configureStore({
 
@@ -11,9 +16,28 @@ export const store = configureStore({
     theme: themeReducer,
     language: languageReducer,
     [loginAuth.reducerPath]: loginAuth.reducer,
+    [faqApiFetching.reducerPath]: faqApiFetching.reducer,
+    [specializationsApiFetching.reducerPath]: specializationsApiFetching.reducer,
+     [ConsultationsApiFetching.reducerPath]: ConsultationsApiFetching.reducer,
+     [profileApi.reducerPath]: profileApi.reducer,
+     [lawyerApi.reducerPath]: lawyerApi.reducer,
+
+
+
+
+
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(loginAuth.middleware),
+    getDefaultMiddleware().concat(
+      loginAuth.middleware,
+      faqApiFetching.middleware,
+      specializationsApiFetching.middleware,
+      ConsultationsApiFetching.middleware,
+      profileApi.middleware,
+      lawyerApi.middleware,
+
+
+    ),
 });
 
 // Types for TS

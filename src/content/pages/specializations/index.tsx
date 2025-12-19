@@ -1,0 +1,198 @@
+import React, { useState } from "react";
+import { Box, Card, Container } from "@mui/material";
+import Accordions from "../../../components/Accordion";
+import PageTitleWrapper from "../../../components/PageTitleWrapper";
+import PageHeader from "../../../components/pageHeader";
+import AddSpecializationsForm from "./addSpecializations";
+import {
+  useDeleteSpecializationMutation,
+  useGetSpecializationListQuery,
+  usePostSpecializationMutation,
+  useUpdateSpecializationMutation,
+} from "../../../reduxServer/services/specializations/index";
+import Loader from "../../../components/Loader";
+import { showToast } from "../../../utils/toastfy";
+import { useTranslation } from "react-i18next";
+import CommonDialog from "../../../utils/commenModel";
+import { PageIcons } from "../../../assets/icons";
+
+interface formValues {
+  id?: number | string;
+  name_en: string;
+  description_en: string;
+  name_ar: string;
+  description_ar: string;
+  
+}
+
+const defaultFaqValues: formValues = {
+  id: "",
+  name_en: "",
+  name_ar: "",
+  description_en: "",
+  description_ar: "",
+};
+
+const Specializations = () => {
+  const { t } = useTranslation();
+
+  const [openModel, setOpenModel] = useState(false);
+  const [specializationsForm, setSpecializationsForm] = useState<formValues>(defaultFaqValues);
+
+  const [deleteTarget, setDeleteTarget] = useState<any>(null);
+  const [openAlert, setOpenAlert] = useState(false);
+
+  const { data, isLoading, refetch } = useGetSpecializationListQuery();
+  const [addSpecializations] = usePostSpecializationMutation();
+  const [updateSpecializations] = useUpdateSpecializationMutation();
+  const [deleteSpecializations] = useDeleteSpecializationMutation();
+
+
+  const SpecializationsList =
+    data?.data?.flatMap((item: any) => [
+      {
+        id: item.id,
+        title: item.name_en,
+        Sub_title: "",
+        content: item.description_en,
+        Sub_content: "",
+        lang: "en",
+        full: item,
+      },
+      {
+        id: item.id,
+        title: item.name_ar,
+        Sub_title: "",
+        content: item.description_ar,
+        Sub_content: "",
+        lang: "ar",
+        full: item,
+      }
+    ]) || [];
+
+
+  const resetForm = () => setSpecializationsForm(defaultFaqValues);
+
+  const handleEdit = (item: any) => {
+    const f = item.full;
+
+    setSpecializationsForm({
+      id: f.id,
+      name_en: f.name_en,
+      name_ar: f.name_ar,
+      description_en: f.description_en,
+      description_ar: f.description_ar,
+    });
+
+    setOpenModel(true);
+  };
+  const handleModalClose = () => {
+    resetForm();
+    setOpenModel(false);
+  };
+
+
+   const handleSubmit = async (form: formValues) => {
+    try {
+      if (specializationsForm.id) {
+        const res = await updateSpecializations({
+          id: specializationsForm.id,
+          data: form,
+        }).unwrap();
+
+        showToast("success", res?.message);
+      } else {
+        const res = await addSpecializations(form).unwrap();
+        showToast("success", res.message);
+      }
+
+      refetch();
+      handleModalClose();
+    } catch (err: any) {
+      console.error("FAQ Submit Error:", err);
+      showToast("error", err?.data?.message || "Something went wrong");
+      handleModalClose();
+    }
+  };
+  const handleDeleteClick = (item: any) => {
+    console.log("Delete Values>>>>>",item)
+    setDeleteTarget({
+      id: item.id,
+      name_en: item.title,
+      name_ar: item.sub_title,
+      description_en: item.content,
+      description_ar: item.sub_content,
+    });
+    setOpenAlert(true);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget?.id) return;
+
+    try {
+      const res = await deleteSpecializations(deleteTarget.id).unwrap();
+      showToast("success", res.message);
+      refetch();
+    } catch (err) {
+      console.error(err);
+      showToast("error", "Failed to delete Specializations");
+    }
+
+    setOpenAlert(false);
+    setDeleteTarget(null);
+  };
+
+  return (
+    <>
+      <PageTitleWrapper>
+        <PageHeader
+          title={t("Specialization")}
+          buttonLabel={t("addNew")}
+          onButtonClick={() => setOpenModel(true)}
+          startIcon={<PageIcons.Add/>}
+        />
+      </PageTitleWrapper>
+
+      <Box
+        sx={{
+          height: "calc(100vh - 180px)",
+          overflowY: "auto",
+          padding: 2,
+        }}
+      >
+        <Container maxWidth="lg">
+          {isLoading ? (
+            <Loader size={60} />
+          ) : (
+            <Card sx={{ minHeight: "500px" }}>
+              <Accordions
+                items={SpecializationsList}
+                onEdit={handleEdit}
+                onDelete={handleDeleteClick}
+              />
+            </Card>
+          )}
+        </Container>
+      </Box>
+
+      <AddSpecializationsForm
+        open={openModel}
+        title={specializationsForm.id ? t("editeSpecialization") : t("addNew")}
+        onClose={handleModalClose}
+        onSubmit={handleSubmit}
+        initialValues={specializationsForm}
+      />
+
+      <CommonDialog
+        open={openAlert}
+        onClose={() => setOpenAlert(false)}
+        title="Are you sure you want to delete this Specializations?"
+        content={deleteTarget?.name_en}
+        onConfirm={confirmDelete}
+        confirmText="Confirm"
+      />
+    </>
+  );
+};
+
+export default Specializations;

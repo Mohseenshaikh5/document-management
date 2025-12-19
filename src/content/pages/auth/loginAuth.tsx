@@ -74,16 +74,15 @@ const LoginAuth = () => {
     try {
       const res: any = await loginuser(payload).unwrap();
 
-      if (res.code === 200) {
+      if (res?.code === 200) {
         dispatch(loginSuccess({ user: setAccountSession(res), token: setAccessTkenSession(res?.data?.access) }));
-
-        showToast("success", "Login Successfully");
+        showToast("success", res?.msg || "Login Successfully");
         navigate("/dashboards/crypto");
       } else {
-        showToast("error", res.message || "Login failed");
+        showToast("error", res?.msg || "Login failed");
       }
     } catch (err: any) {
-      showToast("error", err?.data?.message || "Invalid credentials");
+      showToast("error", err?.data?.msg || "Login failed");
     }
   };
 
@@ -112,7 +111,7 @@ const LoginAuth = () => {
             borderRadius: 1,
           }}
         >
-          {/* Heading */}
+         
           <Typography variant="h3" fontWeight={700}>
             {t("Sign_in")}
           </Typography>
@@ -144,7 +143,7 @@ const LoginAuth = () => {
               }}
             />
 
-            {/* Password */}
+            
             <TextField
               fullWidth
               label={t("passWord")}

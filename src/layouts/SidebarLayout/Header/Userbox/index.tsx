@@ -26,6 +26,7 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch } from "react-redux";
 import { logout } from "../../../../reduxServer/slices/userSlice";
 import { getUserBasicDetails } from '../../../../utils/session';
+import { apiUrl } from '../../../../utils/apis';
 
 const UserBoxButton = styled(Button)(
   ({ theme }) => `
@@ -68,8 +69,8 @@ function HeaderUserbox() {
 
   const user = {
     name: `${userProfile?.first_name} ${userProfile?.last_name}`,
-    avatar: userProfile.mobile,
-    jobtitle: userProfile.mobile
+    avatar:apiUrl?.imgUrl+userProfile?.pic,
+    jobtitle: userProfile?.mobile
   };
 
   const ref = useRef<any>(null);
@@ -130,7 +131,7 @@ function HeaderUserbox() {
         </MenuUserBox>
         <Divider sx={{ mb: 0 }} />
         <List sx={{ p: 1 }} component="nav">
-          <ListItem button to="/management/profile/details" component={NavLink}>
+          <ListItem button to="/page/userProfile" component={NavLink}>
             <AccountBoxTwoToneIcon fontSize="small" />
             <ListItemText primary="My Profile" />
           </ListItem>

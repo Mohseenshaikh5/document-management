@@ -9,12 +9,14 @@ import {
   Switch,
   ListItemAvatar,
   Avatar,
-  styled
+  styled,
+  Typography,
+  Box
 } from '@mui/material';
-import LockTwoToneIcon from '@mui/icons-material/LockTwoTone';
-import PhoneLockedTwoToneIcon from '@mui/icons-material/PhoneLockedTwoTone';
-import EmailTwoToneIcon from '@mui/icons-material/EmailTwoTone';
-import Text from 'src/components/Text';
+import GavelTwoToneIcon from '@mui/icons-material/GavelTwoTone';
+import TimerTwoToneIcon from '@mui/icons-material/TimerTwoTone';
+import VerifiedUserTwoToneIcon from '@mui/icons-material/VerifiedUserTwoTone';
+import Text from 'src/components/Text'; // Assuming this is your custom text component
 
 const AvatarWrapperError = styled(Avatar)(
   ({ theme }) => `
@@ -37,114 +39,139 @@ const AvatarWrapperWarning = styled(Avatar)(
 `
 );
 
-function AccountSecurity() {
-  const [checked, setChecked] = useState(['phone_verification']);
+function CaseApprovals() {
+  // Managing which cases are "Active" via switch state
+  const [activeCases, setActiveCases] = useState(['case_01', 'lawyer_01']);
 
   const handleToggle = (value: string) => () => {
-    const currentIndex = checked.indexOf(value);
-    const newChecked = [...checked];
+    const currentIndex = activeCases.indexOf(value);
+    const newActive = [...activeCases];
 
     if (currentIndex === -1) {
-      newChecked.push(value);
+      newActive.push(value);
     } else {
-      newChecked.splice(currentIndex, 1);
+      newActive.splice(currentIndex, 1);
     }
 
-    setChecked(newChecked);
+    setActiveCases(newActive);
   };
 
   return (
     <Card>
-      <CardHeader title="Account Security" />
+      <CardHeader 
+        title="Active Cases & Pending Approvals" 
+        subheader="Manage lawyer verifications and case statuses"
+      />
       <Divider />
       <List disablePadding>
-        <ListItem
-          sx={{
-            py: 2
-          }}
-        >
-          <ListItemAvatar>
-            <AvatarWrapperError>
-              <LockTwoToneIcon />
-            </AvatarWrapperError>
-          </ListItemAvatar>
-          <ListItemText
-            primary={<Text color="black">2FA Authentication</Text>}
-            primaryTypographyProps={{
-              variant: 'body1',
-              fontWeight: 'bold',
-              color: 'textPrimary',
-              gutterBottom: true,
-              noWrap: true
-            }}
-            secondary={<Text color="error">Disabled</Text>}
-            secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
-          />
-          <Switch
-            edge="end"
-            color="primary"
-            onChange={handleToggle('2fa')}
-            checked={checked.indexOf('2fa') !== -1}
-          />
-        </ListItem>
-        <Divider />
-        <ListItem
-          sx={{
-            py: 2
-          }}
-        >
-          <ListItemAvatar>
-            <AvatarWrapperSuccess>
-              <PhoneLockedTwoToneIcon />
-            </AvatarWrapperSuccess>
-          </ListItemAvatar>
-          <ListItemText
-            primary={<Text color="black">Phone Verification</Text>}
-            primaryTypographyProps={{
-              variant: 'body1',
-              fontWeight: 'bold',
-              color: 'textPrimary',
-              gutterBottom: true,
-              noWrap: true
-            }}
-            secondary={<Text color="success">Active</Text>}
-            secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
-          />
-          <Switch
-            edge="end"
-            color="primary"
-            onChange={handleToggle('phone_verification')}
-            checked={checked.indexOf('phone_verification') !== -1}
-          />
-        </ListItem>
-        <Divider />
-        <ListItem
-          sx={{
-            py: 2
-          }}
-        >
+        
+        {/* Pending Lawyer Approval */}
+        <ListItem sx={{ py: 2 }}>
           <ListItemAvatar>
             <AvatarWrapperWarning>
-              <EmailTwoToneIcon />
+              <VerifiedUserTwoToneIcon />
             </AvatarWrapperWarning>
           </ListItemAvatar>
           <ListItemText
-            primary={<Text color="black">Recovery Email</Text>}
+            primary={<Text color="black">Lawyer: Jane Doe</Text>}
             primaryTypographyProps={{
               variant: 'body1',
               fontWeight: 'bold',
-              color: 'textPrimary',
               gutterBottom: true,
               noWrap: true
             }}
-            secondary={<Text color="warning">Not completed</Text>}
+            secondary={<Text color="warning">Pending Verification</Text>}
+            secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
+          />
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <Typography variant="caption" sx={{ mr: 1, color: 'text.secondary' }}>
+              Approve
+            </Typography>
+            <Switch
+              edge="end"
+              color="primary"
+              onChange={handleToggle('lawyer_01')}
+              checked={activeCases.indexOf('lawyer_01') !== -1}
+            />
+          </Box>
+        </ListItem>
+        <Divider />
+
+        {/* High Priority Active Case */}
+        <ListItem sx={{ py: 2 }}>
+          <ListItemAvatar>
+            <AvatarWrapperSuccess>
+              <GavelTwoToneIcon />
+            </AvatarWrapperSuccess>
+          </ListItemAvatar>
+          <ListItemText
+            primary={<Text color="black">Case #4402 - Corporate Dispute</Text>}
+            primaryTypographyProps={{
+              variant: 'body1',
+              fontWeight: 'bold',
+              gutterBottom: true,
+              noWrap: true
+            }}
+            secondary={<Text color="success">Active / Ongoing</Text>}
             secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
           />
           <Switch
             edge="end"
             color="primary"
-            onChange={handleToggle('recovery_email')}
-            checked={checked.indexOf('recovery_email') !== -1}
+            onChange={handleToggle('case_01')}
+            checked={activeCases.indexOf('case_01') !== -1}
+          />
+        </ListItem>
+        <Divider />
+               <ListItem sx={{ py: 2 }}>
+          <ListItemAvatar>
+            <AvatarWrapperSuccess>
+              <GavelTwoToneIcon />
+            </AvatarWrapperSuccess>
+          </ListItemAvatar>
+          <ListItemText
+            primary={<Text color="black">Case #4402 - Corporate Dispute</Text>}
+            primaryTypographyProps={{
+              variant: 'body1',
+              fontWeight: 'bold',
+              gutterBottom: true,
+              noWrap: true
+            }}
+            secondary={<Text color="success">Active / Ongoing</Text>}
+            secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
+          />
+          <Switch
+            edge="end"
+            color="primary"
+            onChange={handleToggle('case_01')}
+            checked={activeCases.indexOf('case_01') !== -1}
+          />
+        </ListItem>
+        <Divider />
+
+        {/* New Case Request */}
+        <ListItem sx={{ py: 2 }}>
+          <ListItemAvatar>
+            <AvatarWrapperError>
+              <TimerTwoToneIcon />
+            </AvatarWrapperError>
+          </ListItemAvatar>
+          <ListItemText
+            primary={<Text color="black">Case #4405 - Divorce Filing</Text>}
+            primaryTypographyProps={{
+              variant: 'body1',
+              fontWeight: 'bold',
+              gutterBottom: true,
+              noWrap: true
+            }}
+            secondary={<Text color="error">Awaiting Assignment</Text>}
+            secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
+          />
+          <Switch
+            edge="end"
+            color="primary"
+            onChange={handleToggle('case_02')}
+            checked={activeCases.indexOf('case_02') !== -1}
           />
         </ListItem>
       </List>
@@ -152,4 +179,4 @@ function AccountSecurity() {
   );
 }
 
-export default AccountSecurity;
+export default CaseApprovals;

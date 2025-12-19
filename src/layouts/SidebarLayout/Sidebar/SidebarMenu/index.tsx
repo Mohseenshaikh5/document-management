@@ -164,23 +164,6 @@ function SidebarMenu() {
   return (
     <>
       <MenuWrapper>
-        <List component="div">
-          <SubMenuWrapper>
-            <List component="div">
-              <ListItem component="div">
-                <Button
-                  disableRipple
-                  component={RouterLink}
-                  onClick={closeSidebar}
-                  to="/overview"
-                  startIcon={<DesignServicesTwoToneIcon />}
-                >
-                  Overview
-                </Button>
-              </ListItem>
-            </List>
-          </SubMenuWrapper>
-        </List>
         <List
           component="div"
           subheader={
@@ -197,13 +180,58 @@ function SidebarMenu() {
                   component={RouterLink}
                   onClick={closeSidebar}
                   to="/dashboards/crypto"
-                  startIcon={<BrightnessLowTwoToneIcon />}
+                  
                 >
-                  Cryptocurrency
+                  Overview
                 </Button>
               </ListItem>
             </List>
-            
+              <List component="div">
+              <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/Page/faq"
+                >
+                  FAQ
+                </Button>
+              </ListItem>
+            </List>
+                 <List component="div">
+              <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/Page/specializations"
+                >
+                  Specializations
+                </Button>
+              </ListItem>
+            </List>
+                   <List component="div">
+              <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/Page/consultations"
+                >
+                  Consultations
+                </Button>
+              </ListItem>
+                <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/Page/lawyer"
+                >
+                  Lawyer
+                </Button>
+              </ListItem>
+            </List>
           </SubMenuWrapper>
         </List>
 

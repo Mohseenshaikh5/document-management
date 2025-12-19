@@ -22,6 +22,12 @@
   "mobile":"متحرك",
   "firstName_required":"الاسم الأول مطلوب",
   "lastName_required":"الاسم الأخير مطلوب",
-  "mobileNo":"رقم الجوال مطلوب"
+  "mobileNo":"رقم الجوال مطلوب",
+  "faq":"قائمة الأسئلة الشائعة",
+  "addNew":"أضف جديد",
+  "editeFaq":"تحرير الأسئلة الشائعة",
+  "Specialization":"قائمة التخصصات",
+  "editeSpecialization":"تحرير التخصص"
+
 
 }

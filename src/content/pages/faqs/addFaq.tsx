@@ -1,0 +1,120 @@
+import React, { useEffect } from "react";
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  Grid,
+  TextField
+} from "@mui/material";
+import { useForm } from "react-hook-form";
+import FormInput from "../../../components/FormFields/FormFields";
+import PageButton from "../../../components/PageButton/index";
+
+interface DialogFormProps {
+  open: boolean;
+  title: string;
+  initialValues?: any;
+  onClose: () => void;
+  onSubmit: (data: any) => void;
+}
+
+const DialogForm: React.FC<DialogFormProps> = ({
+  open,
+  title,
+  initialValues,
+  onClose,
+  onSubmit,
+
+}) => {
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    control,
+    formState: { errors }
+  } = useForm({
+    defaultValues: initialValues || {
+      question_en: "",
+      question_ar: "",
+      answer_en: "",
+      answer_ar: "",
+    },
+  });
+
+  useEffect(() => {
+    reset(initialValues);
+  }, [initialValues, reset]);
+
+  return (
+    <Dialog open={open} onClose={onClose} fullWidth maxWidth="md">
+      <DialogTitle>{title}</DialogTitle>
+
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <DialogContent dividers>
+          <Grid container spacing={2}>
+            <Grid item xs={12}>
+              <FormInput
+                name="question_en"
+                fullWidth
+                label="Question (English)"
+                rules={{ required: "This Field is Required" }}
+                control={control}
+              />
+            </Grid>
+
+            <Grid item xs={12}>
+              <FormInput
+                fullWidth
+                name="question_ar"
+                label="Question (Arabic)"
+                control={control}
+                rules={{ required: "This Field is Required" }}
+
+              />
+            </Grid>
+
+            <Grid item xs={12}>
+              <FormInput
+                fullWidth
+                multiline
+                name="answer_en"
+                rows={3}
+                control={control}
+                label="Answer (English)"
+                rules={{ required: "This Field is Required" }}
+              />
+            </Grid>
+
+            <Grid item xs={12}>
+              <FormInput
+                name="answer_ar"
+                fullWidth
+                multiline
+                rows={3}
+                control={control}
+                label="Answer (Arabic)"
+                rules={{ required: "This Field isRequired" }}
+
+              />
+            </Grid>
+          </Grid>
+        </DialogContent>
+
+        <DialogActions>
+          <PageButton onClick={onClose} variant="outlined">
+            Cancel
+          </PageButton>
+          <PageButton type="submit" variant="contained" color="primary">
+            Save
+          </PageButton>
+        </DialogActions>
+      </form>
+    </Dialog>
+  );
+};
+
+export default DialogForm;
+
