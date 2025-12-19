@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { logoutUser } from "../../utils/session";
 
 interface AuthState {
   user: any;
@@ -6,8 +7,8 @@ interface AuthState {
   isAuthenticated: boolean;
 }
 
-const savedToken = localStorage.getItem("token");
-const savedUser = localStorage.getItem("user");
+const savedToken = sessionStorage.getItem("token");
+const savedUser = sessionStorage.getItem("user");
 
 const initialState: AuthState = {
   user: savedUser ? savedUser : null,
@@ -23,17 +24,13 @@ const authSlice = createSlice({
       state.user = action.payload.user;
       state.token = action.payload.token;
       state.isAuthenticated = true;
-
-      localStorage.setItem("token", action.payload.token);
-      localStorage.setItem("user", JSON.stringify(action.payload.user));
     },
 
     logout(state) {
       state.user = null;
       state.token = null;
       state.isAuthenticated = false;
-
-      localStorage.clear();
+      logoutUser();
     },
   },
 });

@@ -3,8 +3,9 @@ import { initReactI18next } from "react-i18next";
 
 import en from "../translation/en.json";
 import ar from "../translation/ar.json";
+import { setLanguageKey } from "./session";
 
-const savedLang = localStorage.getItem("appLanguage") || "en";
+const savedLang = sessionStorage.getItem("appLanguage") || "en";
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -23,7 +24,7 @@ i18n.on("languageChanged", (lng) => {
   document.documentElement.dir = lng === "ar" ? "rtl" : "ltr";
   document.documentElement.lang = lng;
 
-  localStorage.setItem("appLanguage", lng);
+  setLanguageKey(lng)
 });
 
 export default i18n;

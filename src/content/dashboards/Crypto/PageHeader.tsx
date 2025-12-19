@@ -1,13 +1,16 @@
 import { Typography, Avatar, Grid } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useTranslation } from "react-i18next";
+import { getUserBasicDetails } from '../../../utils/session';
 
 
 function PageHeader() {
   const { t } = useTranslation();
+  const userData = getUserBasicDetails()
+
 
   const user = {
-    name: t("welcome") as any,
+    name:`${t("welcome")} ${userData?.first_name} ${userData?.last_name}` as any,
     avatar: '/static/images/avatars/1.jpg'
   };
   const theme = useTheme();
