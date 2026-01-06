@@ -77,33 +77,33 @@ const UpdateLawyerDialog = ({ open, onClose, userData }: UpdateLawyerDialogProps
     return () => clearTimeout(timer);
   }, [open, reset]);
 
- const onSubmit = async (data: any) => {
-  console.log("Updated Lawyer Data:", data);
+  const onSubmit = async (data: any) => {
+    console.log("Updated Lawyer Data:", data);
 
-  try {
-    
-    const response = await UpdateLawyerData(data).unwrap();
+    try {
 
-    //🔹SUCCESS TOAST
-    showToast(
-      "success",
-      response?.msg || "Lawyer profile updated successfully"
-    );
+      const response = await UpdateLawyerData(data).unwrap();
 
-    onClose(); 
-  } catch (error: any) {
-    console.error("Lawyer Update Error:", error);
+      //🔹SUCCESS TOAST
+      showToast(
+        "success",
+        response?.msg || "Lawyer profile updated successfully"
+      );
 
-    // 🔹 EXTRACT ERROR MESSAGE SAFELY
-    const errorMessage =
-      error?.data?.msg ||         
-      error?.error ||             
-      "Lawyer profile update failed";
+      onClose();
+    } catch (error: any) {
+      console.error("Lawyer Update Error:", error);
 
-    showToast("error", errorMessage);
-    onClose(); 
-  }
-};
+      // 🔹 EXTRACT ERROR MESSAGE SAFELY
+      const errorMessage =
+        error?.data?.msg ||
+        error?.error ||
+        "Lawyer profile update failed";
+
+      showToast("error", errorMessage);
+      onClose();
+    }
+  };
 
 
   return (

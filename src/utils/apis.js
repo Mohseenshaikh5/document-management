@@ -27,6 +27,9 @@ const apiUrl = {
   ActiveLawyer:`${baseUrl}manage/lawyers/`,
   searchLawyer:`${baseUrl}manage/lawyers/?`,
 
+  // banner 
+  bannerApi:`${baseUrl}core/banners/`,
+
 };
 
 const role = sessionStorage.getItem('role');

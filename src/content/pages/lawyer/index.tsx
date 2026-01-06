@@ -272,7 +272,7 @@ const handleSearch = async () => {
         </PageHeader>
       </PageTitleWrapper>
 
-      <Container maxWidth="lg">
+      <Container maxWidth="xl">
         <Card sx={{ minHeight: 500 }}>
           {isLoading ? (
             <Loader />

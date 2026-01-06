@@ -46,29 +46,29 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
     });
 
     useEffect(() => {
-  // 🟢 When dialog opens
-  if (open) {
-    if (UpdateData?.id) {
-      // EDIT MODE → fill form
-      reset({
-        first_name: UpdateData.first_name || "",
-        last_name: UpdateData.last_name || "",
-        email: UpdateData.email || "",
-        mobile: UpdateData.mobile || "",
-        gender: UpdateData.gender || "",
-        password: "",
-        lawyerprofile: {
-          license_number: UpdateData.lawyer_profile?.license_number || "",
-          experience_year: UpdateData.lawyer_profile?.experience_years || "",
-          bio: UpdateData.lawyer_profile?.bio || "",
-        },
-      });
-    } else {
-      // ADD MODE → clear form
-      reset(defaultValues);
-    }
-  }
-}, [open, UpdateData, reset]);
+        // 🟢 When dialog opens
+        if (open) {
+            if (UpdateData?.id) {
+                // EDIT MODE → fill form
+                reset({
+                    first_name: UpdateData.first_name || "",
+                    last_name: UpdateData.last_name || "",
+                    email: UpdateData.email || "",
+                    mobile: UpdateData.mobile || "",
+                    gender: UpdateData.gender || "",
+                    password: "",
+                    lawyerprofile: {
+                        license_number: UpdateData.lawyer_profile?.license_number || "",
+                        experience_year: UpdateData.lawyer_profile?.experience_years || "",
+                        bio: UpdateData.lawyer_profile?.bio || "",
+                    },
+                });
+            } else {
+                // ADD MODE → clear form
+                reset(defaultValues);
+            }
+        }
+    }, [open, UpdateData, reset]);
 
 
 
@@ -97,7 +97,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                 showToast("success", response?.message || "Lawyer updated successfully.");
             } else {
                 const response = await createLawyer(payload).unwrap();
-                showToast("success", response || "Lawyer created successfully");
+                showToast("success", response.message || "Lawyer created successfully");
             }
             reset(defaultValues);
             onCancel();
@@ -224,9 +224,9 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                         <Grid item xs={12}>
                             <DialogActions sx={{ px: 0 }}>
                                 <PageButton variant="outlined" onClick={() => {
-    reset(defaultValues);
-    onCancel();
-  }}>
+                                    reset(defaultValues);
+                                    onCancel();
+                                }}>
                                     Cancel
                                 </PageButton>
                                 <PageButton type="submit" variant="contained">

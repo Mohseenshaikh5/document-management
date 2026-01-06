@@ -42,6 +42,8 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
         return code === 'M' ? 'Male' : code === 'F' ? 'Female' : code;
     }
 
+    sessionStorage.setItem('pic', account.pic);
+
     const handleTabChange = (event, newValue) => {
         setActiveTab(newValue);
     };

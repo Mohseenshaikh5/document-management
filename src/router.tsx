@@ -42,6 +42,8 @@ const Consultations = Loader(lazy(() => import('src/content/pages/consultations/
 const ConsultationDetails = Loader(lazy(() => import('src/content/pages/consultations/details')))
 const UserProfile = Loader(lazy(() => import('src/content/pages/userProfile/index')))
 const LawyerManagement = Loader(lazy(() => import('src/content/pages/lawyer/index')))
+const BannerManagement = Loader(lazy(() => import('src/content/pages/banner/index')))
+const Notifications = Loader(lazy(() => import('src/content/pages/notification/index')));
 
 
 
@@ -204,6 +206,14 @@ const routes: RouteObject[] = [
         {
         path: "lawyer",
         element: <LawyerManagement />
+      },
+       {
+        path: "banners",
+        element: <BannerManagement />
+      },
+          {
+        path: "notifications",
+        element: <Notifications />
       }
     ]
   },

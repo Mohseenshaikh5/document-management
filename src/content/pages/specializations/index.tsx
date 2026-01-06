@@ -160,7 +160,7 @@ const Specializations = () => {
           padding: 2,
         }}
       >
-        <Container maxWidth="lg">
+        <Container maxWidth="xl">
           {isLoading ? (
             <Loader size={60} />
           ) : (

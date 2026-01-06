@@ -1,9 +1,6 @@
 import {
   Box,
   Card,
-  Typography,
-  TextField,
-  Button
 } from "@mui/material";
 import { useTheme } from "@mui/material";
 import { useTranslation } from "react-i18next";
@@ -13,6 +10,9 @@ import * as Yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { showToast } from "src/utils/toastfy";
 import { useSendResetEmailMutation } from "src/reduxServer/services/auth/auth";
+import PageButton from "src/components/PageButton";
+import PageTypography from "src/components/PageTypography/PageTypography";
+import FormInput from "src/components/FormFields/FormFields";
 
 interface ForgotForm {
   email: string;
@@ -35,7 +35,9 @@ const ForgotPassword = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
+    control
+
   } = useForm<ForgotForm>({
     resolver: yupResolver(schema) as any
   });
@@ -43,11 +45,10 @@ const ForgotPassword = () => {
   const onSubmit = async (data: ForgotForm) => {
     try {
       const body = { email: data.email };
-
       
       const res: any = await fetchSendResetEmail(body).unwrap();
 
-      showToast("success", "OTP sent to your email");
+      showToast("success", res?.msg || "OTP sent to your email");
 
       navigate("/account/verifyOtp", {
         state: { email: data.email }
@@ -75,21 +76,22 @@ const ForgotPassword = () => {
           borderRadius: 1
         }}
       >
-        <Typography variant="h3" sx={{ fontWeight: 700 }}>
+        <PageTypography variant="h3" sx={{ fontWeight: 700 }}>
           {t("forgetPassword")}
-        </Typography>
+        </PageTypography>
 
-        <Typography sx={{ color: theme.palette.text.secondary, mt: 1, mb: 4 }}>
+        <PageTypography sx={{ color: theme.palette.text.secondary, mt: 1, mb: 4 }}>
           {t("forgetPasswordCaption")}
-        </Typography>
+        </PageTypography>
 
         <form onSubmit={handleSubmit(onSubmit)}>
-          <TextField
+          <FormInput
+          name="email"
             fullWidth
             label={t("email_address")}
-            {...register("email")}
-            error={Boolean(errors.email)}
-            helperText={errors.email?.message}
+            rules={ {...register("email")}}
+            type="email"
+            control={control}
             sx={{
               mb: 3,
               "& .MuiInputBase-root": {
@@ -98,22 +100,17 @@ const ForgotPassword = () => {
             }}
           />
 
-          <Button
+          <PageButton
             fullWidth
             variant="contained"
             type="submit"
-            disabled={isLoading}
-            sx={{
-              py: 1.3,
-              fontSize: "1rem",
-              borderRadius: 1,
-              textTransform: "none",
-              backgroundColor: theme.palette.primary.main,
-              ":hover": { backgroundColor: theme.palette.primary.dark }
-            }}
+            // disabled={isLoading}
+  
           >
-            {isLoading ? "Sending..." : t("reset_PassWord")}
-          </Button>
+            {
+            // isLoading ? "Sending..." :
+             t("reset_PassWord")}
+          </PageButton>
         </form>
       </Card>
     </Box>

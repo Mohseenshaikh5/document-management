@@ -135,7 +135,7 @@ const Consultations = () => {
         <PageHeader title="Consultations List" />
       </PageTitleWrapper>
 
-      <Container maxWidth="lg">
+      <Container maxWidth="xl">
         <Card sx={{ minHeight: 500 }}>
           {isLoading ? (
             <Loader />

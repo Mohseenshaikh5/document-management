@@ -168,7 +168,7 @@ const faqList = useMemo(() => {
       </PageTitleWrapper>
 
       <Box sx={{ height: "calc(100vh - 180px)", overflowY: "auto", p: 2 }}>
-        <Container maxWidth="lg">
+        <Container maxWidth="xl">
             <Card sx={{ minHeight: 500 }}>
               <Accordions
                 items={faqList}
