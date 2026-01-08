@@ -27,7 +27,12 @@
   "addNew":"Add New",
   "editeFaq":"Edit FAQ",
   "Specialization":"Specialization List",
-  "editeSpecialization":"Edit Specialization "
+  "editeSpecialization":"Edit Specialization ",
+  "consultations":"CONSULTATIONS LIST",
+  "englishName":"Name (English)",
+  "arbicName":"Name (Arabic)",
+  "descriptionEnglish":"Description (English)",
+  "descriptionArbic":"Description (Arabic)"
   
 
 }

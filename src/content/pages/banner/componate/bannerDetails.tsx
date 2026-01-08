@@ -1,0 +1,142 @@
+import {
+    Box,
+    Card,
+    CardMedia,
+    Typography,
+    Chip,
+    Grid,
+    Divider,
+    Button,
+    Stack,
+    Container
+} from '@mui/material';
+
+import EditIcon from '@mui/icons-material/Edit';
+import PauseIcon from '@mui/icons-material/Pause';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { useGetBannerByIdQuery } from 'src/reduxServer/services/banner';
+import { useParams } from 'react-router';
+import { baseUrl } from 'src/utils/apis';
+import Loader from 'src/components/Loader';
+
+const AdDetailsPage = () => {
+    const id = useParams();
+
+
+    const { data: bannerData, isLoading } = useGetBannerByIdQuery(id?.id ? parseInt(id.id) : 0);
+    console.log('Banner Data:', bannerData);
+    const bannerDetails = bannerData?.data;
+
+    const ImgPAth = baseUrl + "core";
+
+
+    const formatDate = (date: string) =>
+        new Date(date).toLocaleDateString();
+    if (isLoading) {
+        return <Loader />;
+    }
+
+    return (
+        <Container maxWidth="lg" sx={{marginTop:"80px"}}>
+            <Card sx={{ borderRadius: 3, p: 2 }}>
+                <Grid container spacing={3}>
+                    {/* Image */}
+                    <Grid item xs={12} md={6}>
+                        <CardMedia
+                            component="img"
+                            image={ImgPAth + bannerDetails?.image_url}
+                            alt={bannerDetails?.title}
+                            sx={{
+                                borderRadius: 2,
+                                height: 400,
+                                objectFit: 'cover'
+                            }}
+                        />
+                    </Grid>
+
+                    {/* Details */}
+                    <Grid item xs={12} md={6}>
+                        <Typography variant="h5" fontWeight={700}>
+                            Ad Details
+                        </Typography>
+
+                        <Typography variant="h4" fontWeight={800} mt={1}>
+                            {bannerDetails?.title}
+                        </Typography>
+
+                        {/* Status Chips */}
+                        <Stack direction="row" spacing={1} mt={1}>
+                            <Chip
+                                label={bannerDetails?.is_active === true ? 'Active' : 'Inactive'}
+                                color={bannerDetails?.is_active === true ? 'success' : 'default'}
+                            />
+                            <Chip
+                                label={`Priority: ${bannerDetails?.priority === 0 ? 'Normal' : bannerDetails?.priority
+                                    }`}
+                                variant="outlined"
+                            />
+                        </Stack>
+
+                        <Divider sx={{ my: 2 }} />
+
+                        {/* Info Rows */}
+                        <Grid container spacing={2}>
+
+                            <Grid item xs={6}>
+                                <Typography color="text.secondary">Click Count</Typography>
+                                <Typography fontWeight={600}>{bannerDetails?.click_count}</Typography>
+                            </Grid>
+
+                            <Grid item xs={12}>
+                                <Typography color="text.secondary">Link</Typography>
+                                <Typography
+                                    component="a"
+                                    href={bannerDetails?.link}
+                                    target="_blank"
+                                    sx={{ color: 'primary.main', fontWeight: 600 }}
+                                >
+                                    {bannerDetails?.link}
+                                </Typography>
+                            </Grid>
+
+                            <Grid item xs={6}>
+                                <Typography color="text.secondary">Start Date</Typography>
+                                <Typography fontWeight={600}>
+                                    {formatDate(bannerDetails?.start_date)}
+                                </Typography>
+                            </Grid>
+
+                            <Grid item xs={6}>
+                                <Typography color="text.secondary">End Date</Typography>
+                                <Typography fontWeight={600}>
+                                    {formatDate(bannerDetails?.end_date)}
+                                </Typography>
+                            </Grid>
+
+                            <Grid item xs={6}>
+                                <Typography color="text.secondary">Created At</Typography>
+                                <Typography fontWeight={600}>
+                                    {formatDate(bannerDetails?.created_at)}
+                                </Typography>
+                            </Grid>
+
+                            <Grid item xs={6}>
+                                <Typography color="text.secondary">Updated At</Typography>
+                                <Typography fontWeight={600}>
+                                    {formatDate(bannerDetails?.updated_at)}
+                                </Typography>
+                            </Grid>
+                        </Grid>
+
+                        <Divider sx={{ my: 3 }} />
+
+
+
+                    </Grid>
+                </Grid>
+            </Card>
+        </Container>
+    );
+};
+
+export default AdDetailsPage;

@@ -11,6 +11,7 @@ export interface Banner {
 }
 
 export interface BannerApiResponse {
+  image_url: string;
   success: boolean;
   data: Banner[];
 }
@@ -41,6 +42,14 @@ export const bannerApi = createApi({
       providesTags: ["Banner"],
     }),
 
+    getBannerById: builder.query<any, number>({
+      query: (id) => ({
+        url: `${apiUrl.bannerApi}${id}`,
+        method: 'GET'
+      }),
+      
+    }),
+
     // CREATE BANNER
     createBanner: builder.mutation<any, FormData>({
       query: (body) => ({
@@ -54,7 +63,7 @@ export const bannerApi = createApi({
     // UPDATE BANNER
     updateBanner: builder.mutation<any, { id: number; body: FormData }>({
       query: ({ id, body }) => ({
-        url: `${apiUrl.bannerUpdate}/${id}`,
+        url: `${apiUrl.bannerApi}${id}/`,
         method: "PUT",
         body,
       }),
@@ -79,4 +88,5 @@ export const {
   useCreateBannerMutation,
   useUpdateBannerMutation,
   useDeleteBannerMutation,
+  useGetBannerByIdQuery
 } = bannerApi;

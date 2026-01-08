@@ -8,6 +8,8 @@ import ProtectedRoute from './utils/protectRout';
 
 import SuspenseLoader from 'src/components/SuspenseLoader';
 import FaqsPage from '@content/pages/faqs';
+import AdDetailsPage from 'src/content/pages/banner/componate/bannerDetails';
+import LawyerPageDeshboard from 'src/content/pages/lawyer/components/lawyerDeshboard';
 
 const Loader = (Component) => (props) =>
   (
@@ -44,6 +46,8 @@ const UserProfile = Loader(lazy(() => import('src/content/pages/userProfile/inde
 const LawyerManagement = Loader(lazy(() => import('src/content/pages/lawyer/index')))
 const BannerManagement = Loader(lazy(() => import('src/content/pages/banner/index')))
 const Notifications = Loader(lazy(() => import('src/content/pages/notification/index')));
+
+
 
 
 
@@ -207,9 +211,18 @@ const routes: RouteObject[] = [
         path: "lawyer",
         element: <LawyerManagement />
       },
+      {
+        path:'lawyerDashboard',
+        element:<LawyerPageDeshboard />
+
+      },
        {
         path: "banners",
         element: <BannerManagement />
+      },
+        {
+        path: "AdDetails/:id",
+        element: <AdDetailsPage />
       },
           {
         path: "notifications",

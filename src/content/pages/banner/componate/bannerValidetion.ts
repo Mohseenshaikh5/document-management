@@ -2,7 +2,7 @@ import * as Yup from "yup";
 
 export interface BannerFormValues {
   title: string;
-  image: File;
+//   image: File;
   start_date: string;
   end_date: string;
   link: string;
@@ -12,13 +12,13 @@ export interface BannerFormValues {
 export const bannerSchema: Yup.ObjectSchema<BannerFormValues> = Yup.object({
   title: Yup.string().required("Title is required"),
 
-  image: Yup.mixed<File>()
-    .required("Image is required")
-    .test(
-      "fileType",
-      "Only image files are allowed",
-      (value) => !!value && value.type.startsWith("image/")
-    ),
+//   image: Yup.mixed<File>()
+//     .required("Image is required")
+//     .test(
+//       "fileType",
+//       "Only image files are allowed",
+//       (value) => !!value && value.type.startsWith("image/")
+//     ),
 
   start_date: Yup.string().required("Start date is required"),
 

@@ -4,12 +4,7 @@ import {
   Card,
   Container,
   IconButton,
-  TextField,
   Tooltip,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
   Stack,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
@@ -41,7 +36,7 @@ import {
 import FormInput from "../../../components/FormFields/FormFields";
 
 import { PageIcons } from "src/assets/icons";
-import { Search } from "@mui/icons-material";
+
 
 
 const LawyerPage = () => {
@@ -82,7 +77,9 @@ const LawyerPage = () => {
   const searchText = watch("serach");
 
 
-
+const navigateOnDeshBoard = ()=>{
+  navigate('/Page/lawyerDashboard');
+}
 
   
   /* -------------------- DATA FORMAT -------------------- */
@@ -203,7 +200,13 @@ const handleSearch = async () => {
       label: "Name",
       render: (row: any) => (
         <span
-          style={{ color: "#1976d2" }}>
+          style={{
+             color: "#1976d2",
+             cursor: "pointer",
+
+           }}
+          onClick={navigateOnDeshBoard}
+          >
           {row.full_name}
         </span>
       ),

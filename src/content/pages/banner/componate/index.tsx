@@ -14,15 +14,16 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AppChip from "src/components/pageStatusLable/AppChip";
+import { useNavigate } from "react-router-dom";
 
 interface BannerCardProps {
   image: string;
   title: string;
   status?: string;
-  clicks?: number;
   link: string;
   openModel: () => void;
   openEditeModel: () => void;
+  id: number;
 }
 
 const IMAGE_HEIGHT = 220;
@@ -31,12 +32,13 @@ const BannerCard = ({
   image,
   title,
   status = "ACTIVE",
-  clicks = 90,
   link,
   openModel,
-  openEditeModel
+  openEditeModel,
+  id
 }: BannerCardProps) => {
   const [loaded, setLoaded] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <Card
@@ -47,6 +49,7 @@ const BannerCard = ({
         transition: "0.3s",
         "&:hover": { transform: "translateY(-4px)" },
       }}
+      
     >
       {/* IMAGE */}
       <Box sx={{ position: "relative", height: IMAGE_HEIGHT }}>
@@ -96,14 +99,10 @@ const BannerCard = ({
       <CardContent>
         <Typography fontWeight={700}>{title}</Typography>
 
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-          {clicks.toLocaleString()} Clicks
-        </Typography>
-
         {/* ACTIONS */}
         <Grid container justifyContent="flex-end" spacing={1} sx={{ mt: 1 }}>
           <Grid item>
-            <IconButton size="small">
+            <IconButton size="small" onClick={() => navigate(`/Page/AdDetails/${id}`)}>
               <VisibilityIcon fontSize="small" />
             </IconButton>
           </Grid>

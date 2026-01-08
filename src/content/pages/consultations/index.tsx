@@ -4,6 +4,7 @@ import {
   Card,
   Container,
   IconButton,
+  TextField,
   Tooltip,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
@@ -23,10 +24,13 @@ import {
 
 import { formatDMY, getStatusColor, getAvatar } from "../../../utils/help";
 import { showToast } from "../../../utils/toastfy";
+import { useDebounce } from "src/utils/debounce";
+import { useTranslation } from "react-i18next";
+
 
 const Consultations = () => {
   const navigate = useNavigate();
-
+const {t} = useTranslation()
   // Pagination
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
@@ -34,16 +38,18 @@ const Consultations = () => {
   // Dialog State
   const [openDelete, setOpenDelete] = useState(false);
   const [selectedRow, setSelectedRow] = useState<any>(null);
+  const [search,setSearch] = useState('')
 
+  const debouncedSearch = useDebounce(search, 500);
   // API
-  const { data, isLoading, refetch } = useGetConsultationsListQuery();
+  const { data, isLoading, isError } = useGetConsultationsListQuery({ search: debouncedSearch });
   const [deleteConsultation] = useDeleteConsultationsMutation();
 
   /* -------------------- FORMAT DATA -------------------- */
   const consultations = useMemo(() => {
-    if (!data?.case) return [];
+    if (!data?.results?.consultations) return [];
 
-    return data.case.map((item: any) => ({
+    return data?.results?.consultations?.map((item: any) => ({
       id: item.id,
       pic: item.client.pic,
       gender: item.client.gender,
@@ -56,6 +62,8 @@ const Consultations = () => {
       client_id: item.client.id,
     }));
   }, [data]);
+
+  console?.log("result>>>>>",data?.results)
 
   const paginatedData = useMemo(
     () => consultations.slice(page * limit, page * limit + limit),
@@ -76,7 +84,7 @@ const Consultations = () => {
     try {
       await deleteConsultation(selectedRow.id).unwrap();
       showToast("success", "Consultation deleted successfully");
-      refetch();
+      // refetch();
     } catch (error: any) {
       showToast("error", error?.data?.msg || "Delete failed");
     } finally {
@@ -132,7 +140,24 @@ const Consultations = () => {
   return (
     <>
       <PageTitleWrapper>
-        <PageHeader title="Consultations List" />
+        <PageHeader title={t('consultations')} >
+     <TextField
+            name="search_by"
+            label="Search Consultations"
+            type="search"
+            variant="outlined"
+            fullWidth
+           value={search}
+    onChange={(e) => setSearch(e.target.value)}
+
+          //  value={searchValue}
+          
+            
+            
+            
+          />
+
+        </PageHeader>
       </PageTitleWrapper>
 
       <Container maxWidth="xl">

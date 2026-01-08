@@ -10,121 +10,148 @@ import {
     FormControlLabel,
     Typography,
 } from "@mui/material";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { bannerSchema } from "src/content/pages/banner/componate/bannerValidetion";
-import { useCreateBannerMutation } from "src/reduxServer/services/banner";
+import {
+    useCreateBannerMutation,
+    useGetBannerByIdQuery,
+    useUpdateBannerMutation,
+} from "src/reduxServer/services/banner";
 import { showToast } from "src/utils/toastfy";
+import { baseUrl } from "src/utils/apis";
+import Loader from "src/components/Loader";
 
 interface AddBannerDialogProps {
     open: boolean;
     onClose: () => void;
-    EditeData?: any;
-
+    EditeData?: { id?: string };
 }
 
 interface BannerFormValues {
     title: string;
-    image: File;
+    image?: File;
     start_date: string;
     end_date: string;
     link: string;
     is_active: boolean;
 }
 
-const AddBannerDialog = ({ open, onClose, EditeData }: AddBannerDialogProps) => {
-    const [preview, setPreview] = useState<string | null>(null);
-    const [createBanner] = useCreateBannerMutation();
+const defaultValues: BannerFormValues = {
+    title: "",
+    image: undefined,
+    start_date: "",
+    end_date: "",
+    link: "",
+    is_active: true,
+};
 
-    const {
-        register,
-        handleSubmit,
-        setValue,
-        formState: { errors },
-        reset,
-    } = useForm<BannerFormValues>({
-        resolver: yupResolver(bannerSchema) as any,
-        defaultValues: {
-            title: "",
-            image: undefined as any,
-            start_date: "",
-            end_date: "",
-            link: "",
-            is_active: true,
-        },
+const AddBannerDialog = ({ open, onClose, EditeData }: AddBannerDialogProps) => {
+    const isEditMode = Boolean(EditeData?.id);
+    const [preview, setPreview] = useState<string | null>(null);
+
+    const { data, isLoading } = useGetBannerByIdQuery(EditeData?.id ? parseInt(EditeData.id) : 0, {
+        skip: !isEditMode,
     });
 
+    const [createBanner] = useCreateBannerMutation();
+    const [updateBanner] = useUpdateBannerMutation();
 
-     useEffect(() => {
-        if (open && EditeData?.id) {
-          // EDIT MODE → fill form
-          reset({
-            title: EditeData?.title || "",
-            image: undefined as any,
-            start_date: EditeData?.start_date || "",
-            end_date: EditeData?.end_date || "",
-            link: EditeData?.link || "",
-            is_active: EditeData?.is_active || true,
-          });
-    
-    
-        } else 
-          // ADD MODE → clear form
-          reset({
-            title: "",
-            image: undefined as any,
-            start_date: "",
-            end_date: "",
-            link: "",
-            is_active: true,
-          });
-        
-      }, [open, EditeData, reset]);
+const {
+    register,
+    handleSubmit,
+    reset,
+    control,
+    setValue,
+    formState: { errors },
+} = useForm<BannerFormValues>({
+    resolver: yupResolver(bannerSchema) as any,
+    defaultValues,
+});
 
-    // 🔹 Cleanup preview URL
+    const formatDate = (date?: string) => date?.split("T")[0] || "";
+
+    /* =======================
+       Load Edit Data
+    ======================= */
     useEffect(() => {
-        return () => {
-            if (preview) URL.revokeObjectURL(preview);
-        };
-    }, [preview]);
+        if (isEditMode && data?.data) {
+            reset({
+                title: data.data.title,
+                image: undefined,
+                start_date: formatDate(data.data.start_date),
+                end_date: formatDate(data.data.end_date),
+                link: data.data.link,
+                is_active: data.data.is_active,
+            });
 
+            setPreview(baseUrl + "core" + data.data.image_url);
+        } else {
+            reset(defaultValues);
+            setPreview(null);
+        }
+    }, [isEditMode, data, reset]);
+
+    /* =======================
+       Image Upload
+    ======================= */
     const handleImageChange = (file: File) => {
         setValue("image", file, { shouldValidate: true });
         setPreview(URL.createObjectURL(file));
     };
 
-    const submitHandler = async (data: BannerFormValues) => {
+    /* =======================
+       Submit
+    ======================= */
+    const onSubmit = async (form: BannerFormValues) => {
         const formData = new FormData();
-        try {
-            Object.entries(data).forEach(([key, value]) => {
+
+        Object.entries(form).forEach(([key, value]) => {
+            if (key === "image" && !value) return;
+            if (key === "is_active") {
+                formData.append(key, value ? "true" : "false");
+            } else {
                 formData.append(key, value as any);
-            });
+            }
+        });
 
-            const result = await createBanner(formData);
-            showToast('success', result?.data?.message || "Banner created successfully.")
-            console.log("Create banner result", result);
-        } catch (error) {
-            showToast('error', (error as any)?.data?.message || "Failed to create banner.")
-            console.error("Error creating banner", error);
+        try {
+            if (isEditMode) {
+                const res = await updateBanner({
+                    id: parseInt(EditeData!.id!),
+                    body: formData,
+                }).unwrap();
 
+                showToast("success", res?.data?.message || "Banner updated");
+            } else {
+                const res = await createBanner(formData).unwrap();
+                showToast("success", res?.data?.message || "Banner created");
+            }
+
+            handleClose();
+        } catch (err: any) {
+            showToast("error", err?.data?.message || "Something went wrong");
         }
-
-        reset();
-        setPreview(null);
-        onClose();
-        
     };
 
+    const handleClose = () => {
+        reset(defaultValues);
+        setPreview(null);
+        onClose();
+    };
+
+    if (isLoading) return <Loader />;
+
     return (
-        <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
-            <DialogTitle>Add Banner</DialogTitle>
+        <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
+            <DialogTitle>{isEditMode ? "Edit Banner" : "Add Banner"}</DialogTitle>
 
             <DialogContent>
                 <Box display="flex" flexDirection="column" gap={2} mt={1}>
-
-                    {/* IMAGE UPLOAD FIRST */}
+                    {/* Image Upload */}
                     <Box
+                        component="label"
                         sx={{
                             border: "2px dashed #ccc",
                             borderRadius: 1,
@@ -135,27 +162,21 @@ const AddBannerDialog = ({ open, onClose, EditeData }: AddBannerDialogProps) => 
                             cursor: "pointer",
                             overflow: "hidden",
                         }}
-                        component="label"
                     >
                         {preview ? (
                             <img
                                 src={preview}
-                                alt="Preview"
-                                style={{
-                                    width: "100%",
-                                    height: "100%",
-                                    objectFit: "cover",
-                                }}
+                                alt="Banner"
+                                style={{ width: "100%", height: "100%", objectFit: "cover" }}
                             />
                         ) : (
                             <Typography color="text.secondary">
                                 Click to upload banner image
                             </Typography>
                         )}
-
                         <input
-                            type="file"
                             hidden
+                            type="file"
                             accept="image/*"
                             onChange={(e) =>
                                 e.target.files && handleImageChange(e.target.files[0])
@@ -163,26 +184,18 @@ const AddBannerDialog = ({ open, onClose, EditeData }: AddBannerDialogProps) => 
                         />
                     </Box>
 
-                    {errors.image && (
-                        <Typography color="error" variant="caption">
-                            {errors.image.message}
-                        </Typography>
-                    )}
-
-                    {/* OTHER FIELDS */}
                     <TextField
                         label="Title"
                         {...register("title")}
                         error={!!errors.title}
                         helperText={errors.title?.message}
                     />
-{EditeData?.id && (
-    <>
+
                     <TextField
                         label="Start Date"
                         type="date"
-                        InputLabelProps={{ shrink: true }}
                         {...register("start_date")}
+                        InputLabelProps={{ shrink: true }}
                         error={!!errors.start_date}
                         helperText={errors.start_date?.message}
                     />
@@ -190,13 +203,11 @@ const AddBannerDialog = ({ open, onClose, EditeData }: AddBannerDialogProps) => 
                     <TextField
                         label="End Date"
                         type="date"
-                        InputLabelProps={{ shrink: true }}
                         {...register("end_date")}
+                        InputLabelProps={{ shrink: true }}
                         error={!!errors.end_date}
                         helperText={errors.end_date?.message}
                     />
-                    </>
-                    )}
 
                     <TextField
                         label="Link"
@@ -205,17 +216,23 @@ const AddBannerDialog = ({ open, onClose, EditeData }: AddBannerDialogProps) => 
                         helperText={errors.link?.message}
                     />
 
-                    <FormControlLabel
-                        control={<Switch {...register("is_active")} defaultChecked />}
-                        label="Active"
+                    <Controller
+                        name="is_active"
+                        control={control}
+                        render={({ field }) => (
+                            <FormControlLabel
+                                control={<Switch {...field} checked={field.value} />}
+                                label="Active"
+                            />
+                        )}
                     />
                 </Box>
             </DialogContent>
 
             <DialogActions>
-                <Button onClick={onClose}>Cancel</Button>
-                <Button variant="contained" onClick={handleSubmit(submitHandler)}>
-                    Save
+                <Button onClick={handleClose}>Cancel</Button>
+                <Button variant="contained" onClick={handleSubmit(onSubmit)}>
+                    {isEditMode ? "Update" : "Add"}
                 </Button>
             </DialogActions>
         </Dialog>
