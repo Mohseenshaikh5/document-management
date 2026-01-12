@@ -205,10 +205,11 @@ const [page, setPage] = useState(1);
       <CommonDialog
         open={openAlert}
         onClose={() => setOpenAlert(false)}
-        title="Are you sure you want to delete this Specializations?"
+        title={t("deleteConform")}
         content={deleteTarget?.name_en}
         onConfirm={confirmDelete}
-        confirmText="Confirm"
+        confirmText={t("Confirm")}
+        cancelText={t("Cancel")}
       />
     </>
   );

@@ -14,6 +14,7 @@ import FormInput from "../../../../components/FormFields/FormFields";
 import PageButton from "../../../../components/PageButton/index";
 import { useCreateLawyerMutation, useUpdateLawyerMutation, } from "../../../../reduxServer/services/lawyer/index";
 import { showToast } from "../../../../utils/toastfy";
+import { useTranslation } from "react-i18next";
 
 interface AddLawyerDialogProps {
     open: boolean;
@@ -39,6 +40,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
     onCancel,
     UpdateData,
 }) => {
+    const {t} = useTranslation()
     const [createLawyer] = useCreateLawyerMutation();
     const [updateLawyer] = useUpdateLawyerMutation();
     const { handleSubmit, control, reset } = useForm({
@@ -111,7 +113,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
     return (
         <Dialog open={open} onClose={onCancel} maxWidth="sm" fullWidth>
             {/* 🔹 Dialog Title */}
-            <DialogTitle>Add Lawyer</DialogTitle>
+            <DialogTitle>{t("add_lawyer")}</DialogTitle>
 
             {/* 🔹 Dialog Content */}
             <DialogContent>
@@ -120,7 +122,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                         <Grid item xs={12}>
                             <FormInput
                                 name="first_name"
-                                label="First Name"
+                                label={t("first_name")}
                                 control={control}
                                 rules={{ required: "Required" }}
                             />
@@ -129,7 +131,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                         <Grid item xs={12}>
                             <FormInput
                                 name="last_name"
-                                label="Last Name"
+                                label={t("last_name")}
                                 control={control}
                                 rules={{ required: "Required" }}
                             />
@@ -138,7 +140,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                         <Grid item xs={12}>
                             <FormInput
                                 name="email"
-                                label="Email"
+                                label={t("email")}
                                 control={control}
                                 rules={{ required: "Required" }}
                             />
@@ -147,7 +149,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                         <Grid item xs={12}>
                             <FormInput
                                 name="mobile"
-                                label="Mobile"
+                                label={t("mobile")}
                                 control={control}
                                 rules={{ required: "Required" }}
                             />
@@ -159,7 +161,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                 <Grid item xs={12}>
                                     <FormInput
                                         name="password"
-                                        label="Password"
+                                        label={t("passWord")}
                                         type="password"
                                         control={control}
                                         rules={{ required: "Required" }}
@@ -172,7 +174,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                         <Grid item xs={12}>
                             <FormInput
                                 name="lawyerprofile.license_number"
-                                label="License Number"
+                                label={t("license_number")}
                                 control={control}
                                 rules={{ required: "Required" }}
                             />
@@ -181,7 +183,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                         <Grid item xs={12}>
                             <FormInput
                                 name="lawyerprofile.experience_year"
-                                label="Experience (Years)"
+                                label={t("experience_years")}
                                 type="number"
                                 control={control}
                                 rules={{ required: "Required" }}
@@ -191,7 +193,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                         <Grid item xs={12}>
                             <FormInput
                                 name="lawyerprofile.bio"
-                                label="Bio"
+                                label={t("Bio")}
                                 multiple={true}
                                 rows={3}
                                 control={control}
@@ -208,12 +210,12 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                         <FormControlLabel
                                             value="M"
                                             control={<Radio />}
-                                            label="Male"
+                                            label={t("male")}
                                         />
                                         <FormControlLabel
                                             value="F"
                                             control={<Radio />}
-                                            label="Female"
+                                            label={t("female")}
                                         />
                                     </RadioGroup>
                                 )}
@@ -227,10 +229,10 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                     reset(defaultValues);
                                     onCancel();
                                 }}>
-                                    Cancel
+                                    {t("Cancel")}
                                 </PageButton>
                                 <PageButton type="submit" variant="contained">
-                                    {UpdateData?.id ? "Update" : "Save"}
+                                    {UpdateData?.id ? t("Update") : t("Save")}
                                 </PageButton>
                             </DialogActions>
                         </Grid>

@@ -208,10 +208,11 @@ const FaqsPage: React.FC = () => {
       <CommonDialog
         open={openAlert}
         onClose={() => setOpenAlert(false)}
-        title={t("confirmDelete")}
+        title={t("deleteConform")}
         content={deleteTarget?.question}
         onConfirm={confirmDelete}
-        confirmText={t("confirm")}
+        confirmText={t("Confirm")}
+        cancelText={t("Cancel")}
       />
     </>
   );

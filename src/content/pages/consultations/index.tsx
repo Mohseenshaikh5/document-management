@@ -26,6 +26,7 @@ import { formatDMY, getStatusColor, getAvatar } from "../../../utils/help";
 import { showToast } from "../../../utils/toastfy";
 import { useDebounce } from "src/utils/debounce";
 import { useTranslation } from "react-i18next";
+import { render } from "react-dom";
 
 
 const Consultations = () => {
@@ -44,6 +45,8 @@ const {t} = useTranslation()
   // API
   const { data, isLoading, isError } = useGetConsultationsListQuery({ search: debouncedSearch });
   const [deleteConsultation] = useDeleteConsultationsMutation();
+
+  const actions = t("Actions")
 
   /* -------------------- FORMAT DATA -------------------- */
   const consultations = useMemo(() => {
@@ -93,10 +96,11 @@ const {t} = useTranslation()
   };
 
   /* -------------------- TABLE COLUMNS -------------------- */
+
   const columns = [
     {
       key: "pic",
-      label: "User",
+      label: t("User"),
       render: (row: any) => (
         <img
           src={getAvatar(row.pic, row.gender)}
@@ -112,7 +116,7 @@ const {t} = useTranslation()
     },
     {
       key: "full_name",
-      label: "Name",
+      label: t("Name"),
       render: (row: any) => (
         <span
           onClick={() => handleEdit(row)}
@@ -125,15 +129,39 @@ const {t} = useTranslation()
         </span>
       ),
     },
-    { key: "title", label: "Consultation Title" },
+    { key: "title", label: t("ConsultationTitle") },
     {
       key: "status",
-      label: "Status",
+      label: t("Status"),
       render: (row: any) => (
         <span style={{ color: row.status_color }}>{row.status}</span>
       ),
     },
-    { key: "scheduled_time", label: "Scheduled Time" },
+    { key: "scheduled_time", label: t("ScheduledTime") },
+    {
+      key:"action",
+      label:t("Actions"),
+      render:(row:any) =>(
+        
+                <>
+                  <Tooltip title="Edit">
+                    <IconButton onClick={() => handleEdit(row)}>
+                      <EditIcon />
+                    </IconButton>
+                  </Tooltip>
+
+                  <Tooltip title="Delete">
+                    <IconButton
+                      color="error"
+                      onClick={() => handleDeleteClick(row)}
+                    >
+                      <DeleteIcon />
+                    </IconButton>
+                  </Tooltip>
+                </>
+             
+      )
+    }
   ];
 
   /* -------------------- RENDER -------------------- */
@@ -143,18 +171,12 @@ const {t} = useTranslation()
         <PageHeader title={t('consultations')} >
      <TextField
             name="search_by"
-            label="Search Consultations"
+            label={t("SearchConsultations")}
             type="search"
             variant="outlined"
             fullWidth
            value={search}
     onChange={(e) => setSearch(e.target.value)}
-
-          //  value={searchValue}
-          
-            
-            
-            
           />
 
         </PageHeader>
@@ -180,24 +202,6 @@ const {t} = useTranslation()
                 setLimit(Number(e.target.value));
                 setPage(0);
               }}
-              actions={(row: any) => (
-                <>
-                  <Tooltip title="Edit">
-                    <IconButton onClick={() => handleEdit(row)}>
-                      <EditIcon />
-                    </IconButton>
-                  </Tooltip>
-
-                  <Tooltip title="Delete">
-                    <IconButton
-                      color="error"
-                      onClick={() => handleDeleteClick(row)}
-                    >
-                      <DeleteIcon />
-                    </IconButton>
-                  </Tooltip>
-                </>
-              )}
             />
           )}
         </Card>
@@ -209,10 +213,11 @@ const {t} = useTranslation()
       <CommonDialog
         open={openDelete}
         onClose={() => setOpenDelete(false)}
-        title="Delete Consultation?"
+        title={t("deleteConform")}
         content={selectedRow?.title}
         onConfirm={confirmDelete}
-        confirmText="Confirm"
+        confirmText={t("Confirm")}
+        cancelText={t("Cancel")}
       />
     </>
   );

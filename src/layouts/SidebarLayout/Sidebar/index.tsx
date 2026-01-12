@@ -34,6 +34,7 @@ function Sidebar() {
   const { sidebarToggle, toggleSidebar } = useContext(SidebarContext);
   const closeSidebar = () => toggleSidebar();
   const theme = useTheme();
+ const lang = sessionStorage.getItem('appLanguage') || 'en'
 
   return (
     <>
@@ -97,7 +98,7 @@ function Sidebar() {
         sx={{
           boxShadow: `${theme.sidebar.boxShadow}`
         }}
-        anchor={theme.direction === 'rtl' ? 'right' : 'left'}
+         anchor={lang === 'ar' ? 'right' : 'left'}
         open={sidebarToggle}
         onClose={closeSidebar}
         variant="temporary"
@@ -123,6 +124,7 @@ function Sidebar() {
               </Box>
             </Box>
             <Divider
+            
               sx={{
                 mt: theme.spacing(3),
                 mx: theme.spacing(2),

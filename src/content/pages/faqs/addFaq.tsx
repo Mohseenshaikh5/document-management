@@ -11,6 +11,7 @@ import {
 import { useForm } from "react-hook-form";
 import FormInput from "../../../components/FormFields/FormFields";
 import PageButton from "../../../components/PageButton/index";
+import { t } from "i18next";
 
 interface DialogFormProps {
   open: boolean;
@@ -59,7 +60,7 @@ const DialogForm: React.FC<DialogFormProps> = ({
               <FormInput
                 name="question_en"
                 fullWidth
-                label="Question (English)"
+                label={t("QuestionEnglish")}
                 rules={{ required: "This Field is Required" }}
                 control={control}
               />
@@ -69,7 +70,7 @@ const DialogForm: React.FC<DialogFormProps> = ({
               <FormInput
                 fullWidth
                 name="question_ar"
-                label="Question (Arabic)"
+                label={t("QuestionArabic")}
                 control={control}
                 rules={{ required: "This Field is Required" }}
 
@@ -83,7 +84,7 @@ const DialogForm: React.FC<DialogFormProps> = ({
                 name="answer_en"
                 rows={3}
                 control={control}
-                label="Answer (English)"
+                label={t("AnswerEnglish")}
                 rules={{ required: "This Field is Required" }}
               />
             </Grid>
@@ -95,7 +96,7 @@ const DialogForm: React.FC<DialogFormProps> = ({
                 multiline
                 rows={3}
                 control={control}
-                label="Answer (Arabic)"
+                label={t("AnswerArabic")}
                 rules={{ required: "This Field isRequired" }}
 
               />
@@ -105,10 +106,10 @@ const DialogForm: React.FC<DialogFormProps> = ({
 
         <DialogActions>
           <PageButton onClick={onClose} variant="outlined">
-            Cancel
+           { t("Cancel")}
           </PageButton>
           <PageButton type="submit" variant="contained" color="primary">
-            Save
+            {t("Save")}
           </PageButton>
         </DialogActions>
       </form>
