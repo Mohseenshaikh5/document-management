@@ -15,16 +15,18 @@ import EditIcon from '@mui/icons-material/Edit';
 import PauseIcon from '@mui/icons-material/Pause';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { useGetBannerByIdQuery } from 'src/reduxServer/services/banner';
-import { useParams } from 'react-router';
+
 import { baseUrl } from 'src/utils/apis';
 import Loader from 'src/components/Loader';
+import { useParams } from 'react-router-dom';
+import NoDataFound from 'src/components/NoDataFpound';
 
 const AdDetailsPage = () => {
     const id = useParams();
+    
 
-
-    const { data: bannerData, isLoading } = useGetBannerByIdQuery(id?.id ? parseInt(id.id) : 0);
-    console.log('Banner Data:', bannerData);
+    const { data: bannerData, isLoading } = useGetBannerByIdQuery(parseInt(id.id));
+    
     const bannerDetails = bannerData?.data;
 
     const ImgPAth = baseUrl + "core";
@@ -35,16 +37,19 @@ const AdDetailsPage = () => {
     if (isLoading) {
         return <Loader />;
     }
+    if(bannerDetails.length === 0){
+        return <NoDataFound/>
+    }
 
     return (
-        <Container maxWidth="lg" sx={{marginTop:"80px"}}>
+        <Container maxWidth="xl" sx={{ marginTop: "100px" }}>
             <Card sx={{ borderRadius: 3, p: 2 }}>
                 <Grid container spacing={3}>
                     {/* Image */}
                     <Grid item xs={12} md={6}>
                         <CardMedia
                             component="img"
-                            image={ImgPAth + bannerDetails?.image_url}
+                            image={bannerDetails?.image_url}
                             alt={bannerDetails?.title}
                             sx={{
                                 borderRadius: 2,

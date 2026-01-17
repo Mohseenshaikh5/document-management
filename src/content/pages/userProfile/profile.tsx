@@ -57,7 +57,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                     <Grid item md={2} sm={12}>
                         <Avatar
                             alt={fullName}
-                            src={ImgUrl + account.pic || 'https://via.placeholder.com/150'}
+                            src={account.pic || 'https://via.placeholder.com/150'}
                             sx={{ width: 120, height: 120, margin: '0 auto' }} 
                             variant="rounded"
                         />

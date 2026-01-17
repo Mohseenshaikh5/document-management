@@ -46,6 +46,7 @@ const UserProfile = Loader(lazy(() => import('src/content/pages/userProfile/inde
 const LawyerManagement = Loader(lazy(() => import('src/content/pages/lawyer/index')))
 const BannerManagement = Loader(lazy(() => import('src/content/pages/banner/index')))
 const Notifications = Loader(lazy(() => import('src/content/pages/notification/index')));
+const DocumentPage  = Loader(lazy(()=>import('src/content/pages/consultations/documentPage')))
 
 
 
@@ -227,6 +228,10 @@ const routes: RouteObject[] = [
           {
         path: "notifications",
         element: <Notifications />
+      },
+      {
+        path:"documents/:id",
+        element:<DocumentPage/>
       }
     ]
   },

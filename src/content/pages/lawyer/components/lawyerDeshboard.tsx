@@ -13,12 +13,15 @@ import {
   TableHead,
   TableRow,
   IconButton,
-  Container
+  Container,
+  Tabs,
+  Tab
 } from '@mui/material';
 import PageTitleWrapper from 'src/components/PageTitleWrapper';
 import PageHeader from 'src/components/pageHeader';
 
 import PageTypography from 'src/components/PageTypography/PageTypography';
+import { useState } from 'react';
 
 const statCards = [
   { label: 'Pending Cases', value: 12, color: '#F4B400' },
@@ -40,7 +43,49 @@ const rows = [
   { id: 'CR.2035', title: '2603', court: 'Court', status: 'Closed', date: '2023-09-26' }
 ];
 
+export const consultationRows = [
+  {
+    id: "CONS-101",
+    title: "Consumer Rights Violation",
+    type: "Consumer Protection",
+    status: "Scheduled",
+    date: "2024-12-15",
+  },
+  {
+    id: "CONS-102",
+    title: "Property Dispute Consultation",
+    type: "Property Law",
+    status: "Completed",
+    date: "2024-12-10",
+  },
+  {
+    id: "CONS-103",
+    title: "Employment Contract Review",
+    type: "Labor Law",
+    status: "In Progress",
+    date: "2024-12-08",
+  },
+  {
+    id: "CONS-104",
+    title: "Divorce Legal Advice",
+    type: "Family Law",
+    status: "Cancelled",
+    date: "2024-12-05",
+  },
+  {
+    id: "CONS-105",
+    title: "Company Registration Guidance",
+    type: "Corporate Law",
+    status: "Completed",
+    date: "2024-11-30",
+  },
+];
+
+
 const LawyerPageDeshboard = () => {
+const [activeTab, setActiveTab] = useState(0);
+
+
   return (
     <>
     <PageTitleWrapper>
@@ -51,7 +96,7 @@ const LawyerPageDeshboard = () => {
   
 </PageTitleWrapper>
       
-      <Container maxWidth="lg">
+      <Container maxWidth="xl">
       <Card sx={{ p: 3, borderRadius: 1, mb: 3 }}>
         <Stack direction="row" spacing={3} alignItems="center">
           <Avatar
@@ -107,7 +152,7 @@ const LawyerPageDeshboard = () => {
       </Stack>
 
       
-      <Card sx={{ p: 3, borderRadius: 1 ,mb:5}}>
+      {/* <Card sx={{ p: 3, borderRadius: 1 ,mb:5}}>
         <Stack direction="row" justifyContent="space-between" mb={2}>
           <PageTypography fontWeight={700}>Case History</PageTypography>
           <Chip label="Case History" color="primary" />
@@ -141,7 +186,90 @@ const LawyerPageDeshboard = () => {
             </TableBody>
           </Table>
         </TableContainer>
-      </Card>
+      </Card> */}
+      <Card sx={{ p: 3, borderRadius: 1, mb: 5 }}>
+  <Stack
+    direction="row"
+    justifyContent="space-between"
+    alignItems="center"
+    mb={2}
+  >
+    <PageTypography fontWeight={700}>
+      {activeTab === 0 ? "Case History" : "Consultations"}
+    </PageTypography>
+
+    <Tabs
+      value={activeTab}
+      onChange={(_, v) => setActiveTab(v)}
+      textColor="primary"
+      indicatorColor="primary"
+    >
+      <Tab label="Cases" />
+      <Tab label="Consultations" />
+    </Tabs>
+  </Stack>
+
+  <Divider />
+  {activeTab === 0 && (
+  <TableContainer>
+    <Table>
+      <TableHead>
+        <TableRow>
+          <TableCell>Case ID</TableCell>
+          <TableCell>Title</TableCell>
+          <TableCell>Court</TableCell>
+          <TableCell>Status</TableCell>
+          <TableCell>Last Filing Date</TableCell>
+        </TableRow>
+      </TableHead>
+
+      <TableBody>
+        {rows.map((row, i) => (
+          <TableRow key={i}>
+            <TableCell>{row.id}</TableCell>
+            <TableCell>{row.title}</TableCell>
+            <TableCell>{row.court}</TableCell>
+            <TableCell>
+              <Chip label={row.status} color="success" size="small" />
+            </TableCell>
+            <TableCell>{row.date}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  </TableContainer>
+)}
+{activeTab === 1 && (
+  <TableContainer>
+    <Table>
+      <TableHead>
+        <TableRow>
+          <TableCell>ID</TableCell>
+          <TableCell>Title</TableCell>
+          <TableCell>Type</TableCell>
+          <TableCell>Status</TableCell>
+          <TableCell>Date</TableCell>
+        </TableRow>
+      </TableHead>
+
+      <TableBody>
+        {consultationRows.map((row, i) => (
+          <TableRow key={i}>
+            <TableCell>{row.id}</TableCell>
+            <TableCell>{row.title}</TableCell>
+            <TableCell>{row.type}</TableCell>
+            <TableCell>
+              <Chip label={row.status} color="info" size="small" />
+            </TableCell>
+            <TableCell>{row.date}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  </TableContainer>
+)}
+</Card>
+
       </Container>
     </>
   );

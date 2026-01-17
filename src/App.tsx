@@ -1,4 +1,4 @@
-import { useRoutes, RouteObject } from 'react-router-dom';
+import { useRoutes,RouteObject } from 'react-router-dom';
 import { useState } from 'react';
 import router from 'src/router';
 import AdapterDateFns from '@mui/lab/AdapterDateFns';
@@ -17,35 +17,35 @@ import AdminUserListDrawer from 'src/content/pages/adminChat/AdminUserListDrawer
 function App() {
   const content = useRoutes(router as unknown as RouteObject[]);
   const theme = useTheme();
-  // const [openChat, setOpenChat] = useState(false);
-  // const [userDrawerOpen, setUserDrawerOpen] = useState(false);
-  // const [chatOpen, setChatOpen] = useState(false);
-  // const [selectedUser, setSelectedUser] = useState<any>(null);
+    const [openChat, setOpenChat] = useState(false);
+      const [userDrawerOpen, setUserDrawerOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<any>(null);
 
-  // const onhandleClose = () => {
-  //   setUserDrawerOpen(false)
-  // }
+  const onhandleClose = () =>{
+    setUserDrawerOpen(false)
+  }
 
   return (
     <>
-      <ThemeProvider>
-        <LocalizationProvider dateAdapter={AdapterDateFns}>
-          <CssBaseline />
-          {content}
-        </LocalizationProvider>
-      </ThemeProvider>
-      <ToastContainer
-        position="top-right"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme={theme.palette.mode}
-      />
-      {/* {
+    <ThemeProvider>
+      <LocalizationProvider dateAdapter={AdapterDateFns}>
+        <CssBaseline />
+        {content}
+      </LocalizationProvider>
+    </ThemeProvider>
+    <ToastContainer
+      position="top-right"
+      autoClose={5000}
+      hideProgressBar={false}
+      newestOnTop={false}
+      closeOnClick
+      pauseOnFocusLoss
+      draggable
+      pauseOnHover
+      theme={theme.palette.mode}
+    />
+    {
       !userDrawerOpen && <ChatLauncher onClick={() => setUserDrawerOpen(true)} />
     }
    
@@ -66,7 +66,7 @@ function App() {
           userId={selectedUser.id}
           userName={selectedUser.name}
         />
-      )} */}
+      )}
     </>
   );
 }

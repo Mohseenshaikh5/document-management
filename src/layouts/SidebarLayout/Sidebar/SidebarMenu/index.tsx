@@ -241,6 +241,16 @@ function SidebarMenu() {
                   Banners
                 </Button>
               </ListItem>
+                      <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/Page/notifications"
+                >
+                  Notifications
+                </Button>
+              </ListItem>
             </List>
           </SubMenuWrapper>
         </List>

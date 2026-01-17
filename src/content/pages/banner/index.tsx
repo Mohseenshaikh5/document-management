@@ -132,6 +132,7 @@ import Loader from "src/components/Loader";
 import CommonDialog from "src/utils/commenModel";
 import { PageIcons } from "src/assets/icons";
 import Paginations from "src/components/Pagination/Pagination";
+import addBanner from "../../../assets/img/advertismnet1.png"
 
 const ITEMS_PER_PAGE = 10;
 
@@ -200,7 +201,7 @@ const BannerPage = () => {
           {paginatedBanners.map((banner: any) => (
             <Grid item xs={12} md={4} key={banner.id}>
             <BannerCard
-                image={ImgPAth + banner.image_url}
+                image={banner.image_url?banner.image_url:addBanner}
                 title={banner.title}
                 status={"ACTIVE"}
                 

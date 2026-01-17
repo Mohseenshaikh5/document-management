@@ -277,8 +277,6 @@ const LawyerPage = () => {
               type="search"
               variant="outlined"
               select={true}
-              //  value={searchValue}
-
               options={option}
               control={control}
               rules={{ "required": "" }}
@@ -288,7 +286,6 @@ const LawyerPage = () => {
               label={t("search_lawyer")}
               type="search"
               variant="outlined"
-              // value={serachs}
               control={control}
               rules={{ "required": "" }}
             />

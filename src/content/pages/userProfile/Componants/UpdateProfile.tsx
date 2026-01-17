@@ -100,7 +100,7 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
                 >
                     <Box display="flex" alignItems="center" gap={2}>
                         <Avatar
-                            src={photo?.[0] ? URL.createObjectURL(photo[0]) : ImgUrl + userData?.photo}
+                            src={photo?.[0] ? URL.createObjectURL(photo[0]) :userData?.photo}
                             sx={{ width: 64, height: 64 }}
                         />
                         <Button variant="outlined" component="label">

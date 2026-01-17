@@ -31,7 +31,8 @@ export const getStatusColor = (status: string ): string => {
     completed: "#16a34a", // green
     rejected: "#dc2626",  // red
     cancelled: "#ef4444", // light red
-    inprogress: "#3b82f6", // blue
+    "in progress": "#3b82f6",
+    approved: "#f4e006ff", // blue
   };
 
   return colors[status.toLowerCase()] || "#6b7280"; // default gray
@@ -42,7 +43,7 @@ export const getAvatar = (
   gender?: string
 ): string => {
   if (pic) {
-    return `${ImgUrl}${pic}`;
+    return `${pic}`;
   }
 
   if (gender === "M") {

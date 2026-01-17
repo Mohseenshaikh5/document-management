@@ -29,6 +29,8 @@ export interface ConsultationLawyer {
 }
 
 export interface ConsultationsApiItem {
+    documents: any[];
+    specialization: any;
     id: number;
     client: ConsultationClient;
     lawyer: ConsultationLawyer;
@@ -84,13 +86,19 @@ export const ConsultationsApiFetching = createApi({
     tagTypes: ["consultations"],
 
     endpoints: (builder) => ({
-        getConsultationsList: builder.query<ConsultationsResponse, { search?: string }>({
-            query: ({ search }) => ({
-                url: `${apiUrl.consultations}?search=${search}`,
+        getConsultationsList: builder.query<
+            ConsultationsResponse,
+            {
+                search?: string;
+                specialization_id?: number | string;
+                status?: string;
+                consultation_type?: string;
+            }
+        >({
+            query: (params) => ({
+                url: apiUrl.consultations,
                 method: "GET",
-        //      params: {
-        //     search,
-        // },
+                params,
             }),
             providesTags: ["consultations"],
         }),
@@ -110,7 +118,9 @@ export const ConsultationsApiFetching = createApi({
                 method: "PUT",
                 body: data,
             }),
-            invalidatesTags: ["consultations"],
+              invalidatesTags: (result, error, { id }) => [
+    { type: "consultations", id },
+  ],
         }),
         deleteConsultations: builder.mutation<{ success: boolean; message: string }, string>({
             query: (id) => ({
@@ -119,17 +129,20 @@ export const ConsultationsApiFetching = createApi({
             }),
             invalidatesTags: ["consultations"],
         }),
-        getDetailsConsultations: builder.mutation<ConsultationDetailsResponse, string>({
-            query: (id) => ({
-                url: `${apiUrl.consultations}${id}/`,
-                method: "GET",
-            }),
-        }),
+       getDetailsConsultations: builder.query<
+  ConsultationDetailsResponse,
+  string | number
+>({
+  query: (id) => `${apiUrl.consultations}${id}/`,
+  providesTags: (result, error, id) => [
+    { type: "consultations", id },
+  ],
+}),
 
     }),
 });
 
-export const { useGetConsultationsListQuery, usePostConsultationsMutation, useDeleteConsultationsMutation, useUpdateConsultationsMutation, useGetDetailsConsultationsMutation } = ConsultationsApiFetching;
+export const { useGetConsultationsListQuery, usePostConsultationsMutation, useDeleteConsultationsMutation, useUpdateConsultationsMutation, useGetDetailsConsultationsQuery } = ConsultationsApiFetching;
 
 
 

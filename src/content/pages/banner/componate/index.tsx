@@ -39,7 +39,6 @@ const BannerCard = ({
 }: BannerCardProps) => {
   const [loaded, setLoaded] = useState(false);
   const navigate = useNavigate();
-
   return (
     <Card
       sx={{
