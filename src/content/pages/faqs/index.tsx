@@ -113,7 +113,6 @@ const FaqsPage: React.FC = () => {
   };
 
   const handleModalClose = () => {
-    resetForm();
     setOpenModal(false);
   };
 
@@ -127,6 +126,7 @@ const FaqsPage: React.FC = () => {
 
       showToast("success", res.message);
       refetch();
+      setFaqForm(DEFAULT_FAQ_VALUES)
       handleModalClose();
     } catch (err: any) {
       console.error("FAQ Submit Error:", err);
@@ -160,9 +160,7 @@ const FaqsPage: React.FC = () => {
   if (isLoading) {
     return <Loader />;
   }
-  if (!data?.data) {
-    return <NoDataFound />; // OR <PageNotFound />
-  }
+
   /* ===================== RENDER ===================== */
 
   return (
@@ -181,11 +179,21 @@ const FaqsPage: React.FC = () => {
           <>
         
           <Card sx={{ minHeight: 500 }}>
-            <Accordions
+            {faqList?.length === 0?(
+              <>
+              <NoDataFound />
+              </>
+            ):(
+              <>
+                  <Accordions
               items={paginatedfaqList}
               onEdit={handleEdit}
               onDelete={handleDeleteClick}
             />
+              </>
+            )
+            }
+        
           </Card>
                   <Paginations
                           page={page}

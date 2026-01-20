@@ -67,7 +67,7 @@ const UpdateLawyerDialog = ({ open, onClose, userData }: UpdateLawyerDialogProps
       reset({
         license_number: userData?.license_number,
         experience_years: userData?.experience_years,
-        specializations: userData.specializations.map(item => item.id),
+        specializations: userData?.specializations?.map(item => item.id),
         bio: userData?.bio
       });
 

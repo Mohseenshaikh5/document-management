@@ -17,14 +17,7 @@ import AdminUserListDrawer from 'src/content/pages/adminChat/AdminUserListDrawer
 function App() {
   const content = useRoutes(router as unknown as RouteObject[]);
   const theme = useTheme();
-    const [openChat, setOpenChat] = useState(false);
-      const [userDrawerOpen, setUserDrawerOpen] = useState(false);
-  const [chatOpen, setChatOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<any>(null);
 
-  const onhandleClose = () =>{
-    setUserDrawerOpen(false)
-  }
 
   return (
     <>
@@ -45,28 +38,7 @@ function App() {
       pauseOnHover
       theme={theme.palette.mode}
     />
-    {
-      !userDrawerOpen && <ChatLauncher onClick={() => setUserDrawerOpen(true)} />
-    }
-   
-
-      <AdminUserListDrawer
-        open={userDrawerOpen}
-        onClose={onhandleClose}
-        onSelectUser={(id, name) => {
-          setSelectedUser({ id, name });
-          setChatOpen(true);
-        }}
-      />
-
-      {selectedUser && (
-        <AdminChatDrawer
-          open={chatOpen}
-          onClose={() => setChatOpen(false)}
-          userId={selectedUser.id}
-          userName={selectedUser.name}
-        />
-      )}
+  
     </>
   );
 }

@@ -29,6 +29,9 @@ import PageTitleWrapper from "src/components/PageTitleWrapper";
 import PageHeader from "src/components/pageHeader";
 import { InputOutlined } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
+import ChatLauncher from "../adminChat/ChatFloatingButton";
+import AdminUserListDrawer from "../adminChat/AdminUserListDrawer";
+import AdminChatDrawer from "../adminChat/ChatWidget";
 
 
 /* -------------------------------------------------------------------------- */
@@ -104,7 +107,14 @@ const ConsultationDetails = () => {
   // const [getDetails, { data, isLoading }] = useGetDetailsConsultationsMutation();
   const { data, isLoading, refetch, } = useGetDetailsConsultationsQuery(id!, { skip: !id, });
   const navigate = useNavigate()
+    const [openChat, setOpenChat] = useState(false);
+      const [userDrawerOpen, setUserDrawerOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<any>(null);
 
+  const onhandleClose = () =>{
+    setUserDrawerOpen(false)
+  }
   // useEffect(() => {
   //   if (id) getDetails(id);
   // }, [id, getDetails]);
@@ -371,6 +381,18 @@ const ConsultationDetails = () => {
         isLawyer={isLawyer}
         isSpecialization={isSpecialization}
       />
+
+        {
+      !userDrawerOpen && <ChatLauncher onClick={() => setUserDrawerOpen(true)} />
+    }
+   
+
+ 
+
+        <AdminChatDrawer
+        open={userDrawerOpen}
+        onClose={onhandleClose}
+        consultationId={63}/>
     </>
   );
 };

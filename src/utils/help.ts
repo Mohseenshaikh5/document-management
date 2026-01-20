@@ -25,6 +25,12 @@ export const formatDMY = (dateString: string): string => {
 
   return format(date, "MMMM d, yyyy, hh:mm a");
 };
+export const formatChatDate = (date: string) =>
+  new Date(date).toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 export const getStatusColor = (status: string ): string => {
   const colors: Record<string, string> = {
     pending: "#f59e0b",   // yellow
