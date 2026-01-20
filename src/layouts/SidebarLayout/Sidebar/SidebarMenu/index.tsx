@@ -228,7 +228,17 @@ function SidebarMenu() {
                   onClick={closeSidebar}
                   to="/Page/lawyer"
                 >
-                  Lawyer
+                  Lawyers
+                </Button>
+              </ListItem>
+                    <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/Page/banners"
+                >
+                  Banners
                 </Button>
               </ListItem>
             </List>

@@ -18,6 +18,7 @@ import {
   useUpdateFaqMutation,
 } from "../../../reduxServer/services/faqs";
 import NoDataFound from "../../../components/NoDataFpound";
+import Paginations from "src/components/Pagination/Pagination";
 
 /* ===================== TYPES ===================== */
 
@@ -46,6 +47,9 @@ const DEFAULT_FAQ_VALUES: FaqFormValues = {
 
 /* ===================== COMPONENT ===================== */
 
+const ITEMS_PER_PAGE = 10;
+
+
 const FaqsPage: React.FC = () => {
   const { t } = useTranslation();
 
@@ -53,6 +57,7 @@ const FaqsPage: React.FC = () => {
   const [faqForm, setFaqForm] = useState<FaqFormValues>(DEFAULT_FAQ_VALUES);
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
   const [openAlert, setOpenAlert] = useState(false);
+  const [page, setPage] = useState(1);
 
   const { data, isLoading, refetch } = useGetFaqListQuery();
   const [addFaq] = usePostFaqMutation();
@@ -61,31 +66,35 @@ const FaqsPage: React.FC = () => {
 
   /* ===================== MEMOIZED FAQ LIST ===================== */
 
-const faqList = useMemo(() => {
-  if (!data?.data) return [];
+  const faqList =
+   data?.data.flatMap((faq: any) => [
+      {
+        id: faq.id,
+        title: faq.question_en,
+        Sub_title: "",
+        content: faq.answer_en,
+        Sub_content: "",
+        lang: "en",
+        full: faq,
+      },
+      {
+        id: faq.id,
+        title: faq.question_ar,
+        Sub_title: "",
+        content: faq.answer_ar,
+        Sub_content: "",
+        lang: "ar",
+        full: faq,
+      },
+    ]) || [];
+  
 
-  return data?.data.flatMap((faq: any) => [
-    {
-      id: faq.id,
-      title: faq.question_en,
-      Sub_title: "",
-      content: faq.answer_en,
-      Sub_content: "",
-      lang: "en",
-      full: faq,
-    },
-    {
-      id: faq.id,
-      title: faq.question_ar,
-      Sub_title: "",
-      content: faq.answer_ar,
-      Sub_content: "",
-      lang: "ar",
-      full: faq,
-    },
-  ]);
-}, [data]);
-
+    const paginatedfaqList = useMemo(() => {
+      return faqList.slice(
+        (page - 1) * ITEMS_PER_PAGE,
+        page * ITEMS_PER_PAGE
+      );
+    }, [faqList, page]);
 
   /* ===================== HANDLERS ===================== */
 
@@ -149,11 +158,11 @@ const faqList = useMemo(() => {
     }
   };
   if (isLoading) {
-    return <Loader  />;
+    return <Loader />;
   }
-    if (!data?.data) {
-      return <NoDataFound />; // OR <PageNotFound />
-    }
+  if (!data?.data) {
+    return <NoDataFound />; // OR <PageNotFound />
+  }
   /* ===================== RENDER ===================== */
 
   return (
@@ -168,14 +177,23 @@ const faqList = useMemo(() => {
       </PageTitleWrapper>
 
       <Box sx={{ height: "calc(100vh - 180px)", overflowY: "auto", p: 2 }}>
-        <Container maxWidth="lg">
-            <Card sx={{ minHeight: 500 }}>
-              <Accordions
-                items={faqList}
-                onEdit={handleEdit}
-                onDelete={handleDeleteClick}
-              />
-            </Card>
+        <Container maxWidth="xl">
+          <>
+        
+          <Card sx={{ minHeight: 500 }}>
+            <Accordions
+              items={paginatedfaqList}
+              onEdit={handleEdit}
+              onDelete={handleDeleteClick}
+            />
+          </Card>
+                  <Paginations
+                          page={page}
+                          totalItems={faqList.length}
+                          itemsPerPage={ITEMS_PER_PAGE}
+                          onChange={setPage}
+                        />
+                          </>
         </Container>
       </Box>
 
@@ -190,10 +208,11 @@ const faqList = useMemo(() => {
       <CommonDialog
         open={openAlert}
         onClose={() => setOpenAlert(false)}
-        title={t("confirmDelete")}
+        title={t("deleteConform")}
         content={deleteTarget?.question}
         onConfirm={confirmDelete}
-        confirmText={t("confirm")}
+        confirmText={t("Confirm")}
+        cancelText={t("Cancel")}
       />
     </>
   );

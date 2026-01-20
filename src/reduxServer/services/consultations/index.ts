@@ -43,7 +43,8 @@ export interface ConsultationsApiItem {
 
 export interface ConsultationsResponse {
     success: boolean;
-    case: ConsultationsApiItem[];
+    results: any;
+    consultations: ConsultationsApiItem[];
 }
 
 export interface ConsultationDetailsResponse {
@@ -83,15 +84,17 @@ export const ConsultationsApiFetching = createApi({
     tagTypes: ["consultations"],
 
     endpoints: (builder) => ({
-        getConsultationsList: builder.query<ConsultationsResponse, void>({
-            query: () => ({
-                url: apiUrl.consultations,
+        getConsultationsList: builder.query<ConsultationsResponse, { search?: string }>({
+            query: ({ search }) => ({
+                url: `${apiUrl.consultations}?search=${search}`,
                 method: "GET",
-                providesTags: ["consultations"],
-
+        //      params: {
+        //     search,
+        // },
             }),
-
+            providesTags: ["consultations"],
         }),
+
 
         postConsultations: builder.mutation({
             query: (bodyData: ConsultationsPayload) => ({
@@ -114,19 +117,19 @@ export const ConsultationsApiFetching = createApi({
                 url: `${apiUrl.consultations}${id}/`,
                 method: "DELETE",
             }),
-            invalidatesTags: ["consultations"], 
+            invalidatesTags: ["consultations"],
         }),
-      getDetailsConsultations: builder.mutation<ConsultationDetailsResponse, string>({
-    query: (id) => ({
-        url: `${apiUrl.consultations}${id}/`,
-        method: "GET",
-    }),
-}),
+        getDetailsConsultations: builder.mutation<ConsultationDetailsResponse, string>({
+            query: (id) => ({
+                url: `${apiUrl.consultations}${id}/`,
+                method: "GET",
+            }),
+        }),
 
     }),
 });
 
-export const { useGetConsultationsListQuery,usePostConsultationsMutation,useDeleteConsultationsMutation,useUpdateConsultationsMutation,useGetDetailsConsultationsMutation } = ConsultationsApiFetching;
+export const { useGetConsultationsListQuery, usePostConsultationsMutation, useDeleteConsultationsMutation, useUpdateConsultationsMutation, useGetDetailsConsultationsMutation } = ConsultationsApiFetching;
 
 
 

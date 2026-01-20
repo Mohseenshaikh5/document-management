@@ -4,12 +4,7 @@ import {
   Card,
   Container,
   IconButton,
-  TextField,
   Tooltip,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
   Stack,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
@@ -41,7 +36,8 @@ import {
 import FormInput from "../../../components/FormFields/FormFields";
 
 import { PageIcons } from "src/assets/icons";
-import { Search } from "@mui/icons-material";
+import { render } from "react-dom";
+
 
 
 const LawyerPage = () => {
@@ -66,12 +62,12 @@ const LawyerPage = () => {
   const [deleteLawyer] = useDeleteLawyerMutation();
   const [toggleLawyerStatus] = useActiveLeLawyerStatusMutation();
   const [
-  triggerSearch,
-  { data: searchData, isLoading: isSearchLoading },
-] = useLazySearchLawyersQuery();
+    triggerSearch,
+    { data: searchData, isLoading: isSearchLoading },
+  ] = useLazySearchLawyersQuery();
 
 
-  const { control, watch ,reset} = useForm({
+  const { control, watch, reset } = useForm({
     defaultValues: {
       search_by: "",
       serach: "",
@@ -82,29 +78,31 @@ const LawyerPage = () => {
   const searchText = watch("serach");
 
 
+  const navigateOnDeshBoard = () => {
+    navigate('/Page/lawyerDashboard');
+  }
 
 
-  
   /* -------------------- DATA FORMAT -------------------- */
-const lawyers = useMemo(() => {
-  const source =
-    searchData?.data?.length > 0
-      ? searchData.data
-      : data?.data ?? [];
+  const lawyers = useMemo(() => {
+    const source =
+      searchData?.data?.length > 0
+        ? searchData.data
+        : data?.data ?? [];
 
-  return source.map((item: any) => ({
-    id: item.id,
-    pic: item.pic,
-    email: item.email,
-    gender: item.gender,
-    full_name: `${item.first_name} ${item.last_name}`,
-    first_name: item.first_name,
-    last_name: item.last_name,
-    mobile: item.mobile,
-    status: item.is_active,
-    lawyer_profile: item.lawyer_profile,
-  }));
-}, [data, searchData]);
+    return source.map((item: any) => ({
+      id: item.id,
+      pic: item.pic,
+      email: item.email,
+      gender: item.gender,
+      full_name: `${item.first_name} ${item.last_name}`,
+      first_name: item.first_name,
+      last_name: item.last_name,
+      mobile: item.mobile,
+      status: item.is_active,
+      lawyer_profile: item.lawyer_profile,
+    }));
+  }, [data, searchData]);
 
 
   const paginatedData = useMemo(
@@ -112,22 +110,22 @@ const lawyers = useMemo(() => {
     [lawyers, page, limit]
   );
 
-const handleSearch = async () => {
+  const handleSearch = async () => {
 
-  try {
-    await triggerSearch({
-      search: searchText,
-      search_by: searchBy,
-    }).unwrap();
+    try {
+      await triggerSearch({
+        search: searchText,
+        search_by: searchBy,
+      }).unwrap();
 
-    reset({
-      search_by: "",
-      serach: "",
-    });
-  } catch (error) {
-    showToast("error", "Search failed");
-  }
-};
+      reset({
+        search_by: "",
+        serach: "",
+      });
+    } catch (error) {
+      showToast("error", "Search failed");
+    }
+  };
 
   /* -------------------- HANDLERS -------------------- */
   const handleAdd = () => {
@@ -184,7 +182,7 @@ const handleSearch = async () => {
   const columns = [
     {
       key: "pic",
-      label: "User",
+      label: t("User"),
       render: (row: any) => (
         <img
           src={getAvatar(row.pic, row.gender)}
@@ -200,19 +198,25 @@ const handleSearch = async () => {
     },
     {
       key: "full_name",
-      label: "Name",
+      label: t("Name"),
       render: (row: any) => (
         <span
-          style={{ color: "#1976d2" }}>
+          style={{
+            color: "#1976d2",
+            cursor: "pointer",
+
+          }}
+          onClick={navigateOnDeshBoard}
+        >
           {row.full_name}
         </span>
       ),
     },
-    { key: "email", label: "Email" },
-    { key: "mobile", label: "Mobile No" },
+    { key: "email", label: t("email") },
+    { key: "mobile", label: t("mobile") },
     {
       key: "status",
-      label: "Status",
+      label: t("Status"),
       render: (row: any) => (
         <PageButton variant="text" onClick={() => handleStatusClick(row)}>
           <AppChip
@@ -222,6 +226,29 @@ const handleSearch = async () => {
         </PageButton>
       ),
     },
+
+    {
+      key: "actions",
+      label: t("Actions"),
+      render: (row: any) => (
+        <>
+          <Tooltip title="Edit">
+            <IconButton onClick={() => handleEdit(row)}>
+              <EditIcon />
+            </IconButton>
+          </Tooltip>
+
+          <Tooltip title="Delete">
+            <IconButton
+              color="error"
+              onClick={() => handleDeleteClick(row)}
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
+        </>
+      )
+    }
   ];
 
   const option = [
@@ -237,42 +264,42 @@ const handleSearch = async () => {
     <>
       <PageTitleWrapper>
         <PageHeader
-          title="Lawyer List"
+          title={t("lawyer_list")}
           buttonLabel={t("addNew")}
           startIcon={<PageIcons.Add />}
           onButtonClick={handleAdd}
 
         >
           <Stack direction="row" spacing={2} alignItems="center">
-          <FormInput
-            name="search_by"
-            label="Search Lawyer"
-            type="search"
-            variant="outlined"
-            select={true}
-          //  value={searchValue}
-          
-            options={option}
-            control={control}
-            rules={{ "required": "" }}
-          />
-          <FormInput
-            name="serach"
-            label="Search Lawyer"
-            type="search"
-            variant="outlined"
-            // value={serachs}
-            control={control}
-            rules={{ "required": "" }}
-          />
- <PageButton variant="contained" onClick={handleSearch}>
-        Search
-      </PageButton>
-      </Stack>
+            <FormInput
+              name="search_by"
+              label={t("search_lawyer")}
+              type="search"
+              variant="outlined"
+              select={true}
+              //  value={searchValue}
+
+              options={option}
+              control={control}
+              rules={{ "required": "" }}
+            />
+            <FormInput
+              name="serach"
+              label={t("search_lawyer")}
+              type="search"
+              variant="outlined"
+              // value={serachs}
+              control={control}
+              rules={{ "required": "" }}
+            />
+            <PageButton variant="contained" onClick={handleSearch}>
+              {t("search")}
+            </PageButton>
+          </Stack>
         </PageHeader>
       </PageTitleWrapper>
 
-      <Container maxWidth="lg">
+      <Container maxWidth="xl">
         <Card sx={{ minHeight: 500 }}>
           {isLoading ? (
             <Loader />
@@ -292,24 +319,7 @@ const handleSearch = async () => {
                 setLimit(Number(e.target.value));
                 setPage(0);
               }}
-              actions={(row: any) => (
-                <>
-                  <Tooltip title="Edit">
-                    <IconButton onClick={() => handleEdit(row)}>
-                      <EditIcon />
-                    </IconButton>
-                  </Tooltip>
 
-                  <Tooltip title="Delete">
-                    <IconButton
-                      color="error"
-                      onClick={() => handleDeleteClick(row)}
-                    >
-                      <DeleteIcon />
-                    </IconButton>
-                  </Tooltip>
-                </>
-              )}
             />
           )}
         </Card>
@@ -327,10 +337,11 @@ const handleSearch = async () => {
       <CommonDialog
         open={openDeleteDialog}
         onClose={() => setOpenDeleteDialog(false)}
-        title="Delete Lawyer?"
+        title={t("deleteConform")}
         content={selectedLawyer?.full_name}
         onConfirm={confirmDelete}
-        confirmText="Confirm"
+        confirmText={t("Confirm")}
+        cancelText={t("Cancel")}
       />
 
       {/* Status Dialog */}

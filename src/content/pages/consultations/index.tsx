@@ -4,6 +4,7 @@ import {
   Card,
   Container,
   IconButton,
+  TextField,
   Tooltip,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
@@ -23,10 +24,14 @@ import {
 
 import { formatDMY, getStatusColor, getAvatar } from "../../../utils/help";
 import { showToast } from "../../../utils/toastfy";
+import { useDebounce } from "src/utils/debounce";
+import { useTranslation } from "react-i18next";
+import { render } from "react-dom";
+
 
 const Consultations = () => {
   const navigate = useNavigate();
-
+const {t} = useTranslation()
   // Pagination
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
@@ -34,16 +39,20 @@ const Consultations = () => {
   // Dialog State
   const [openDelete, setOpenDelete] = useState(false);
   const [selectedRow, setSelectedRow] = useState<any>(null);
+  const [search,setSearch] = useState('')
 
+  const debouncedSearch = useDebounce(search, 500);
   // API
-  const { data, isLoading, refetch } = useGetConsultationsListQuery();
+  const { data, isLoading, isError } = useGetConsultationsListQuery({ search: debouncedSearch });
   const [deleteConsultation] = useDeleteConsultationsMutation();
+
+  const actions = t("Actions")
 
   /* -------------------- FORMAT DATA -------------------- */
   const consultations = useMemo(() => {
-    if (!data?.case) return [];
+    if (!data?.results?.consultations) return [];
 
-    return data.case.map((item: any) => ({
+    return data?.results?.consultations?.map((item: any) => ({
       id: item.id,
       pic: item.client.pic,
       gender: item.client.gender,
@@ -56,6 +65,8 @@ const Consultations = () => {
       client_id: item.client.id,
     }));
   }, [data]);
+
+  console?.log("result>>>>>",data?.results)
 
   const paginatedData = useMemo(
     () => consultations.slice(page * limit, page * limit + limit),
@@ -76,7 +87,7 @@ const Consultations = () => {
     try {
       await deleteConsultation(selectedRow.id).unwrap();
       showToast("success", "Consultation deleted successfully");
-      refetch();
+      // refetch();
     } catch (error: any) {
       showToast("error", error?.data?.msg || "Delete failed");
     } finally {
@@ -85,10 +96,11 @@ const Consultations = () => {
   };
 
   /* -------------------- TABLE COLUMNS -------------------- */
+
   const columns = [
     {
       key: "pic",
-      label: "User",
+      label: t("User"),
       render: (row: any) => (
         <img
           src={getAvatar(row.pic, row.gender)}
@@ -104,7 +116,7 @@ const Consultations = () => {
     },
     {
       key: "full_name",
-      label: "Name",
+      label: t("Name"),
       render: (row: any) => (
         <span
           onClick={() => handleEdit(row)}
@@ -117,25 +129,60 @@ const Consultations = () => {
         </span>
       ),
     },
-    { key: "title", label: "Consultation Title" },
+    { key: "title", label: t("ConsultationTitle") },
     {
       key: "status",
-      label: "Status",
+      label: t("Status"),
       render: (row: any) => (
         <span style={{ color: row.status_color }}>{row.status}</span>
       ),
     },
-    { key: "scheduled_time", label: "Scheduled Time" },
+    { key: "scheduled_time", label: t("ScheduledTime") },
+    {
+      key:"action",
+      label:t("Actions"),
+      render:(row:any) =>(
+        
+                <>
+                  <Tooltip title="Edit">
+                    <IconButton onClick={() => handleEdit(row)}>
+                      <EditIcon />
+                    </IconButton>
+                  </Tooltip>
+
+                  <Tooltip title="Delete">
+                    <IconButton
+                      color="error"
+                      onClick={() => handleDeleteClick(row)}
+                    >
+                      <DeleteIcon />
+                    </IconButton>
+                  </Tooltip>
+                </>
+             
+      )
+    }
   ];
 
   /* -------------------- RENDER -------------------- */
   return (
     <>
       <PageTitleWrapper>
-        <PageHeader title="Consultations List" />
+        <PageHeader title={t('consultations')} >
+     <TextField
+            name="search_by"
+            label={t("SearchConsultations")}
+            type="search"
+            variant="outlined"
+            fullWidth
+           value={search}
+    onChange={(e) => setSearch(e.target.value)}
+          />
+
+        </PageHeader>
       </PageTitleWrapper>
 
-      <Container maxWidth="lg">
+      <Container maxWidth="xl">
         <Card sx={{ minHeight: 500 }}>
           {isLoading ? (
             <Loader />
@@ -155,24 +202,6 @@ const Consultations = () => {
                 setLimit(Number(e.target.value));
                 setPage(0);
               }}
-              actions={(row: any) => (
-                <>
-                  <Tooltip title="Edit">
-                    <IconButton onClick={() => handleEdit(row)}>
-                      <EditIcon />
-                    </IconButton>
-                  </Tooltip>
-
-                  <Tooltip title="Delete">
-                    <IconButton
-                      color="error"
-                      onClick={() => handleDeleteClick(row)}
-                    >
-                      <DeleteIcon />
-                    </IconButton>
-                  </Tooltip>
-                </>
-              )}
             />
           )}
         </Card>
@@ -184,10 +213,11 @@ const Consultations = () => {
       <CommonDialog
         open={openDelete}
         onClose={() => setOpenDelete(false)}
-        title="Delete Consultation?"
+        title={t("deleteConform")}
         content={selectedRow?.title}
         onConfirm={confirmDelete}
-        confirmText="Confirm"
+        confirmText={t("Confirm")}
+        cancelText={t("Cancel")}
       />
     </>
   );

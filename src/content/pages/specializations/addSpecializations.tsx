@@ -11,6 +11,8 @@ import {
 import { useForm } from "react-hook-form";
 import FormInput from "../../../components/FormFields/FormFields";
 import PageButton from "../../../components/PageButton/index";
+import { useTranslation } from "react-i18next";
+
 interface SpecializationsFormProps {
   open: boolean;
   title: string;
@@ -28,6 +30,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
   
 }) => {
 
+  const {t} = useTranslation()
   const {
     register,
     handleSubmit,
@@ -59,7 +62,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
               name="name_en"
                 fullWidth
                 control={control}
-                label="Name (English)"
+                label={t("englishName")}
                 rules={{ required: "Name is Required" }}
               />
             </Grid>
@@ -68,7 +71,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
               <FormInput
               name="name_ar"
                 fullWidth
-                label="Name (Arabic)"
+                label={t("arbicName")}
                 rules={{ required: "Required" }}
                               control={control}
 
@@ -81,7 +84,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
                 fullWidth
                 multiline
                 rows={3}
-                label="Description (English)"
+                label={t("descriptionEnglish")}
                 rules={{ required: "Description is Required" }}
                 control={control}
               />
@@ -93,7 +96,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
                 fullWidth
                 multiline
                 rows={3}
-                label="Description (Arabic)"
+                label={t("descriptionArbic")}
                 rules={{ required: "Description is Required" }}
                 control={control}
               />
@@ -103,10 +106,10 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
 
         <DialogActions>
           <PageButton onClick={onClose} variant="outlined">
-            Cancel
+            {t("Cancel")}
           </PageButton>
           <PageButton type="submit" variant="contained" color="primary">
-            Save
+            {t("Save")}
           </PageButton>
         </DialogActions>
       </form>

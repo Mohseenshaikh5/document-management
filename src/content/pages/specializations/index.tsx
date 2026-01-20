@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Box, Card, Container } from "@mui/material";
 import Accordions from "../../../components/Accordion";
 import PageTitleWrapper from "../../../components/PageTitleWrapper";
@@ -15,6 +15,7 @@ import { showToast } from "../../../utils/toastfy";
 import { useTranslation } from "react-i18next";
 import CommonDialog from "../../../utils/commenModel";
 import { PageIcons } from "../../../assets/icons";
+import Paginations from "src/components/Pagination/Pagination";
 
 interface formValues {
   id?: number | string;
@@ -33,6 +34,8 @@ const defaultFaqValues: formValues = {
   description_ar: "",
 };
 
+const ITEMS_PER_PAGE = 10; 
+
 const Specializations = () => {
   const { t } = useTranslation();
 
@@ -41,7 +44,7 @@ const Specializations = () => {
 
   const [deleteTarget, setDeleteTarget] = useState<any>(null);
   const [openAlert, setOpenAlert] = useState(false);
-
+const [page, setPage] = useState(1); 
   const { data, isLoading, refetch } = useGetSpecializationListQuery();
   const [addSpecializations] = usePostSpecializationMutation();
   const [updateSpecializations] = useUpdateSpecializationMutation();
@@ -72,6 +75,14 @@ const Specializations = () => {
 
 
   const resetForm = () => setSpecializationsForm(defaultFaqValues);
+
+    // ✅ PAGINATED DATA
+  const paginatedSpecializations = useMemo(() => {
+    return SpecializationsList.slice(
+      (page - 1) * ITEMS_PER_PAGE,
+      page * ITEMS_PER_PAGE
+    );
+  }, [SpecializationsList, page]);
 
   const handleEdit = (item: any) => {
     const f = item.full;
@@ -160,17 +171,25 @@ const Specializations = () => {
           padding: 2,
         }}
       >
-        <Container maxWidth="lg">
+        <Container maxWidth="xl">
           {isLoading ? (
             <Loader size={60} />
           ) : (
+            <>
             <Card sx={{ minHeight: "500px" }}>
               <Accordions
-                items={SpecializationsList}
+                items={paginatedSpecializations}
                 onEdit={handleEdit}
                 onDelete={handleDeleteClick}
               />
             </Card>
+                <Paginations
+                page={page}
+                totalItems={SpecializationsList.length}
+                itemsPerPage={ITEMS_PER_PAGE}
+                onChange={setPage}
+              />
+              </>
           )}
         </Container>
       </Box>
@@ -186,10 +205,11 @@ const Specializations = () => {
       <CommonDialog
         open={openAlert}
         onClose={() => setOpenAlert(false)}
-        title="Are you sure you want to delete this Specializations?"
+        title={t("deleteConform")}
         content={deleteTarget?.name_en}
         onConfirm={confirmDelete}
-        confirmText="Confirm"
+        confirmText={t("Confirm")}
+        cancelText={t("Cancel")}
       />
     </>
   );
