@@ -276,7 +276,7 @@ const AdminChatDrawer = ({ open, onClose, consultationId }: Props) => {
 
         {/* CONTENT */}
         <Box sx={{ maxWidth: "70%" }}>
-          {/* NAME */}
+          
           <Typography
             fontSize={11}
             fontWeight={600}
@@ -288,7 +288,7 @@ const AdminChatDrawer = ({ open, onClose, consultationId }: Props) => {
             {msg.senderName}
           </Typography>
 
-          {/* BUBBLE */}
+          
           <Box
             sx={{
               px: 1.5,
