@@ -39,10 +39,11 @@ export interface ConsultationsApiItem {
     scheduled_time: string;
     created_at: string;
     updated_at: string;
+    documents: ConsultationClient[];
 }
 
 export interface ConsultationsResponse {
-    success: boolean;
+    success: boolean;   
     results: any;
     consultations: ConsultationsApiItem[];
 }

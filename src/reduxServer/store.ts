@@ -9,6 +9,7 @@ import { ConsultationsApiFetching } from "./services/consultations";
 import { profileApi } from "./services/userAccount";
 import { lawyerApi } from "./services/lawyer";
 import { bannerApi } from "./services/banner";  
+import { casesApi } from "./services/Cases";
 
 
 export const store = configureStore({
@@ -24,6 +25,7 @@ export const store = configureStore({
      [profileApi.reducerPath]: profileApi.reducer,
      [lawyerApi.reducerPath]: lawyerApi.reducer,
      [bannerApi.reducerPath]: bannerApi.reducer,
+     [casesApi.reducerPath]: casesApi.reducer,
 
 
 
@@ -39,6 +41,7 @@ export const store = configureStore({
       profileApi.middleware,
       lawyerApi.middleware,
       bannerApi.middleware,
+      casesApi.middleware 
 
 
     ),

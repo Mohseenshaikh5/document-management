@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo } from 'react';
 import {
   Container,
   Typography,
@@ -7,18 +7,18 @@ import {
   CardContent,
   Box,
   Chip,
-  useTheme,
-} from "@mui/material";
-import PersonIcon from "@mui/icons-material/Person";
-import GavelIcon from "@mui/icons-material/Gavel";
-import DescriptionIcon from "@mui/icons-material/Description";
-import StarIcon from "@mui/icons-material/Star";
-import { useParams } from "react-router-dom";
+  useTheme
+} from '@mui/material';
+import PersonIcon from '@mui/icons-material/Person';
+import GavelIcon from '@mui/icons-material/Gavel';
+import DescriptionIcon from '@mui/icons-material/Description';
+import StarIcon from '@mui/icons-material/Star';
+import { useParams } from 'react-router-dom';
 
-import { useGetDetailsConsultationsMutation } from "../../../reduxServer/services/consultations";
-import { formatDate } from "../../../utils/help";
-import Loader from "../../../components/Loader";
-import NoDataFound from "../../../components/NoDataFpound";
+import { useGetDetailsConsultationsMutation } from '../../../reduxServer/services/consultations';
+import { formatDate } from '../../../utils/help';
+import Loader from '../../../components/Loader';
+import NoDataFound from '../../../components/NoDataFound';
 
 /* -------------------------------------------------------------------------- */
 /*                               Reusable UI                                  */
@@ -27,7 +27,7 @@ import NoDataFound from "../../../components/NoDataFpound";
 const SectionCard = ({
   icon,
   title,
-  children,
+  children
 }: {
   icon: React.ReactNode;
   title: string;
@@ -40,11 +40,11 @@ const SectionCard = ({
       <CardContent>
         <Box
           sx={{
-            display: "flex",
-            alignItems: "center",
+            display: 'flex',
+            alignItems: 'center',
             mb: 3,
             pb: 2,
-            borderBottom: `1px solid ${theme.palette.primary.light}`,
+            borderBottom: `1px solid ${theme.palette.primary.light}`
           }}
         >
           {icon}
@@ -60,7 +60,7 @@ const SectionCard = ({
 
 const DataRow = ({
   label,
-  value,
+  value
 }: {
   label: string;
   value?: React.ReactNode;
@@ -69,7 +69,7 @@ const DataRow = ({
     <Typography fontWeight={600} mr={1}>
       {label}:
     </Typography>
-    <Typography color="text.secondary">{value || "-"}</Typography>
+    <Typography color="text.secondary">{value || '-'}</Typography>
   </Box>
 );
 
@@ -92,15 +92,14 @@ const ConsultationDetails = () => {
   const client = consultation?.client;
   const lawyer = consultation?.lawyer;
 
-
-   // 🔹 LOADING
+  // 🔹 LOADING
   if (isLoading) {
     return <Loader />;
   }
 
   // 🔹 NO DATA / INVALID ID
   if (!consultation) {
-    return <NoDataFound />; 
+    return <NoDataFound />;
   }
 
   return (
@@ -115,7 +114,11 @@ const ConsultationDetails = () => {
                 title="Consultation Details"
                 icon={
                   <DescriptionIcon
-                    sx={{ fontSize: 32, mr: 1.5, color: theme.palette.primary.main }}
+                    sx={{
+                      fontSize: 32,
+                      mr: 1.5,
+                      color: theme.palette.primary.main
+                    }}
                   />
                 }
               >
@@ -140,9 +143,7 @@ const ConsultationDetails = () => {
                   <Grid item xs={12} md={6}>
                     <DataRow
                       label="Status"
-                      value={
-                        <Chip label={consultation?.status} size="small" />
-                      }
+                      value={<Chip label={consultation?.status} size="small" />}
                     />
                   </Grid>
 
@@ -183,7 +184,11 @@ const ConsultationDetails = () => {
                 title="Client Information"
                 icon={
                   <PersonIcon
-                    sx={{ fontSize: 32, mr: 1.5, color: theme.palette.primary.main }}
+                    sx={{
+                      fontSize: 32,
+                      mr: 1.5,
+                      color: theme.palette.primary.main
+                    }}
                   />
                 }
               >
@@ -194,7 +199,7 @@ const ConsultationDetails = () => {
                 <DataRow label="Client ID" value={`#${client?.id}`} />
                 <DataRow
                   label="Gender"
-                  value={client?.gender === "M" ? "Male" : "Female"}
+                  value={client?.gender === 'M' ? 'Male' : 'Female'}
                 />
               </SectionCard>
             </Grid>
@@ -207,7 +212,11 @@ const ConsultationDetails = () => {
             title="Lawyer Information"
             icon={
               <GavelIcon
-                sx={{ fontSize: 32, mr: 1.5, color: theme.palette.primary.main }}
+                sx={{
+                  fontSize: 32,
+                  mr: 1.5,
+                  color: theme.palette.primary.main
+                }}
               />
             }
           >
@@ -225,7 +234,7 @@ const ConsultationDetails = () => {
               label="Rating"
               value={
                 <Box display="flex" alignItems="center">
-                  <StarIcon sx={{ fontSize: 16, color: "#ffb400", mr: 0.5 }} />
+                  <StarIcon sx={{ fontSize: 16, color: '#ffb400', mr: 0.5 }} />
                   {Number(lawyer?.rating_average || 0).toFixed(1)}
                 </Box>
               }
@@ -236,7 +245,7 @@ const ConsultationDetails = () => {
                 Bio
               </Typography>
               <Typography color="text.secondary">
-                {lawyer?.bio || "-"}
+                {lawyer?.bio || '-'}
               </Typography>
             </Box>
           </SectionCard>

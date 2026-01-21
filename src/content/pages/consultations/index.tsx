@@ -1,37 +1,36 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState } from 'react';
 import {
   Box,
   Card,
   Container,
   IconButton,
   TextField,
-  Tooltip,
-} from "@mui/material";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
-import { useNavigate } from "react-router-dom";
-import Tables from "../../../components/Tables";
-import PageTitleWrapper from "../../../components/PageTitleWrapper";
-import PageHeader from "../../../components/pageHeader";
-import Loader from "../../../components/Loader";
-import Footer from "../../../components/Footer";
-import NoDataFound from "../../../components/NoDataFpound";
-import CommonDialog from "../../../utils/commenModel";
+  Tooltip
+} from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import { useNavigate } from 'react-router-dom';
+import Tables from '../../../components/Tables';
+import PageTitleWrapper from '../../../components/PageTitleWrapper';
+import PageHeader from '../../../components/pageHeader';
+import Loader from '../../../components/Loader';
+import Footer from '../../../components/Footer';
+import NoDataFound from '../../../components/NoDataFound';
+import CommonDialog from '../../../utils/commenModel';
 import {
   useGetConsultationsListQuery,
-  useDeleteConsultationsMutation,
-} from "../../../reduxServer/services/consultations";
+  useDeleteConsultationsMutation
+} from '../../../reduxServer/services/consultations';
 
-import { formatDMY, getStatusColor, getAvatar } from "../../../utils/help";
-import { showToast } from "../../../utils/toastfy";
-import { useDebounce } from "src/utils/debounce";
-import { useTranslation } from "react-i18next";
-import { render } from "react-dom";
-
+import { formatDMY, getStatusColor, getAvatar } from '../../../utils/help';
+import { showToast } from '../../../utils/toastfy';
+import { useDebounce } from 'src/utils/debounce';
+import { useTranslation } from 'react-i18next';
+import { render } from 'react-dom';
 
 const Consultations = () => {
   const navigate = useNavigate();
-const {t} = useTranslation()
+  const { t } = useTranslation();
   // Pagination
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
@@ -39,16 +38,18 @@ const {t} = useTranslation()
   // Dialog State
   const [openDelete, setOpenDelete] = useState(false);
   const [selectedRow, setSelectedRow] = useState<any>(null);
-  const [search,setSearch] = useState('')
+  const [search, setSearch] = useState('');
 
   const debouncedSearch = useDebounce(search, 500);
   // API
-  const { data, isLoading, isError } = useGetConsultationsListQuery({ search: debouncedSearch });
+  const { data, isLoading, isError } = useGetConsultationsListQuery({
+    search: debouncedSearch
+  });
   const [deleteConsultation] = useDeleteConsultationsMutation();
 
-  const actions = t("Actions")
+  const actions = t('Actions');
 
-  /* -------------------- FORMAT DATA -------------------- */
+  
   const consultations = useMemo(() => {
     if (!data?.results?.consultations) return [];
 
@@ -62,11 +63,11 @@ const {t} = useTranslation()
       status: item.status,
       status_color: getStatusColor(item.status),
       scheduled_time: formatDMY(item.scheduled_time),
-      client_id: item.client.id,
+      client_id: item.client.id
     }));
   }, [data]);
 
-  console?.log("result>>>>>",data?.results)
+  console?.log('result>>>>>', data?.results);
 
   const paginatedData = useMemo(
     () => consultations.slice(page * limit, page * limit + limit),
@@ -86,10 +87,10 @@ const {t} = useTranslation()
   const confirmDelete = async () => {
     try {
       await deleteConsultation(selectedRow.id).unwrap();
-      showToast("success", "Consultation deleted successfully");
+      showToast('success', 'Consultation deleted successfully');
       // refetch();
     } catch (error: any) {
-      showToast("error", error?.data?.msg || "Delete failed");
+      showToast('error', error?.data?.msg || 'Delete failed');
     } finally {
       setOpenDelete(false);
     }
@@ -99,8 +100,8 @@ const {t} = useTranslation()
 
   const columns = [
     {
-      key: "pic",
-      label: t("User"),
+      key: 'pic',
+      label: t('User'),
       render: (row: any) => (
         <img
           src={getAvatar(row.pic, row.gender)}
@@ -108,58 +109,53 @@ const {t} = useTranslation()
           style={{
             width: 40,
             height: 40,
-            borderRadius: "50%",
-            objectFit: "cover",
+            borderRadius: '50%',
+            objectFit: 'cover'
           }}
         />
-      ),
+      )
     },
     {
-      key: "full_name",
-      label: t("Name"),
+      key: 'full_name',
+      label: t('Name'),
       render: (row: any) => (
         <span
           onClick={() => handleEdit(row)}
           style={{
-            color: "#1976d2",
-            cursor: "pointer",
+            color: '#1976d2',
+            cursor: 'pointer'
           }}
         >
           {row.full_name}
         </span>
-      ),
+      )
     },
-    { key: "title", label: t("ConsultationTitle") },
+    { key: 'title', label: t('ConsultationTitle') },
     {
-      key: "status",
-      label: t("Status"),
+      key: 'status',
+      label: t('Status'),
       render: (row: any) => (
         <span style={{ color: row.status_color }}>{row.status}</span>
-      ),
+      )
     },
-    { key: "scheduled_time", label: t("ScheduledTime") },
+    { key: 'scheduled_time', label: t('ScheduledTime') },
     {
-      key:"action",
-      label:t("Actions"),
-      render:(row:any) =>(
-        
-                <>
-                  <Tooltip title="Edit">
-                    <IconButton onClick={() => handleEdit(row)}>
-                      <EditIcon />
-                    </IconButton>
-                  </Tooltip>
+      key: 'action',
+      label: t('Actions'),
+      render: (row: any) => (
+        <>
+          <Tooltip title="Edit">
+            <IconButton onClick={() => handleEdit(row)}>
+              <EditIcon />
+            </IconButton>
+          </Tooltip>
 
-                  <Tooltip title="Delete">
-                    <IconButton
-                      color="error"
-                      onClick={() => handleDeleteClick(row)}
-                    >
-                      <DeleteIcon />
-                    </IconButton>
-                  </Tooltip>
-                </>
-             
+          <Tooltip title="Delete">
+            <IconButton color="error" onClick={() => handleDeleteClick(row)}>
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
+        </>
       )
     }
   ];
@@ -168,17 +164,16 @@ const {t} = useTranslation()
   return (
     <>
       <PageTitleWrapper>
-        <PageHeader title={t('consultations')} >
-     <TextField
+        <PageHeader title={t('consultations')}>
+          <TextField
             name="search_by"
-            label={t("SearchConsultations")}
+            label={t('SearchConsultations')}
             type="search"
             variant="outlined"
             fullWidth
-           value={search}
-    onChange={(e) => setSearch(e.target.value)}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
-
         </PageHeader>
       </PageTitleWrapper>
 
@@ -213,11 +208,11 @@ const {t} = useTranslation()
       <CommonDialog
         open={openDelete}
         onClose={() => setOpenDelete(false)}
-        title={t("deleteConform")}
+        title={t('deleteConform')}
         content={selectedRow?.title}
         onConfirm={confirmDelete}
-        confirmText={t("Confirm")}
-        cancelText={t("Cancel")}
+        confirmText={t('Confirm')}
+        cancelText={t('Cancel')}
       />
     </>
   );

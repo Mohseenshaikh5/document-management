@@ -30,6 +30,12 @@ const apiUrl = {
   // banner 
   bannerApi:`${baseUrl}core/banners/`,
 
+  //cases
+    
+  casesUrl: `${baseUrl}workflow/cases/`,
+  searchCases: `${baseUrl}workflow/cases/search/`,
+
+
 };
 
 const role = sessionStorage.getItem('role');

@@ -221,6 +221,16 @@ function SidebarMenu() {
                   Consultations
                 </Button>
               </ListItem>
+              <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/Page/cases"
+                  >
+                    Cases
+                    </Button>
+                  </ListItem>
                 <ListItem component="div">
                 <Button
                   disableRipple
