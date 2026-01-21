@@ -30,7 +30,6 @@ import PageHeader from "src/components/pageHeader";
 import { InputOutlined } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import ChatLauncher from "../adminChat/ChatFloatingButton";
-import AdminUserListDrawer from "../adminChat/AdminUserListDrawer";
 import AdminChatDrawer from "../adminChat/ChatWidget";
 
 
@@ -392,7 +391,8 @@ const ConsultationDetails = () => {
         <AdminChatDrawer
         open={userDrawerOpen}
         onClose={onhandleClose}
-        consultationId={63}/>
+        consultationId={Number(consultation?.id)}
+        caseId={null} />
     </>
   );
 };

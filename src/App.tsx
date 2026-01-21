@@ -7,9 +7,6 @@ import { CssBaseline } from '@mui/material';
 import ThemeProvider from './theme/ThemeProvider';
 import { ToastContainer } from 'react-toastify';
 import { useTheme } from "@mui/material";
-import ChatLauncher from 'src/content/pages/adminChat/ChatFloatingButton';
-import AdminChatDrawer from 'src/content/pages/adminChat/ChatWidget';
-import AdminUserListDrawer from 'src/content/pages/adminChat/AdminUserListDrawer';
 
 
 

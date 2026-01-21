@@ -29,7 +29,7 @@ const apiUrl = {
 
   // banner 
   bannerApi:`${baseUrl}core/banners/`,
-
+cahtHistoryApi:`${baseUrl}messaging/chat/history/`,
 };
 
 const role = sessionStorage.getItem('role');

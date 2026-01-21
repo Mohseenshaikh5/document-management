@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Box,
   Card,
@@ -66,7 +66,7 @@ const Consultations = () => {
 
   const debouncedSearch = useDebounce(search, 500);
   // API
-  const { data, isLoading, isError } = useGetConsultationsListQuery({
+  const { data, isLoading, isError ,refetch} = useGetConsultationsListQuery({
     search: debouncedSearch,
     specialization_id: specializations,
     status: statusValue,
@@ -77,6 +77,12 @@ const Consultations = () => {
   const actions = t("Actions")
 
   /* -------------------- FORMAT DATA -------------------- */
+
+  useEffect(() => {
+  refetch();
+}, []);
+
+
   const consultations = useMemo(() => {
     if (!data?.results?.consultations) return [];
 
