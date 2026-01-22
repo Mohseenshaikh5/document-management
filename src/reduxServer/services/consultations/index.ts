@@ -44,7 +44,7 @@ export interface ConsultationsApiItem {
 }
 
 export interface ConsultationsResponse {
-    success: boolean;
+    success: boolean;   
     results: any;
     consultations: ConsultationsApiItem[];
 }

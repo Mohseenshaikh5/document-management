@@ -10,6 +10,8 @@ import { profileApi } from "./services/userAccount";
 import { lawyerApi } from "./services/lawyer";
 import { bannerApi } from "./services/banner";  
 import { ChatHistroyApiFetching } from "./services/chatHistroy";
+import { casesApi } from "./services/Cases";
+
 
 export const store = configureStore({
 
@@ -25,6 +27,7 @@ export const store = configureStore({
      [lawyerApi.reducerPath]: lawyerApi.reducer,
      [bannerApi.reducerPath]: bannerApi.reducer,
      [ChatHistroyApiFetching.reducerPath]: ChatHistroyApiFetching.reducer,
+     [casesApi.reducerPath]: casesApi.reducer,
 
 
 
@@ -41,7 +44,7 @@ export const store = configureStore({
       lawyerApi.middleware,
       bannerApi.middleware,
       ChatHistroyApiFetching.middleware,
-
+      casesApi.middleware 
 
     ),
 });

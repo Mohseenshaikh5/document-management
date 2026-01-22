@@ -62,3 +62,23 @@ export const getAvatar = (
 
   return MaleImage;
 };
+
+
+ export const statusColorMap: Record<
+  string,
+  "default" | "success" | "error" | "warning" | "info"
+> = {
+  Draft: "info",
+  Ongoing: "warning",
+  Closed: "success",
+  Rejected: "error",
+};
+
+export const consultationStatusColorMap: Record<string, string> = {
+  pending: "#f59e0b",       // yellow
+  completed: "#16a34a",     // green
+  rejected: "#dc2626",      // red
+  cancelled: "#ef4444",     // light red
+  "in progress": "#3b82f6", // blue
+  approved: "#f4e006ff",    // yellow
+};

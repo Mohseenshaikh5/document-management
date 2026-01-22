@@ -19,7 +19,7 @@ import { useGetBannerByIdQuery } from 'src/reduxServer/services/banner';
 import { baseUrl } from 'src/utils/apis';
 import Loader from 'src/components/Loader';
 import { useParams } from 'react-router-dom';
-import NoDataFound from 'src/components/NoDataFpound';
+import NoDataFound from 'src/components/NoDataFound';
 
 const AdDetailsPage = () => {
     const id = useParams();

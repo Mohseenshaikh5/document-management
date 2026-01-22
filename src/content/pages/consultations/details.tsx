@@ -21,7 +21,7 @@ import { useParams } from "react-router-dom";
 import { useGetDetailsConsultationsQuery } from "../../../reduxServer/services/consultations";
 import { formatDate } from "../../../utils/help";
 import Loader from "../../../components/Loader";
-import NoDataFound from "../../../components/NoDataFpound";
+import NoDataFound from "../../../components/NoDataFound";
 import PageTypography from "src/components/PageTypography/PageTypography";
 import AddConsultationDialog from "./addConsultations";
 import DocumentsSection from "./documentData";
@@ -60,7 +60,7 @@ const SectionCard = ({
             justifyContent: "space-between",
             mb: 3,
             pb: 2,
-            borderBottom: `1px solid ${theme.palette.primary.light}`,
+            borderBottom: `1px solid ${theme.palette.primary.light}`
           }}
         >
           {/* Left: Icon + Title */}
@@ -82,7 +82,7 @@ const SectionCard = ({
 
 const DataRow = ({
   label,
-  value,
+  value
 }: {
   label: string;
   value?: React.ReactNode;
@@ -91,7 +91,7 @@ const DataRow = ({
     <Typography fontWeight={600} mr={1}>
       {label}:
     </Typography>
-    <Typography color="text.secondary">{value || "-"}</Typography>
+    <Typography color="text.secondary">{value || '-'}</Typography>
   </Box>
 );
 

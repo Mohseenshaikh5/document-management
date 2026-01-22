@@ -80,6 +80,17 @@ export const lawyerApi = createApi({
             providesTags: ["Lawyer"],
         }),
 
+           LawyersDeshBoard: builder.query< any,{ lawyer_id?: string;  }>({
+            query: ({ lawyer_id = "", }) => ({
+                url: apiUrl.dashboardApi,
+                params: {
+                
+                    lawyer_id,
+                },
+            }),
+            providesTags: ["Lawyer"],
+        }),
+
     }),
 
 });
@@ -90,7 +101,8 @@ export const {
     useUpdateLawyerMutation,
     useDeleteLawyerMutation,
     useActiveLeLawyerStatusMutation,
-   useLazySearchLawyersQuery
+   useLazySearchLawyersQuery,
+   useLawyersDeshBoardQuery
 } = lawyerApi;
 
 

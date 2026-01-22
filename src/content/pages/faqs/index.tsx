@@ -1,24 +1,24 @@
-import React, { useMemo, useState } from "react";
-import { Box, Card, Container } from "@mui/material";
-import { useTranslation } from "react-i18next";
+import React, { useMemo, useState } from 'react';
+import { Box, Card, Container } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
-import { PageIcons } from "../../../assets/icons";
-import Accordions from "../../../components/Accordion";
-import PageTitleWrapper from "../../../components/PageTitleWrapper";
-import PageHeader from "../../../components/pageHeader";
-import DialogForm from "./addFaq";
-import Loader from "../../../components/Loader";
-import CommonDialog from "../../../utils/commenModel";
-import { showToast } from "../../../utils/toastfy";
+import { PageIcons } from '../../../assets/icons';
+import Accordions from '../../../components/Accordion';
+import PageTitleWrapper from '../../../components/PageTitleWrapper';
+import PageHeader from '../../../components/pageHeader';
+import DialogForm from './addFaq';
+import Loader from '../../../components/Loader';
+import CommonDialog from '../../../utils/commenModel';
+import { showToast } from '../../../utils/toastfy';
 
 import {
   useDeleteFaqMutation,
   useGetFaqListQuery,
   usePostFaqMutation,
-  useUpdateFaqMutation,
-} from "../../../reduxServer/services/faqs";
-import NoDataFound from "../../../components/NoDataFpound";
-import Paginations from "src/components/Pagination/Pagination";
+  useUpdateFaqMutation
+} from '../../../reduxServer/services/faqs';
+import NoDataFound from '../../../components/NoDataFound';
+import Paginations from 'src/components/Pagination/Pagination';
 
 /* ===================== TYPES ===================== */
 
@@ -38,17 +38,16 @@ interface DeleteTarget {
 /* ===================== CONSTANTS ===================== */
 
 const DEFAULT_FAQ_VALUES: FaqFormValues = {
-  id: "",
-  question_en: "",
-  question_ar: "",
-  answer_en: "",
-  answer_ar: "",
+  id: '',
+  question_en: '',
+  question_ar: '',
+  answer_en: '',
+  answer_ar: ''
 };
 
 /* ===================== COMPONENT ===================== */
 
 const ITEMS_PER_PAGE = 10;
-
 
 const FaqsPage: React.FC = () => {
   const { t } = useTranslation();
@@ -67,34 +66,30 @@ const FaqsPage: React.FC = () => {
   /* ===================== MEMOIZED FAQ LIST ===================== */
 
   const faqList =
-   data?.data.flatMap((faq: any) => [
+    data?.data.flatMap((faq: any) => [
       {
         id: faq.id,
         title: faq.question_en,
-        Sub_title: "",
+        Sub_title: '',
         content: faq.answer_en,
-        Sub_content: "",
-        lang: "en",
-        full: faq,
+        Sub_content: '',
+        lang: 'en',
+        full: faq
       },
       {
         id: faq.id,
         title: faq.question_ar,
-        Sub_title: "",
+        Sub_title: '',
         content: faq.answer_ar,
-        Sub_content: "",
-        lang: "ar",
-        full: faq,
-      },
+        Sub_content: '',
+        lang: 'ar',
+        full: faq
+      }
     ]) || [];
-  
 
-    const paginatedfaqList = useMemo(() => {
-      return faqList.slice(
-        (page - 1) * ITEMS_PER_PAGE,
-        page * ITEMS_PER_PAGE
-      );
-    }, [faqList, page]);
+  const paginatedfaqList = useMemo(() => {
+    return faqList.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
+  }, [faqList, page]);
 
   /* ===================== HANDLERS ===================== */
 
@@ -106,7 +101,7 @@ const FaqsPage: React.FC = () => {
       question_en: full.question_en,
       question_ar: full.question_ar,
       answer_en: full.answer_en,
-      answer_ar: full.answer_ar,
+      answer_ar: full.answer_ar
     });
 
     setOpenModal(true);
@@ -124,13 +119,13 @@ const FaqsPage: React.FC = () => {
 
       const res = await action.unwrap();
 
-      showToast("success", res.message);
+      showToast('success', res.message);
       refetch();
       setFaqForm(DEFAULT_FAQ_VALUES)
       handleModalClose();
     } catch (err: any) {
-      console.error("FAQ Submit Error:", err);
-      showToast("error", err?.data?.message || t("somethingWentWrong"));
+      console.error('FAQ Submit Error:', err);
+      showToast('error', err?.data?.message || t('somethingWentWrong'));
       handleModalClose();
     }
   };
@@ -138,7 +133,7 @@ const FaqsPage: React.FC = () => {
   const handleDeleteClick = (item: any) => {
     setDeleteTarget({
       id: item.id,
-      question: item.title,
+      question: item.title
     });
     setOpenAlert(true);
   };
@@ -148,10 +143,10 @@ const FaqsPage: React.FC = () => {
 
     try {
       const res = await deleteFaq(deleteTarget.id).unwrap();
-      showToast("success", res.message);
+      showToast('success', res.message);
       refetch();
     } catch {
-      showToast("error", t("deleteFailed"));
+      showToast('error', t('deleteFailed'));
     } finally {
       setOpenAlert(false);
       setDeleteTarget(null);
@@ -167,14 +162,14 @@ const FaqsPage: React.FC = () => {
     <>
       <PageTitleWrapper>
         <PageHeader
-          title={t("faq")}
-          buttonLabel={t("addNew")}
+          title={t('faq')}
+          buttonLabel={t('addNew')}
           startIcon={<PageIcons.Add />}
           onButtonClick={() => setOpenModal(true)}
         />
       </PageTitleWrapper>
 
-      <Box sx={{ height: "calc(100vh - 180px)", overflowY: "auto", p: 2 }}>
+      <Box sx={{ height: 'calc(100vh - 180px)', overflowY: 'auto', p: 2 }}>
         <Container maxWidth="xl">
           <>
         
@@ -207,7 +202,7 @@ const FaqsPage: React.FC = () => {
 
       <DialogForm
         open={openModal}
-        title={faqForm.id ? t("editFaq") : t("addNew")}
+        title={faqForm.id ? t('editFaq') : t('addNew')}
         onClose={handleModalClose}
         onSubmit={handleSubmit}
         initialValues={faqForm}
@@ -216,11 +211,11 @@ const FaqsPage: React.FC = () => {
       <CommonDialog
         open={openAlert}
         onClose={() => setOpenAlert(false)}
-        title={t("deleteConform")}
+        title={t('deleteConform')}
         content={deleteTarget?.question}
         onConfirm={confirmDelete}
-        confirmText={t("Confirm")}
-        cancelText={t("Cancel")}
+        confirmText={t('Confirm')}
+        cancelText={t('Cancel')}
       />
     </>
   );

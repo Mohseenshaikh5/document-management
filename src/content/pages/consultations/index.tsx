@@ -17,7 +17,7 @@ import PageTitleWrapper from "../../../components/PageTitleWrapper";
 import PageHeader from "../../../components/pageHeader";
 import Loader from "../../../components/Loader";
 import Footer from "../../../components/Footer";
-import NoDataFound from "../../../components/NoDataFpound";
+import NoDataFound from "../../../components/NoDataFound";
 import CommonDialog from "../../../utils/commenModel";
 import {
   useGetConsultationsListQuery,

@@ -70,8 +70,6 @@
 
 //         />
 
-
-
 //       <Card sx={{ borderRadius: 2, p: 2 }}>
 //         <TableContainer>
 //           <Table>
@@ -189,7 +187,7 @@ import PageTitleWrapper from '../../../components/PageTitleWrapper';
 import PageHeader from '../../../components/pageHeader';
 import Footer from '../../../components/Footer';
 import Loader from '../../../components/Loader';
-import NoDataFound from '../../../components/NoDataFpound';
+import NoDataFound from '../../../components/NoDataFound';
 import Tables from '../../../components/Tables';
 
 import EditIcon from '@mui/icons-material/Edit';
@@ -227,7 +225,7 @@ const notifications = [
     city: 'Houston',
     date: '2024-01-05'
   },
-    {
+  {
     id: 4,
     title: 'System Maintenance',
     description: 'System will be down tonight',
@@ -251,7 +249,6 @@ const notifications = [
     city: 'Houston',
     date: '2024-01-05'
   }
-
 ];
 
 /* ---------- Table Columns ---------- */
@@ -267,11 +264,8 @@ const NotificationsPage = () => {
   const [isLoading] = useState(false);
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(5);
-const [openDialog, setOpenDialog] = useState(false);
-  const paginatedData = notifications.slice(
-    page * limit,
-    page * limit + limit
-  );
+  const [openDialog, setOpenDialog] = useState(false);
+  const paginatedData = notifications.slice(page * limit, page * limit + limit);
 
   const handleEdit = (row: any) => {
     setOpenDialog(true);
@@ -284,18 +278,18 @@ const [openDialog, setOpenDialog] = useState(false);
 
   const handleCloseDialog = () => {
     setOpenDialog(false);
-  }
+  };
 
   return (
     <>
-    <PageTitleWrapper>
-      <PageHeader
-        title="Notifications List"
-        buttonLabel="Add Notifications"
-        startIcon={<AddIcon />}
-        onButtonClick={() => setOpenDialog(true)}
-      />
-</PageTitleWrapper>
+      <PageTitleWrapper>
+        <PageHeader
+          title="Notifications List"
+          buttonLabel="Add Notifications"
+          startIcon={<AddIcon />}
+          onButtonClick={() => setOpenDialog(true)}
+        />
+      </PageTitleWrapper>
       <Container maxWidth="xl">
         <Card sx={{ minHeight: 500 }}>
           {isLoading ? (
@@ -338,12 +332,10 @@ const [openDialog, setOpenDialog] = useState(false);
           )}
         </Card>
 
-
-
         <Footer />
       </Container>
 
-          <Dialog
+      <Dialog
         open={openDialog}
         onClose={() => setOpenDialog(false)}
         maxWidth="sm"
@@ -357,11 +349,11 @@ const [openDialog, setOpenDialog] = useState(false);
         <DialogContent dividers>
           <Grid container spacing={2}>
             <Grid item xs={12}>
-              <TextField label="Title (EN)" fullWidth  />
+              <TextField label="Title (EN)" fullWidth />
             </Grid>
 
             <Grid item xs={12}>
-              <TextField label="Title (AR)" fullWidth  />
+              <TextField label="Title (AR)" fullWidth />
             </Grid>
 
             <Grid item xs={12}>
@@ -369,18 +361,20 @@ const [openDialog, setOpenDialog] = useState(false);
                 label="Description (EN)"
                 multiline
                 rows={3}
-                fullWidth 
+                fullWidth
               />
             </Grid>
 
             <Grid item xs={12}>
-              <TextField label="Action Link" fullWidth  />
+              <TextField label="Action Link" fullWidth />
             </Grid>
           </Grid>
         </DialogContent>
 
         <DialogActions sx={{ p: 2 }}>
-          <PageButton variant="outlined" onClick={handleCloseDialog}>Cancel</PageButton>
+          <PageButton variant="outlined" onClick={handleCloseDialog}>
+            Cancel
+          </PageButton>
           <PageButton variant="contained">Add</PageButton>
         </DialogActions>
       </Dialog>
