@@ -15,6 +15,7 @@ import { useGetLawyerListQuery } from "src/reduxServer/services/lawyer";
 import { useUpdateConsultationsMutation } from "src/reduxServer/services/consultations";
 import { useGetSpecializationListQuery } from "src/reduxServer/services/specializations";
 import { showToast } from "src/utils/toastfy";
+import { is } from "date-fns/locale";
 
 interface Props {
   open: boolean;
@@ -22,6 +23,7 @@ interface Props {
   isLawyer?: boolean;
   isSpecialization?: boolean;
   data?: any;
+  isStatus?: boolean;
 }
 
 const defaultValues = {
@@ -38,6 +40,7 @@ const AddConsultationDialog: FC<Props> = ({
   isLawyer = false,
   isSpecialization = false,
   data,
+  isStatus = false,
 }) => {
   const { handleSubmit, reset, control } = useForm({ defaultValues });
 
@@ -78,13 +81,16 @@ const AddConsultationDialog: FC<Props> = ({
    ========================== */
   const showLawyerOnly = isLawyer;
   const showSpecializationOnly = isSpecialization ;
-  const showFullForm = !isLawyer && !isSpecialization;
+  const showFullForm = !isLawyer && !isSpecialization && !isStatus ;
+  const ShowStatus = isStatus ;
 
   const dialogTitle = isLawyer
     ? "Update Lawyer"
     : isSpecialization
       ? "Update Specialization"
-      : "Update Consultation";
+      : isStatus
+        ? "Update Status"
+        : "Update Consultation";
 
 
   return (
@@ -131,6 +137,31 @@ const AddConsultationDialog: FC<Props> = ({
               />
             </Grid>
           )}
+          {ShowStatus && (
+                   <Grid item xs={12}>
+                <Controller
+                  name="status"
+                  control={control}
+                  render={({ field }) => (
+                    <TextField select label="Status" fullWidth {...field}>
+                      {[
+                        "Approved",
+                        "Pending",
+                        "Completed",
+                        "In Progress",
+                        "Cancelled",
+                      ].map((status) => (
+                        <MenuItem key={status} value={status}>
+                          {status}
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                  )}
+                />
+              </Grid>
+            )
+}
+
 
           {/* FULL FORM */}
           {showFullForm && (
@@ -157,28 +188,6 @@ const AddConsultationDialog: FC<Props> = ({
                       rows={3}
                       {...field}
                     />
-                  )}
-                />
-              </Grid>
-
-              <Grid item xs={12}>
-                <Controller
-                  name="status"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField select label="Status" fullWidth {...field}>
-                      {[
-                        "Approved",
-                        "Pending",
-                        "Completed",
-                        "In Progress",
-                        "Cancelled",
-                      ].map((status) => (
-                        <MenuItem key={status} value={status}>
-                          {status}
-                        </MenuItem>
-                      ))}
-                    </TextField>
                   )}
                 />
               </Grid>

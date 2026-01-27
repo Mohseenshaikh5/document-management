@@ -437,9 +437,7 @@ const AdminChatDrawer = ({
 
       const container = chatRef.current;
       const prevHeight = container?.scrollHeight || 0;
-// if(!caseId){
-// caseId=undefined
-// }     
+
   const res = await getChatHistory({ case_id: caseId, consultation_id: consultationId, page: pageNumber }).unwrap();
 
   const apiMessages = res?.results?.messages ?? [];
