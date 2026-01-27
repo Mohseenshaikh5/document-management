@@ -198,6 +198,7 @@ import { useState } from 'react';
 import PageTypography from 'src/components/PageTypography/PageTypography';
 import PageButton from 'src/components/PageButton/index';
 import FormInput from 'src/components/FormFields/FormFields';
+import { useTranslation } from 'react-i18next';
 
 /* ---------- Static Data ---------- */
 const notifications = [
@@ -252,15 +253,34 @@ const notifications = [
 ];
 
 /* ---------- Table Columns ---------- */
-const columns = [
-  { key: 'title', label: 'Title' },
-  { key: 'description', label: 'Description' },
-  { key: 'link', label: 'Action Link' },
-  { key: 'city', label: 'City' },
-  { key: 'date', label: 'Date' }
-];
-
 const NotificationsPage = () => {
+  const { t } = useTranslation();
+  const columns = [
+    { key: 'title', label: t('Title') },
+    { key: 'description', label: t('Description') },
+    { key: 'link', label: t('Action Link') },
+    { key: 'city', label: t('City') },
+    { key: 'date', label: t('Date') },
+    {
+      key: 'action',
+      label: t('Actions'),
+      render: (row: any) => (
+        <>
+          <Tooltip title={t('Edit')}>
+            <IconButton onClick={() => handleEdit(row)}>
+              <EditIcon />
+            </IconButton>
+          </Tooltip>
+
+          <Tooltip title={t('Delete')}>
+            <IconButton color="error" onClick={() => handleDeleteClick(row)}>
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
+        </>
+      )
+    }
+  ];
   const [isLoading] = useState(false);
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(5);
@@ -284,8 +304,8 @@ const NotificationsPage = () => {
     <>
       <PageTitleWrapper>
         <PageHeader
-          title="Notifications List"
-          buttonLabel="Add Notifications"
+          title={t('Notifications List')}
+          buttonLabel={t('Add Notifications')}
           startIcon={<AddIcon />}
           onButtonClick={() => setOpenDialog(true)}
         />
@@ -310,24 +330,6 @@ const NotificationsPage = () => {
                 setLimit(Number(e.target.value));
                 setPage(0);
               }}
-              actions={(row: any) => (
-                <>
-                  <Tooltip title="Edit">
-                    <IconButton onClick={() => handleEdit(row)}>
-                      <EditIcon />
-                    </IconButton>
-                  </Tooltip>
-
-                  <Tooltip title="Delete">
-                    <IconButton
-                      color="error"
-                      onClick={() => handleDeleteClick(row)}
-                    >
-                      <DeleteIcon />
-                    </IconButton>
-                  </Tooltip>
-                </>
-              )}
             />
           )}
         </Card>
@@ -343,22 +345,22 @@ const NotificationsPage = () => {
         PaperProps={{ sx: { borderRadius: 1 } }}
       >
         <DialogTitle>
-          <Typography fontWeight={700}>New Notification</Typography>
+          <Typography fontWeight={700}>{t('New Notification')}</Typography>
         </DialogTitle>
 
         <DialogContent dividers>
           <Grid container spacing={2}>
             <Grid item xs={12}>
-              <TextField label="Title (EN)" fullWidth />
+              <TextField label={t('Title (EN)')} fullWidth />
             </Grid>
 
             <Grid item xs={12}>
-              <TextField label="Title (AR)" fullWidth />
+              <TextField label={t('Title (AR)')} fullWidth />
             </Grid>
 
             <Grid item xs={12}>
               <TextField
-                label="Description (EN)"
+                label={t('Description (EN)')}
                 multiline
                 rows={3}
                 fullWidth
@@ -366,16 +368,16 @@ const NotificationsPage = () => {
             </Grid>
 
             <Grid item xs={12}>
-              <TextField label="Action Link" fullWidth />
+              <TextField label={t('Action Link')} fullWidth />
             </Grid>
           </Grid>
         </DialogContent>
 
         <DialogActions sx={{ p: 2 }}>
           <PageButton variant="outlined" onClick={handleCloseDialog}>
-            Cancel
+            {t('Cancel')}
           </PageButton>
-          <PageButton variant="contained">Add</PageButton>
+          <PageButton variant="contained">{t('Add')}</PageButton>
         </DialogActions>
       </Dialog>
     </>

@@ -7,13 +7,15 @@ import {
   Typography,
   Avatar,
   alpha,
-  styled
+  styled  
 } from '@mui/material';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
 import PeopleTwoToneIcon from '@mui/icons-material/PeopleTwoTone';
 import GavelTwoToneIcon from '@mui/icons-material/GavelTwoTone';
 import WorkTwoToneIcon from '@mui/icons-material/WorkTwoTone';
 import AssignmentIndTwoToneIcon from '@mui/icons-material/AssignmentIndTwoTone';
+import { useTranslation } from "react-i18next";
+
 
 // Keeping your original styled components
 const AvatarWrapper = styled(Avatar)(
@@ -43,34 +45,35 @@ const AvatarWrapper = styled(Avatar)(
 
 
 function LegalStats() {
+   const { t } = useTranslation();
   const stats = [
     {
-      title: 'Total Users',
+      title: t('Total Users'),
       value: '2,543',
-      subValue: '+12% from last month',
+      subValue: t('+12% from last month'),
       icon: <PeopleTwoToneIcon color="primary" />,
-      label: 'Clients'
+      label: t('Clients')
     },
     {
-      title: 'Total Lawyers',
+      title: t('Total Lawyers'),
       value: '840',
-      subValue: '45 currently online',
+      subValue: t('45 currently online'),
       icon: <GavelTwoToneIcon color="warning" />,
-      label: 'Professionals'
+      label: t('Professionals')
     },
     {
-      title: 'Total Cases',
+      title: t('Total Cases'),
       value: '1,240',
-      subValue: 'Lifetime cases',
+      subValue: t('Lifetime cases'),
       icon: <WorkTwoToneIcon color="success" />,
-      label: 'Legal Matters'
+      label: t('Legal Matters')
     },
     {
-      title: 'Consultations',
+      title: t('Consultations'),
       value: '156',
-      subValue: '88 scheduled today',
+      subValue: t('88 scheduled today'),
       icon: <AssignmentIndTwoToneIcon color="info" />,
-      label: 'Appointments'
+      label: t('Appointments')
     }
   ];
 

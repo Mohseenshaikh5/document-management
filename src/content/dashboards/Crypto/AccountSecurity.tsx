@@ -17,6 +17,8 @@ import GavelTwoToneIcon from '@mui/icons-material/GavelTwoTone';
 import TimerTwoToneIcon from '@mui/icons-material/TimerTwoTone';
 import VerifiedUserTwoToneIcon from '@mui/icons-material/VerifiedUserTwoTone';
 import Text from 'src/components/Text'; // Assuming this is your custom text component
+import { useTranslation} from 'react-i18next';
+
 
 const AvatarWrapperError = styled(Avatar)(
   ({ theme }) => `
@@ -42,6 +44,7 @@ const AvatarWrapperWarning = styled(Avatar)(
 function CaseApprovals() {
   // Managing which cases are "Active" via switch state
   const [activeCases, setActiveCases] = useState(['case_01', 'lawyer_01']);
+  const { t } = useTranslation();
 
   const handleToggle = (value: string) => () => {
     const currentIndex = activeCases.indexOf(value);
@@ -59,8 +62,8 @@ function CaseApprovals() {
   return (
     <Card>
       <CardHeader 
-        title="Active Cases & Pending Approvals" 
-        subheader="Manage lawyer verifications and case statuses"
+        title={t("Active Cases & Pending Approvals")}
+        subheader={t("Manage lawyer verifications and case statuses")}
       />
       <Divider />
       <List disablePadding>

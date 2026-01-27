@@ -236,7 +236,7 @@ const Consultations = () => {
                 />
 
                 <FormInputPage
-                  label="Specialization"
+                  label={t("Specialization")}
                   select
                   value={specializations}
                   onChange={setSpecializations}
@@ -244,7 +244,7 @@ const Consultations = () => {
                 />
 
                 <FormInputPage
-                  label="Status"
+                  label={t("Status")}
                   select
                   value={statusValue}
                   onChange={setStatusValue}
@@ -252,7 +252,7 @@ const Consultations = () => {
                 />
 
                 <FormInputPage
-                  label="Types"
+                  label={t("Types")}
                   select
 
                   value={typeValue}

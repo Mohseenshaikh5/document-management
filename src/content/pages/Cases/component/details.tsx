@@ -41,6 +41,10 @@ import {
 } from '../../../../reduxServer/services/Cases';
 import { useGetLawyerListQuery } from 'src/reduxServer/services/lawyer';
 import { useGetSpecializationListQuery } from 'src/reduxServer/services/specializations';
+import { useTranslation } from "react-i18next";
+
+
+
 
 const SectionCard = ({
   title,
@@ -54,6 +58,8 @@ const SectionCard = ({
   children: React.ReactNode;
 }) => {
   const theme = useTheme();
+ 
+
 
   return (
     <Card sx={{ borderRadius: 3, boxShadow: 3 }}>
@@ -281,6 +287,7 @@ const UpdateCaseDialog: FC<{
 const CaseDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<'case' | 'lawyer' | 'specialization'>(
@@ -302,8 +309,8 @@ const CaseDetails = () => {
     <>
       <PageTitleWrapper>
         <PageHeader
-          title="Case Details"
-          buttonLabel="Documents"
+          title={t("Case Details")}
+          buttonLabel={t("Documents")}
           startIcon={<DescriptionIcon />}
           onButtonClick={() => navigate(`/Page/cases/${id}/documents`)}
         />
@@ -323,30 +330,30 @@ const CaseDetails = () => {
         <Grid container spacing={4}>
           <Grid item xs={12} lg={7}>
             <SectionCard
-              title="Case Details"
+              title={t("Case Details")}
               icon={<DescriptionIcon color="primary" />}
               onEdit={() => {
                 setMode('case');
                 setOpen(true);
               }}
             >
-              <DataRow label="Title" value={caseDetails.title} />
-              <DataRow label="Court" value={caseDetails.court_name} />
+              <DataRow label={t("Title")} value={caseDetails.title} />
+              <DataRow label={t("Court")} value={caseDetails.court_name} />
               <DataRow
-                label="Status"
+                label={t("Status")}
                 value={<Chip label={caseDetails.status} />}
               />
               <DataRow
-                label="Created"
+                label={t("Created")}
                 value={formatDate(caseDetails.created_at)}
               />
-              <DataRow label="Description" value={caseDetails.description} />
+              <DataRow label={t("Description")} value={caseDetails.description} />
             </SectionCard>
           </Grid>
 
           <Grid item xs={12} lg={5}>
             <SectionCard
-              title="Lawyer Information"
+              title={t("Lawyer Information")}
               icon={<GavelIcon color="primary" />}
               onEdit={() => {
                 setMode('lawyer');
@@ -354,15 +361,15 @@ const CaseDetails = () => {
               }}
             >
               <DataRow
-                label="Name"
+                label={t("Name")}
                 value={`${caseDetails.lawyer?.account?.first_name} ${caseDetails.lawyer?.account?.last_name}`}
               />
               <DataRow
-                label="License"
+                label={t("License")}
                 value={caseDetails.lawyer?.license_number}
               />
               <DataRow
-                label="Experience"
+                label={t("Experience")}
                 value={`${caseDetails.lawyer?.experience_years} years`}
               />
             </SectionCard>
@@ -370,7 +377,7 @@ const CaseDetails = () => {
 
           <Grid item xs={12} lg={7}>
             <SectionCard
-              title="Specialization"
+              title={t("Specialization")}
               icon={<LocalLibraryIcon color="primary" />}
               onEdit={() => {
                 setMode('specialization');
@@ -378,11 +385,11 @@ const CaseDetails = () => {
               }}
             >
               <DataRow
-                label="Name"
+                label={t("Name")}
                 value={caseDetails.specialization?.name_en}
               />
               <DataRow
-                label="Description"
+                label={t("Description")}
                 value={caseDetails.specialization?.description_en}
               />
             </SectionCard>
@@ -390,15 +397,15 @@ const CaseDetails = () => {
 
           <Grid item xs={12} lg={5}>
             <SectionCard
-              title="Client Information"
+              title={t("Client Information")}
               icon={<PersonIcon color="primary" />}
             >
               <DataRow
-                label="Name"
+                label={t("Name")}
                 value={`${caseDetails.client?.first_name} ${caseDetails.client?.last_name}`}
               />
-              <DataRow label="Client ID" value={`#${caseDetails.client?.id}`} />
-              <DataRow label="Gender" value={caseDetails.client?.gender} />
+              <DataRow label={t("Client ID")} value={`#${caseDetails.client?.id}`} />
+              <DataRow label={t("Gender")} value={caseDetails.client?.gender} />
             </SectionCard>
           </Grid>
         </Grid>

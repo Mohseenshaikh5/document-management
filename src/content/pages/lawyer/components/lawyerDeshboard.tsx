@@ -19,13 +19,14 @@ import {
 } from '@mui/material';
 import PageTitleWrapper from 'src/components/PageTitleWrapper';
 import PageHeader from 'src/components/pageHeader';
-
 import PageTypography from 'src/components/PageTypography/PageTypography';
 import { useState } from 'react';
 import { useLawyersDeshBoardQuery } from 'src/reduxServer/services/lawyer';
 import { useParams } from 'react-router-dom';
 import { consultationStatusColorMap, formatDMY, getStatusColor } from 'src/utils/help';
 import { statusColorMap } from 'src/utils/help';
+import { useTranslation } from 'react-i18next';
+
 
 const categories = [
   'Corporate Law',
@@ -33,8 +34,6 @@ const categories = [
   'Intellectual',
   'Family Law'
 ];
-
-
 
 export const consultationRows = [
   {
@@ -74,8 +73,8 @@ export const consultationRows = [
   },
 ];
 
-
 const LawyerPageDeshboard = () => {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState(0);
   const { id } = useParams();
   const { data } = useLawyersDeshBoardQuery({
@@ -89,85 +88,79 @@ const LawyerPageDeshboard = () => {
   const casesList = data?.recent?.cases || [];
   const consultationsList = data?.recent?.consultations || [];
 
-
-
   const caseStatCards = [
     {
-      label: "Total",
+      label: t("Total"),
       value: caseData?.total ?? 0,
       color: "#000",
     },
     {
-      label: "Draft",
+      label: t("Draft"),
       value: caseData?.by_status?.draft ?? 0,
       color: "#ed6c02",
     },
     {
-      label: "Ongoing",
+      label: t("Ongoing"),
       value: caseData?.by_status?.ongoing ?? 0,
       color: "#1976d2",
     },
     {
-      label: "Closed",
+      label: t("Closed"),
       value: caseData?.by_status?.closed ?? 0,
       color: "#2e7d32",
     },
     {
-      label: "Rejected",
+      label: t("Rejected"),
       value: caseData?.by_status?.rejected ?? 0,
       color: "#d32f2f",
     },
   ];
 
-
   const consoltationStatCards = [
     {
-      label: "Total",
+      label: t("Total"),
       value: consultationData?.total ?? 0,
       color: "#000",
     },
     {
-      label: "Pending",
+      label: t("Pending"),
       value: consultationData?.by_status?.pending ?? 0,
       color: "#ed6c02",
     },
     {
-      label: "In Progress",
+      label: t("In Progress"),
       value: consultationData?.by_status?.in_progress ?? 0,
       color: "#1976d2",
     },
         {
-      label: "Approved",
+      label: t("Approved"),
       value: consultationData?.by_status?.approved ?? 0,
       color: "#d2c619",
     },
     {
-      label: "Completed",
+      label: t("Completed"),
       value: consultationData?.by_status?.completed ?? 0,
       color: "#2e7d32",
     },
     {
-      label: "Cancelled",
+      label: t("Cancelled"),
       value: consultationData?.by_status?.cancelled ?? 0,
       color: "#d32f2f",
     },
   ];
 
-
   console.log("case Data>>>>", caseData);
-
   console.log("lawyer Deshboard Data>>>>", data);
 
   return (
     <>
       <PageTitleWrapper>
         <PageHeader
-          title="Lawyer Dashboard"
+          title={t("Lawyer Dashboard")}
 
         />
 
       </PageTitleWrapper>
-
       <Container maxWidth="xl">
         <Card sx={{ p: 3, borderRadius: 1, mb: 3 }}>
           <Stack direction="row" spacing={3} alignItems="center">
@@ -186,11 +179,11 @@ const LawyerPageDeshboard = () => {
               </PageTypography>
 
               <PageTypography color="text.secondary" fontSize={13}>
-                <b>Experience:</b> {lawyerData?.experience_years ?? 0} years
+                <b>{t("Experience")}:</b> {lawyerData?.experience_years ?? 0} {t("year")}
               </PageTypography>
 
               <PageTypography color="text.secondary" fontSize={13}>
-                <b>Rating:</b> {lawyerData?.rating ?? "N/A"}
+                <b>{t("Rating")}:</b> {lawyerData?.rating ?? "N/A"}
               </PageTypography>
             </Box>
           </Stack>
@@ -199,7 +192,7 @@ const LawyerPageDeshboard = () => {
 
 
         <PageTypography fontWeight={700} mb={2}>
-          Performance Analytics
+          {t("Performance Analytics")}
         </PageTypography>
 
         <Grid container spacing={2}>
@@ -270,7 +263,7 @@ const LawyerPageDeshboard = () => {
             mb={2}
           >
             <PageTypography fontWeight={700}>
-              {activeTab === 0 ? "Case History" : "Consultations History"}
+              {activeTab === 0 ? t("Case History") : t("Consultations History")}
             </PageTypography>
 
             <Tabs
@@ -279,8 +272,8 @@ const LawyerPageDeshboard = () => {
               textColor="primary"
               indicatorColor="primary"
             >
-              <Tab label="Cases" />
-              <Tab label="Consultations" />
+              <Tab label={t("Cases")} />
+              <Tab label={t("Consultations")} />
             </Tabs>
           </Stack>
 
@@ -290,11 +283,11 @@ const LawyerPageDeshboard = () => {
               <Table>
                 <TableHead>
                   <TableRow>
-                    <TableCell>Case ID</TableCell>
-                    <TableCell>Title</TableCell>
-                    <TableCell>Court</TableCell>
-                    <TableCell>Status</TableCell>
-                    <TableCell>Last Filing Date</TableCell>
+                    <TableCell>{t("Case ID")}</TableCell>
+                    <TableCell>{t("Title")}</TableCell>
+                    <TableCell>{t("Court")}</TableCell>
+                    <TableCell>{t("Status")}</TableCell>
+                    <TableCell>{t("Last Filing Date")}</TableCell>
                   </TableRow>
                 </TableHead>
 
@@ -322,11 +315,11 @@ const LawyerPageDeshboard = () => {
               <Table>
                 <TableHead>
                   <TableRow>
-                    <TableCell>ID</TableCell>
-                    <TableCell>Title</TableCell>
-                    <TableCell>Type</TableCell>
-                    <TableCell>Status</TableCell>
-                    <TableCell>Date</TableCell>
+                    <TableCell>{t("ID")}</TableCell>
+                    <TableCell>{t("Title")}</TableCell>
+                    <TableCell>{t("Type")}</TableCell>
+                    <TableCell>{t("Status")}</TableCell>
+                    <TableCell>{t("Date" )}</TableCell>
                   </TableRow>
                 </TableHead>
 
@@ -338,7 +331,7 @@ const LawyerPageDeshboard = () => {
                       <TableCell>{row.consultation_type}</TableCell>
                       <TableCell>
                         <Chip
-                          label={row.status}
+                          label={t(row.status)}
                           size="small"
                           sx={{
                             bgcolor: consultationStatusColorMap[row.status?.toLowerCase()] || "#e5e7eb",

@@ -3,6 +3,8 @@ import { Card, Grid, Box, Typography, useTheme, styled, Divider, List, ListItem,
 import Chart from 'react-apexcharts';
 import { ApexOptions } from 'apexcharts';
 import TrendingUp from '@mui/icons-material/TrendingUp';
+import { useTranslation } from 'react-i18next';
+
 
 // Styled component for the success highlight
 const AvatarSuccess = styled(Box)(({ theme }) => `
@@ -18,6 +20,7 @@ const AvatarSuccess = styled(Box)(({ theme }) => `
 `);
 
 const LegalCharts = () => {
+  const { t } = useTranslation();
   const theme = useTheme();
 
   // 1. REVENUE ANALYTICS (Smooth Area Chart)
@@ -86,13 +89,13 @@ const LegalCharts = () => {
             <Grid container>
               <Grid item xs={12} md={5}>
                 <Box p={4}>
-                  <Typography variant="h4" fontWeight="bold">Revenue Analytics</Typography>
+                  <Typography variant="h4" fontWeight="bold">{t("Revenue Analytics")}</Typography>
                   <Typography variant="h2" sx={{ my: 2 }}>$54,584</Typography>
                   <Box display="flex" alignItems="center">
                     <AvatarSuccess><TrendingUp /></AvatarSuccess>
                     <Box>
                       <Typography variant="h6" color="success.main">+$3,594</Typography>
-                      <Typography variant="caption" color="text.secondary">YTD Trend</Typography>
+                      <Typography variant="caption" color="text.secondary">{t("YTD Trend")}</Typography>
                     </Box>
                   </Box>
                 </Box>
@@ -111,7 +114,7 @@ const LegalCharts = () => {
         <Grid item xs={5} >
           <Card sx={{ height: '100%' }}>
             <Box p={4}>
-              <Typography variant="h4" fontWeight="bold" mb={3}>Active Case Load</Typography>
+              <Typography variant="h4" fontWeight="bold" mb={3}>{t("Active Case Load")}</Typography>
               <Grid container alignItems="center">
                 <Grid item xs={12} sm={7}>
                   <Chart options={caseOptions} series={[45, 15, 20]} type="donut" height={230} />
@@ -121,7 +124,7 @@ const LegalCharts = () => {
                     {['Active', 'Pending', 'Closed'].map((status, i) => (
                       <ListItem key={status} disableGutters>
                         <ListItemText 
-                          primary={status} 
+                          primary={t(status)} 
                           secondary={`${[45, 15, 20][i]} Cases`}
                           primaryTypographyProps={{ variant: 'subtitle1', fontWeight: 'bold' }} 
                         />
