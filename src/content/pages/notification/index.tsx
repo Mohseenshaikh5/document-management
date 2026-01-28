@@ -200,7 +200,7 @@ import PageButton from 'src/components/PageButton/index';
 import FormInput from 'src/components/FormFields/FormFields';
 import { useTranslation } from 'react-i18next';
 
-/* ---------- Static Data ---------- */
+
 const notifications = [
   {
     id: 1,

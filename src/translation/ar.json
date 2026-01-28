@@ -19,10 +19,10 @@
   "signIn_Account": "هل لديك حساب بالفعل؟ ",
   "first_name": "الاسم الأول",
   "last_name": "اسم العائلة",
-  "mobile": "متحرك",
+  "Mobile": "متحرك",
   "firstName_required": "الاسم الأول مطلوب",
   "lastName_required": "الاسم الأخير مطلوب",
-  "mobileNo": "رقم الجوال مطلوب",
+  "MobileNo": "رقم الجوال مطلوب",
   "faq": "قائمة الأسئلة الشائعة",
   "addNew": "أضف جديد",
   "editeFaq": "تحرير الأسئلة الشائعة",
@@ -50,7 +50,7 @@
   "SearchConsultations":"مشورے تلاش کریں۔",
   "Rows_per_page":"قطار فی صفحہ",
   "lawyer_list":"وکیل_لسٹ",
-  "email":"ای میل",
+  "Email":"ای میل",
   "search":"تلاش کریں۔",
   "search_lawyer":"وکیل تلاش کریں۔",
    "license_number":"لائسنس نمبر",
@@ -167,14 +167,82 @@
   "Delete": "حذف",
   "New Notification": "إشعار جديد",
   "Title (AR)": "العنوان (عربي)",
-    "Title (EN)": "العنوان (إنجليزي)",
-      "Description (EN)": "الوصف (إنجليزي)",   
+  "Title (EN)": "العنوان (إنجليزي)",
+  "Description (EN)": "الوصف (إنجليزي)",   
   "Confirm Delete": "تأكيد الحذف",
   "Are you sure you want to delete": "هل أنت متأكد أنك تريد حذف",
-  "Case deleted successfully": "تم حذف القضية بنجاح"
-  
+  "Case deleted successfully": "تم حذف القضية بنجاح",
+  "Update Profile": "تحديث الملف الشخصي",
+  "About Profile": "حول الملف الشخصي",
+  "Lawyer Profile": "ملف المحامي",
+  "PROFESSIONAL INFO": "المعلومات المهنية",
+  "SPECIALIZATIONS": "التخصصات",
+  "CONTACT INFORMATION": "معلومات الاتصال",
+  "BASIC INFORMATION": "المعلومات الأساسية",
+  "Specialization Details": "تفاصيل التخصص",
+  "Primary": "أساسي",
+  "Secondary": "ثانوي",
+  "license": "الرخصة",
+  "experience": "الخبرة",
+  "Phone": "الهاتف",
+  "Address": "العنوان",
+  "Bio/Site": "نبذة / الموقع",
+  "E-mail": "البريد الإلكتروني",
+  "id": "المعرف",
+  "gender": "الجنس",
+  "employeeId": "رقم الموظف",
+  "joined": "تاريخ الانضمام",
+  "AdminStaffStatus": "حالة الموظف الإداري",
+  "staffActive": "موظف نشط",
+  "staffInactive": "موظف غير نشط",
+  "N/A": "غير متوفر",
+  "noSpecializations": "لا توجد تخصصات تفصيلية",
+  "Admin": "مسؤول",
+  "Other Roles": "الأدوار الأخرى",
+  "updateAdminStaffProfile": "تحديث ملف الموظف الإداري",
+  "dateOfJoin": "تاريخ الانضمام",
+  "activeStaff": "موظف نشط",
+  "update": "تحديث",
+  "employeeIdRequired": "رقم الموظف مطلوب",
+  "dateJoinedRequired": "تاريخ الانضمام مطلوب",
+  "updateLawyerProfile": "تحديث ملف المحامي",
+  "License Number": "رقم الرخصة",
+  "Experience (Years)": "سنوات الخبرة",
+  "$schema":"سنوات الخبرة",
+  "Specializations": "التخصصات",
+  "bio": "نبذة",
+  "licenseNumberRequired": "رقم الرخصة مطلوب",
+  "experienceYearsRequired": "سنوات الخبرة مطلوبة",
+  "SpecializationsRequired": "يرجى اختيار تخصص واحد على الأقل",
+  "bioRequired": "النبذة مطلوبة",
+  "UpdateProfile": "تحديث الملف الشخصي",
+  "Upload Photo": "رفع صورة",
+  "First Name": "الاسم الأول",
+  "Last Name": "اسم العائلة",
+  "address": "العنوان",
+  "city": "المدينة",
+  "cancel": "إلغاء",
+  "firstNameRequired": "الاسم الأول مطلوب",
+  "lastNameRequired": "اسم العائلة مطلوب",
+  "Email Required": "البريد الإلكتروني مطلوب",
+  "Mobile Required": "رقم الجوال مطلوب",
+  "addressRequired": "العنوان مطلوب",
+  "cityRequired": "المدينة مطلوبة",
+  "accountUpdateSuccess": "تم تحديث بيانات الحساب بنجاح",
+  "accountUpdateFailed": "فشل تحديث الحساب"
+
+
+
 
 }
+
+
+
+
+
+  
+
+
 
 
 

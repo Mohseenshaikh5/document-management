@@ -16,6 +16,7 @@ import { useUpdateStaffProfileMutation } from "../../../../reduxServer/services/
 import { showToast } from "../../../../utils/toastfy";
 import PageButton from "../../../../components/PageButton";
 import FormInput from "../../../../components/FormFields/FormFields";
+import { useTranslation } from "react-i18next";
 
 interface AdminStaffForm {
     id: number;
@@ -35,9 +36,9 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
     onClose,
     initialData,
 }) => {
-
+     
     const [UpdateAdminStaff] = useUpdateStaffProfileMutation()
-
+    const { t } = useTranslation();
     const {
         handleSubmit,
         control,
@@ -64,7 +65,7 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
     }, [initialData, open, reset]);
 
     const onSubmit = async (data: any) => {
-        console.log("Updated Admin Staff:", data);
+        console.log ("Updated Admin Staff:", data);
         try {
             const res = await UpdateAdminStaff(data)
             console.log("Update admin Staff", res)
@@ -88,7 +89,7 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
 
     return (
         <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-            <DialogTitle>Update Admin Staff Profile</DialogTitle>
+            <DialogTitle>{t('Update Admin Staff Profile')}</DialogTitle>
 
             <DialogContent>
                 <Box
@@ -100,26 +101,25 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
                         {/* Employee ID */}
                         <Grid item xs={12}>
                             <FormInput
-                                label="Employee ID"
+                                label={t("Employee ID")}
                                 name="employee_id"
                                 control={control}
-                                rules={{ required: "Employee ID is required" }}
+                                rules={{ required: t("Employee ID is required") }}
                             />
                         </Grid>
 
-                        {/* Date of Join */}
+                       
                         <Grid item xs={12}>
                             <FormInput
-                                name="date_joined"
+                                name={t("date_joined")}
                                 control={control}
-                                rules={{ required: "Date of join is required" }}
-                                label="Date of Join"
+                                rules={{ required: t("Date of join is required") }}
+                                label={t("dateOfJoin")}
                                 type="date"
-                   
                             />
                         </Grid>
 
-                        {/* Active Switch */}
+                     
                         <Grid item xs={12}>
                             <Controller
                                 name="is_active_staff"
@@ -132,7 +132,7 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
                                                 checked={field.value}
                                             />
                                         }
-                                        label="Active Staff"
+                                        label={t("Active Staff")}
                                     />
                                 )}
                             />
@@ -143,14 +143,14 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
 
 
                     <PageButton variant="outlined" onClick={onClose}>
-                        Cancel
+                        {t('Cancel')}
                     </PageButton>
                     <PageButton
                         type="submit"
                         variant="contained"
                         onClick={handleSubmit(onSubmit)}
                     >
-                        Update
+                        {t('Update')}
                     </PageButton>
                 </DialogActions>
             </DialogContent>

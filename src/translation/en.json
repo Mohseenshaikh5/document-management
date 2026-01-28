@@ -191,10 +191,72 @@
   "Description (EN)": "Description (EN)",
   "Confirm Delete": "Confirm Delete",
   "Are you sure you want to delete": "Are you sure you want to delete",
-  "Case deleted successfully": "Case deleted successfully"
+  "Case deleted successfully": "Case deleted successfully",
+  
+  "updateProfile": "Update Profile",
+  "aboutProfile": "About Profile",
+  "lawyerProfile": "Lawyer Profile",
+  "professionalInfo": "PROFESSIONAL INFO",
+  "specializations": "SPECIALIZATIONS",
+  "contactInformation": "CONTACT INFORMATION",
+  "basicInformation": "BASIC INFORMATION",
+  "specializationDetails": "Specialization Details",
+  "primary": "Primary",
+  "secondary": "Secondary",
+  
+  "experience": "Experience",
+  "phone": "Phone",
+  "address": "Address",
+  
+  "bio": "Bio / Site",
+  "id": "ID",
+  "gender": "Gender",
+  "employeeId": "Employee ID",
+  "joined": "Joined",
+  "adminStaffStatus": "Admin Staff Status",
+  "staffActive": "Staff Active",
+  "staffInactive": "Staff Inactive",
+  "na": "N/A",
+  "noSpecializations": "No detailed specializations found.",
+  "Admin":"Admin",
+  "Other Roles":"Other Roles",
+  "updateAdminStaffProfile": "Update Admin Staff Profile", 
+  "dateOfJoin": "Date of Join",
+  "activeStaff": "Active Staff",
+  "cancel": "Cancel",
+  "update": "Update",
+  "employeeIdRequired": "Employee ID is required",
+  "dateJoinedRequired": "Date of join is required",
+  "updateLawyerProfile": "Update Lawyer Profile",
+  "licenseNumber": "License Number",
+  "experienceYears": "Experience (Years)",
+  "licenseNumberRequired": "License number is required",
+  "experienceYearsRequired": "Experience years is required",
+  "specializationsRequired": "Please select at least one specialization",
+  "bioRequired": "Bio is required",
+  "uploadPhoto": "Upload Photo",
+  "firstName": "First Name",
+  "lastName": "Last Name",
+  "city": "City",
+  "firstNameRequired": "First name is required",
+  "lastNameRequired": "Last name is required",
+  "emailRequired": "Email is required",
+  "mobileRequired": "Mobile number is required",
+  "addressRequired": "Address is required",
+  "cityRequired": "City is required",
+ "accountUpdateSuccess": "Account data successfully updated",
+  "accountUpdateFailed": "Update account failed"
+
+
+
+
+}
+
+
+
 
  
-}
+
 
 
 
