@@ -289,7 +289,6 @@ const totalCount = data?.count || 0;
           )}
         </Card>
 
-        <Footer />
       </Container>
 
       {/* Delete Confirmation */}

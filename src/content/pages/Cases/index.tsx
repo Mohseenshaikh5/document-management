@@ -38,6 +38,7 @@ import {
 import { showToast } from '../../../utils/toastfy';
 import FormInputPage from 'src/components/FormFields/PageInput';
 import { getCaseStatusColor } from 'src/utils/help';
+import CommonDialog from 'src/utils/commenModel';
 
 const status = [
   { label: 'Draft', value: 'Draft' },
@@ -389,7 +390,6 @@ const Cases = () => {
             />
           )}
         </Card>
-        <Footer />
       </Container>
 
       <AddCases
@@ -401,21 +401,16 @@ const Cases = () => {
         UpdateData={selectedCase}
       />
 
-      <Dialog
-        open={openDeleteDialog}
-        onClose={() => setOpenDeleteDialog(false)}
-      >
-        <DialogTitle>{t("Confirm Delete")}</DialogTitle>
-        <DialogContent>
-         {t("Are you sure you want to delete")} <b>{selectedCase?.title}</b>?
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
-          <Button color="error" variant="contained" onClick={confirmDelete}>
-            {t("Delete")}
-          </Button>
-        </DialogActions>
-      </Dialog>
+
+            <CommonDialog
+              open={openDeleteDialog}
+              onClose={() => setOpenDeleteDialog(false)}
+              onConfirm={confirmDelete}
+              confirmText={t("Confirm")}
+              title={t("Are you sure you want to delete")}
+      
+              content={selectedCase?.title}
+            />
     </>
   );
 };

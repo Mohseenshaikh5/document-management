@@ -7,6 +7,7 @@ import {
   Button,
   Typography
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 interface CommonDialogProps {
   open: boolean;
@@ -25,10 +26,18 @@ const CommonDialog: React.FC<CommonDialogProps> = ({
   content,
   onClose,
   onConfirm,
-  confirmText = "OK",
-  cancelText = "Cancel",
+  confirmText ,
+  cancelText ,
   hideActions = false
 }) => {
+
+  
+  const { t } = useTranslation();
+
+    const resolvedConfirmText = confirmText ?? t("OK");
+  const resolvedCancelText = cancelText ?? t("Cancel");
+
+
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
       {title && <DialogTitle>{title}</DialogTitle>}
@@ -43,10 +52,10 @@ const CommonDialog: React.FC<CommonDialogProps> = ({
 
       {!hideActions && (
         <DialogActions>
-          <Button onClick={onClose}>{cancelText}</Button>
+          <Button onClick={onClose}>{resolvedCancelText}</Button>
           {onConfirm && (
             <Button variant="contained" onClick={onConfirm}>
-              {confirmText}
+              {resolvedConfirmText}
             </Button>
           )}
         </DialogActions>
