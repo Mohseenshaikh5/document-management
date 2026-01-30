@@ -26,6 +26,9 @@ import { useParams } from 'react-router-dom';
 import { consultationStatusColorMap, formatDMY, getStatusColor } from 'src/utils/help';
 import { statusColorMap } from 'src/utils/help';
 import { useTranslation } from 'react-i18next';
+import Loader from "src/components/Loader";
+import NoDataFound from "src/components/NoDataFound";
+import StarIcon from "@mui/icons-material/Star";
 
 
 const categories = [

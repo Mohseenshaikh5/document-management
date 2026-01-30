@@ -8,6 +8,9 @@ import Wallets from './Wallets';
 import AccountSecurity from './AccountSecurity';
 import WatchList from './WatchList';
 import { t } from 'i18next';
+import Loader from "src/components/Loader";
+import NoDataFound from "src/components/NoDataFound";
+
 
 function DashboardCrypto() {
   return (
