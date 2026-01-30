@@ -282,9 +282,34 @@
   "unassigned_cases": "Unassigned Cases",
   "unassigned_consultations": "Unassigned Consultations",
    "case_performance_analytics": "Case Performance Analytics",
-  "consultation_performance_analytics": "Consultation Performance Analytics"
+  "consultation_performance_analytics": "Consultation Performance Analytics",
+  "Update Lawyer": "Update Lawyer",
+  "Update Specialization": "Update Specialization",
+  "Update Status": "Update Status",
+  "Update Consultation": "Update Consultation",
+  "Edit case": "Edit Case",
+  "Client is required": "Client is required",
+  "Lawyer is required": "Lawyer is required",
+  "Title is required": "Title is required",
+  "Description is required": "Description is required",
+  "Court name is required": "Court name is required",
+  "Status is required": "Status is required",
+  "Update Case": "Update Case",
+  "Case ID Label": "رقم القضية: {{id}}",
+  "Consultation ID Label": "رقم الاستشارة: {{id}}",
+  "My Profile": "My Profile",
+  "Sign out": "Sign out"
+
+
  
 }
+
+  
+
+
+
+ 
+
 
 
 

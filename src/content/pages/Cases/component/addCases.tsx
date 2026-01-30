@@ -123,7 +123,7 @@ useEffect(() => {
   return (
     <Dialog open={open} onClose={onCancel} maxWidth="sm" fullWidth>
       <DialogTitle>
-        {UpdateData?.id ? t('edit_case') : t('Add Case')}
+        {UpdateData?.id ? t('Edit Case') : t('Add Case')}
       </DialogTitle>
 
       <DialogContent>

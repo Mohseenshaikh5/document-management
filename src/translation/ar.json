@@ -56,8 +56,8 @@
    "license_number":"لائسنس نمبر",
    "experience_years":"تجربہ (سال)",
    "Bio":"بایو",
-   "female":"خاتون",
-  "male":"مرد",
+   "Female":"خاتون",
+  "Male":"مرد",
   "Update":"اپ ڈیٹ کریں۔",
   "add_lawyer":"وکیل شامل کریں۔",
   "Consultation Details": "تفاصيل الاستشارة",
@@ -251,7 +251,7 @@
   "active_case_load": "الحالات النشطة",
   "total_cases": "إجمالي القضايا",
   "Active Consultation Load": "الاستشارات النشطة",
-  "Total consultations": "إجمالي الاستشارات",
+  "Total Consultations": "إجمالي الاستشارات",
   "case_title": "عنوان القضية",
   "description": "الوصف",
   "court_name": "اسم المحكمة",
@@ -268,10 +268,30 @@
   "Case Performance Analytics": "تحليلات أداء القضايا",
   "Consultation Performance Analytics": "تحليلات أداء الاستشارات",
   "email": "البريد الإلكتروني",
-  "mobile": "الجوال"
-
+  "mobile": "الجوال",
+  "Update lawyer": "تحديث المحامي",
+  "Update specialization": "تحديث التخصص",
+  "Update Status": "تحديث الحالة",
+  "Update Consultation": "تحديث الاستشارة",
+  "Edit case": "تعديل القضية",
+  "Client is required": "العميل مطلوب",
+  "Lawyer is required": "المحامي مطلوب",
+  "Title is required": "العنوان مطلوب",
+  "Description is required": "الوصف مطلوب",
+  "Court name is required": "اسم المحكمة مطلوب",
+  "Status is required": "الحالة مطلوبة",
+   "Update case": "تحديث القضية",
+  "Consultation ID": "رقم الاستشارة: {{id}}",
+  "Chat History": "سجل المحادثات",
+  "My Profile": "ملفي الشخصي",
+  "Sign out": "تسجيل الخروج"
 
 }
+
+
+
+
+
 
 
 

@@ -206,13 +206,13 @@ const Cases = () => {
       label: t('Actions'),
       render: (row: any) => (
         <>
-          <Tooltip title="Edit">
+          <Tooltip title={t("Edit")}>
             <IconButton onClick={() => handleEdit(row)}>
               <EditIcon />
             </IconButton>
           </Tooltip>
 
-          <Tooltip title="Delete">
+          <Tooltip title={t("Delete")}>
             <IconButton color="error" onClick={() => handleDeleteClick(row)}>
               <DeleteIcon />
             </IconButton>

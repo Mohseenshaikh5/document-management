@@ -13,6 +13,7 @@ import { formatChatDate } from "src/utils/help";
 import MalePic from "src/assets/avatar/Avatar_male.png";
 import FemalePic from "src/assets/avatar/Avatar_female.png";
 import { useLazyGetChatHistoryQuery } from "src/reduxServer/services/chatHistroy";
+import { useTranslation } from "react-i18next";
 
 /* ---------------- TYPES ---------------- */
 
@@ -63,6 +64,7 @@ const AdminChatDrawer = ({
   const [hasMore, setHasMore] = useState(true);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
 
   const chatRef = useRef<HTMLDivElement | null>(null);
   const loadingRef = useRef(false);
@@ -166,8 +168,14 @@ const AdminChatDrawer = ({
           }}
         >
           <Box>
-          <Typography fontWeight={600}>Chat History</Typography>
-          <Typography fontWeight={600} mt={2}>{caseId?`Case ID: ${caseId}`:`Consultation ID: ${consultationId}`}</Typography>
+          <Typography fontWeight={600}>{t("Chat History")}</Typography>
+         <Typography fontWeight={600} mt={2}>
+  {caseId
+    ? t("Case ID Label", { id: caseId })
+    : t("Consultation ID Label", { id: consultationId })}
+</Typography>
+
+
           <Divider/>
           </Box>
 

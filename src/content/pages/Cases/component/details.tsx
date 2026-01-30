@@ -117,6 +117,7 @@ const UpdateCaseDialog: FC<{
   const { data: lawyerList } = useGetLawyerListQuery();
   const { data: specializationList } = useGetSpecializationListQuery();
   const [updateCase, { isLoading }] = useUpdateCaseMutation();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (!open || !data) return;
@@ -167,11 +168,11 @@ const UpdateCaseDialog: FC<{
     }
   };
 
-
-
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>Update {mode}</DialogTitle>
+      <DialogTitle>
+        {t('Update')} {mode}
+      </DialogTitle>
 
       <DialogContent>
         <Grid container spacing={2} mt={1}>
@@ -182,7 +183,7 @@ const UpdateCaseDialog: FC<{
                   name="title"
                   control={control}
                   render={({ field }) => (
-                    <TextField label="Title" fullWidth {...field} />
+                    <TextField label={t('Title')} fullWidth {...field} />
                   )}
                 />
               </Grid>
@@ -192,7 +193,7 @@ const UpdateCaseDialog: FC<{
                   name="court_name"
                   control={control}
                   render={({ field }) => (
-                    <TextField label="Court Name" fullWidth {...field} />
+                    <TextField label={t('Court Name')} fullWidth {...field} />
                   )}
                 />
               </Grid>
@@ -205,7 +206,7 @@ const UpdateCaseDialog: FC<{
                     <TextField
                       multiline
                       rows={3}
-                      label="Description"
+                      label={t('Description')}
                       fullWidth
                       {...field}
                     />
@@ -218,7 +219,7 @@ const UpdateCaseDialog: FC<{
                   name="status"
                   control={control}
                   render={({ field }) => (
-                    <TextField select label="Status" fullWidth {...field}>
+                    <TextField select label={t('Status')} fullWidth {...field}>
                       <MenuItem value="Draft">Draft</MenuItem>
                       <MenuItem value="Ongoing">Ongoing</MenuItem>
                       <MenuItem value="Closed">Closed</MenuItem>
@@ -236,7 +237,7 @@ const UpdateCaseDialog: FC<{
                 name="lawyer_id"
                 control={control}
                 render={({ field }) => (
-                  <TextField select label="Lawyer" fullWidth {...field}>
+                  <TextField select label={t('Lawyer')} fullWidth {...field}>
                     {lawyerList?.data?.map((l: any) => (
                       <MenuItem key={l.id} value={l.id}>
                         {l.first_name} {l.last_name}
@@ -254,7 +255,12 @@ const UpdateCaseDialog: FC<{
                 name="specialization_id"
                 control={control}
                 render={({ field }) => (
-                  <TextField select label="Specialization" fullWidth {...field}>
+                  <TextField
+                    select
+                    label={t('Specialization')}
+                    fullWidth
+                    {...field}
+                  >
                     {specializationList?.data?.map((s: any) => (
                       <MenuItem key={s.id} value={s.id}>
                         {s.name_en}
@@ -275,7 +281,7 @@ const UpdateCaseDialog: FC<{
           disabled={isLoading}
           onClick={handleSubmit(onSubmit)}
         >
-          Update
+          {t('Update')}
         </Button>
       </DialogActions>
     </Dialog>
@@ -291,7 +297,7 @@ const CaseDetails = () => {
   const [mode, setMode] = useState<'case' | 'lawyer' | 'specialization'>(
     'case'
   );
-const [userDrawerOpen, setUserDrawerOpen] = useState(false);
+  const [userDrawerOpen, setUserDrawerOpen] = useState(false);
 
   const [getCaseDetails, { data, isLoading }] = useGetCaseDetailsMutation();
 
@@ -299,9 +305,9 @@ const [userDrawerOpen, setUserDrawerOpen] = useState(false);
     if (id) getCaseDetails(id);
   }, [id, getCaseDetails]);
 
-      const onhandleClose = () => {
-    setUserDrawerOpen(false)
-  }
+  const onhandleClose = () => {
+    setUserDrawerOpen(false);
+  };
 
   const caseDetails = data?.case;
 
@@ -312,8 +318,8 @@ const [userDrawerOpen, setUserDrawerOpen] = useState(false);
     <>
       <PageTitleWrapper>
         <PageHeader
-          title={t("Case Details")}
-          buttonLabel={t("Documents")}
+          title={t('Case Details')}
+          buttonLabel={t('Documents')}
           startIcon={<DescriptionIcon />}
           onButtonClick={() => navigate(`/Page/cases/${id}/documents`)}
         />
@@ -333,30 +339,33 @@ const [userDrawerOpen, setUserDrawerOpen] = useState(false);
         <Grid container spacing={4}>
           <Grid item xs={12} lg={7}>
             <SectionCard
-              title={t("Case Details")}
+              title={t('Case Details')}
               icon={<DescriptionIcon color="primary" />}
               onEdit={() => {
                 setMode('case');
                 setOpen(true);
               }}
             >
-              <DataRow label={t("Title")} value={caseDetails.title} />
-              <DataRow label={t("Court")} value={caseDetails.court_name} />
+              <DataRow label={t('Title')} value={caseDetails.title} />
+              <DataRow label={t('Court')} value={caseDetails.court_name} />
               <DataRow
-                label={t("Status")}
+                label={t('Status')}
                 value={<Chip label={caseDetails.status} />}
               />
               <DataRow
-                label={t("Created")}
+                label={t('Created')}
                 value={formatDate(caseDetails.created_at)}
               />
-              <DataRow label={t("Description")} value={caseDetails.description} />
+              <DataRow
+                label={t('Description')}
+                value={caseDetails.description}
+              />
             </SectionCard>
           </Grid>
 
           <Grid item xs={12} lg={5}>
             <SectionCard
-              title={t("Lawyer Information")}
+              title={t('Lawyer Information')}
               icon={<GavelIcon color="primary" />}
               onEdit={() => {
                 setMode('lawyer');
@@ -364,15 +373,15 @@ const [userDrawerOpen, setUserDrawerOpen] = useState(false);
               }}
             >
               <DataRow
-                label={t("Name")}
+                label={t('Name')}
                 value={`${caseDetails.lawyer?.account?.first_name} ${caseDetails.lawyer?.account?.last_name}`}
               />
               <DataRow
-                label={t("License")}
+                label={t('License')}
                 value={caseDetails.lawyer?.license_number}
               />
               <DataRow
-                label={t("Experience")}
+                label={t('Experience')}
                 value={`${caseDetails.lawyer?.experience_years} years`}
               />
             </SectionCard>
@@ -380,7 +389,7 @@ const [userDrawerOpen, setUserDrawerOpen] = useState(false);
 
           <Grid item xs={12} lg={7}>
             <SectionCard
-              title={t("Specialization")}
+              title={t('Specialization')}
               icon={<LocalLibraryIcon color="primary" />}
               onEdit={() => {
                 setMode('specialization');
@@ -388,11 +397,11 @@ const [userDrawerOpen, setUserDrawerOpen] = useState(false);
               }}
             >
               <DataRow
-                label={t("Name")}
+                label={t('Name')}
                 value={caseDetails.specialization?.name_en}
               />
               <DataRow
-                label={t("Description")}
+                label={t('Description')}
                 value={caseDetails.specialization?.description_en}
               />
             </SectionCard>
@@ -400,34 +409,33 @@ const [userDrawerOpen, setUserDrawerOpen] = useState(false);
 
           <Grid item xs={12} lg={5}>
             <SectionCard
-              title={t("Client Information")}
+              title={t('Client Information')}
               icon={<PersonIcon color="primary" />}
             >
               <DataRow
-                label={t("Name")}
+                label={t('Name')}
                 value={`${caseDetails.client?.first_name} ${caseDetails.client?.last_name}`}
               />
-              <DataRow label={t("Client ID")} value={`#${caseDetails.client?.id}`} />
-              <DataRow label={t("Gender")} value={caseDetails.client?.gender} />
+              <DataRow
+                label={t('Client ID')}
+                value={`#${caseDetails.client?.id}`}
+              />
+              <DataRow label={t('Gender')} value={caseDetails.client?.gender} />
             </SectionCard>
           </Grid>
         </Grid>
       </Container>
 
-
-   {
-        !userDrawerOpen && <ChatLauncher onClick={() => setUserDrawerOpen(true)} />
-      }
-
-
-
+      {!userDrawerOpen && (
+        <ChatLauncher onClick={() => setUserDrawerOpen(true)} />
+      )}
 
       <AdminChatDrawer
         open={userDrawerOpen}
         onClose={onhandleClose}
         consultationId={null}
-        caseId={Number(caseDetails?.id)} />
-
+        caseId={Number(caseDetails?.id)}
+      />
     </>
   );
 };
