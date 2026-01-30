@@ -86,7 +86,7 @@ const {
                 is_active: data.data.is_active,
             });
 
-            setPreview(baseUrl + "core" + data.data.image_url);
+            setPreview(data.data.image_url);
         } else {
             reset(defaultValues);
             setPreview(null);

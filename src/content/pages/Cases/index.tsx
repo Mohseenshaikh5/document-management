@@ -36,6 +36,24 @@ import {
 } from '../../../reduxServer/services/Cases';
 
 import { showToast } from '../../../utils/toastfy';
+import FormInputPage from 'src/components/FormFields/PageInput';
+import { getCaseStatusColor } from 'src/utils/help';
+
+const status = [
+  { label: 'Draft', value: 'Draft' },
+  { label: 'Ongoing', value: 'Ongoing' },
+  { label: 'Closed', value: 'Closed' },
+  { label: 'Rejected', value: 'Rejected' }
+
+
+
+]
+const Types = [
+  { label: "Free", value: "Free" },
+  { label: "Paid", value: "Paid" },
+
+]
+
 
 const Cases = () => {
   const { t } = useTranslation();
@@ -48,6 +66,9 @@ const Cases = () => {
   const [deleteCase] = useDeleteCaseMutation();
   const { data: specializationData } = useGetSpecializationListQuery();
   const [search, setSearch] = useState('');
+  const [statusValue, setStatusValue] = useState("");
+  const [typeValue, setTypeValue] = useState("");
+  const [specializations, setSpecializations] = useState("")
 
   const { control, watch } = useForm({
     defaultValues: {
@@ -62,9 +83,11 @@ const Cases = () => {
 
   const { data, isLoading, isError, refetch } = useGetCasesListQuery({
     search: filters.search || '',
-    specialization_id: filters.specialization || '',
-    status: filters.status || '',
-    case_type: filters.Types || ''
+       specialization_id: specializations,
+    status: statusValue,
+    case_type: typeValue,
+    page: page + 1,
+    limit: limit
   });
 
   useEffect(() => {
@@ -104,10 +127,12 @@ const Cases = () => {
   const handleDetails = (row: any) => {
     navigate(`/Page/cases-details/${row.id}`);
   };
-console.log("cases data>>>",data)
+  console.log("cases data>>>", data)
+  const totalCount = data?.count || 0;
 
   const casesData = useMemo(() => {
     const list = data?.results ?? [];
+    
 
     return list
       .filter((item: any) => {
@@ -129,8 +154,9 @@ console.log("cases data>>>",data)
       .map((item: any) => ({
         id: item.id,
         title: item.title,
-        description: item.description || '-',
+        description:`${ item.description.slice(0, 50)}...` || '-',
         status: item.status,
+        status_color:getCaseStatusColor(item.status),
         court_name: item.court_name,
         client: `${item.client.first_name} ${item.client.last_name}`,
         lawyer: item.lawyer
@@ -146,7 +172,7 @@ console.log("cases data>>>",data)
   );
   const specializationOptions = useMemo(() => {
     return (specializationData?.data ?? []).map((item: any) => ({
-      label: item.name_en,
+      label: `${item.name_en} (${item.name_ar})`,
       value: item.id
     }));
   }, [specializationData]);
@@ -170,8 +196,9 @@ console.log("cases data>>>",data)
     {
       key: 'status',
       label: t('Status'),
-      render: (row: any) => <span>{row.status}</span>
-    },
+    render: (row: any) => (
+        <span style={{ color: row.status_color }}>{row.status}</span>
+      ),    },
 
     {
       key: 'actions',
@@ -196,7 +223,7 @@ console.log("cases data>>>",data)
 
   return (
     <>
-      <PageTitleWrapper>
+      {/* <PageTitleWrapper>
         <PageHeader
           title={t('Cases')}
           buttonLabel={t('Add Case')}
@@ -210,6 +237,31 @@ console.log("cases data>>>",data)
                 control={control}
                 label={t('Search Cases')}
                 rules={{}}
+              />
+
+              <FormInputPage
+                label="Specialization"
+                select
+                value={specializations}
+                onChange={setSpecializations}
+                options={specializationOptions}
+              />
+
+              <FormInputPage
+                label="Status"
+                select
+                value={statusValue}
+                onChange={setStatusValue}
+                options={status}
+              />
+
+              <FormInputPage
+                label="Types"
+                select
+
+                value={typeValue}
+                onChange={setTypeValue}
+                options={Types}
               />
 
               <FormInput
@@ -248,7 +300,71 @@ console.log("cases data>>>",data)
             </Stack>
           </Grid>
         </PageHeader>
-      </PageTitleWrapper>
+      </PageTitleWrapper> */}
+
+       <PageTitleWrapper>
+              <Container maxWidth="xl">
+                <Grid container alignItems="center" spacing={2}>
+      
+                  {/* LEFT: TITLE */}
+                  <Grid item xs={12} md={2}>
+                     <PageHeader
+          title={t('Cases')}
+        />
+                  </Grid>
+      
+                  {/* RIGHT: FILTERS */}
+                  <Grid item xs={12} md={8}>
+                    <Stack
+                      direction={{ xs: "column", md: "row" }}
+                      spacing={2}
+                      justifyContent="flex-end"
+                    >
+                       <FormInput
+                name="search"
+                control={control}
+                label={t('Search Cases')}
+                rules={{}}
+              />
+      
+                      <FormInputPage
+                        label="Specialization"
+                        select
+                        value={specializations}
+                        onChange={setSpecializations}
+                        options={specializationOptions}
+                      />
+      
+                      <FormInputPage
+                        label="Status"
+                        select
+                        value={statusValue}
+                        onChange={setStatusValue}
+                        options={status}
+                      />
+      
+                      <FormInputPage
+                        label="Types"
+                        select
+      
+                        value={typeValue}
+                        onChange={setTypeValue}
+                        options={Types}
+                      />
+  
+   
+                    </Stack>
+                  </Grid>
+                  <Grid item xs={12} md={2}>
+                                                   <PageHeader
+                  buttonLabel={t('Add Case')}
+                  startIcon={<PageIcons.Add />}
+                  onButtonClick={handleAddCase} title={''}        />
+                  </Grid>
+
+                </Grid>
+              </Container>
+            </PageTitleWrapper>
 
       <Container maxWidth="xl">
         <Card sx={{ minHeight: 500 }}>
@@ -261,8 +377,8 @@ console.log("cases data>>>",data)
           ) : (
             <Tables
               columns={columns}
-              data={paginatedData}
-              total={casesData.length}
+              data={casesData}
+              total={totalCount}
               page={page}
               limit={limit}
               onPageChange={(_, newPage) => setPage(newPage)}

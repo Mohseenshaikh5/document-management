@@ -79,19 +79,6 @@ const BannerCard = ({
             transition: "opacity 0.3s ease",
           }}
         />
-
-        <AppChip
-          label={status}
-          variantType={status === "ACTIVE" ? "success" : "error"}
-          size="small"
-          sx={{
-            position: "absolute",
-            top: 12,
-            right: 12,
-            fontWeight: 600,
-            zIndex: 1,
-          }}
-        />
       </Box>
 
       {/* CONTENT */}

@@ -204,12 +204,6 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                                             <Phone fontSize="small" color="action" sx={{ mr: 1 }} />
                                             <PageTypography variant="body2" component="span" fontWeight={600}>Phone:</PageTypography>
                                             <PageTypography variant="body2" ml={1}>{account.mobile}</PageTypography>
-                                            <IconButton
-                                                size="small"
-                                                onClick={() => handleEditProfile()}
-                                            >
-                                                <EditIcon fontSize="small" color='primary' />
-                                            </IconButton>
                                         </Box>
                                         <Box display="flex" alignItems="center" mb={1}>
                                             <PinDrop fontSize="small" color="action" sx={{ mr: 1 }} />
@@ -220,12 +214,6 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                                             <EmailOutlined fontSize="small" color="action" sx={{ mr: 1 }} />
                                             <PageTypography variant="body2" component="span" fontWeight={600}>E-mail:</PageTypography>
                                             <PageTypography variant="body2" ml={1}>{account.email}</PageTypography>
-                                            <IconButton
-                                                size="small"
-                                                onClick={() => handleEditProfile()}
-                                            >
-                                                <EditIcon fontSize="small" color='primary' />
-                                            </IconButton>
                                         </Box>
                                         <Box display="flex" alignItems="center" mb={1}>
                                             <Web fontSize="small" color="action" sx={{ mr: 1 }} />
@@ -330,10 +318,12 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                                         </Card>
                                     ))}
 
-                                    {lawyerProfile?.specializations?.length === 0 && (
-                                        <PageTypography variant="body2" color="text.disabled">
-                                            No detailed specializations found.
+                                    { !lawyerProfile?.specializations && (
+                                        <Box sx={{textAlign:"center"}}>
+                                        <PageTypography mt={5} variant="h5" color="text.disabled">
+                                            No specializations found.
                                         </PageTypography>
+                                        </Box>
                                     )}
                                 </Grid>
 

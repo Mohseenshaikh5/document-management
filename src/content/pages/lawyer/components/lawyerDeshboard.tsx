@@ -27,59 +27,11 @@ import PageTypography from 'src/components/PageTypography/PageTypography';
 import { useState } from 'react';
 import { useLawyersDeshBoardQuery } from 'src/reduxServer/services/lawyer';
 import { useParams } from 'react-router-dom';
-import { consultationStatusColorMap, formatDMY, getStatusColor } from 'src/utils/help';
+import { consultationStatusColorMap, formatDMY, getCaseStatusColor, getStatusColor } from 'src/utils/help';
 import { statusColorMap } from 'src/utils/help';
 import Loader from 'src/components/Loader';
 import NoDataFound from 'src/components/NoDataFound';
 import ChartGraph from 'src/components/ChartGraph';
-
-const categories = [
-  'Corporate Law',
-  'Litigation',
-  'Intellectual',
-  'Family Law'
-];
-
-
-
-export const consultationRows = [
-  {
-    id: "CONS-101",
-    title: "Consumer Rights Violation",
-    type: "Consumer Protection",
-    status: "Scheduled",
-    date: "2024-12-15",
-  },
-  {
-    id: "CONS-102",
-    title: "Property Dispute Consultation",
-    type: "Property Law",
-    status: "Completed",
-    date: "2024-12-10",
-  },
-  {
-    id: "CONS-103",
-    title: "Employment Contract Review",
-    type: "Labor Law",
-    status: "In Progress",
-    date: "2024-12-08",
-  },
-  {
-    id: "CONS-104",
-    title: "Divorce Legal Advice",
-    type: "Family Law",
-    status: "Cancelled",
-    date: "2024-12-05",
-  },
-  {
-    id: "CONS-105",
-    title: "Company Registration Guidance",
-    type: "Corporate Law",
-    status: "Completed",
-    date: "2024-11-30",
-  },
-];
-
 
 const LawyerPageDeshboard = () => {
   const [activeTab, setActiveTab] = useState(0);
@@ -249,7 +201,7 @@ const chartData = activeTab === 0 ? caseStatCards : consoltationStatCards
                   p: 2,
                   textAlign: 'center',
                   borderRadius: 1,
-                  background: 'whitesmoke',
+                  // background: 'whitesmoke',
                   color: item.color
                 }}
               >
@@ -312,11 +264,16 @@ const chartData = activeTab === 0 ? caseStatCards : consoltationStatCards
                       <TableCell>{row.title}</TableCell>
                       <TableCell>{row.court_name}</TableCell>
                       <TableCell>
-                        <Chip
-                          label={row.status}
-                          color={statusColorMap[row.status] || "default"}
+                        {/* <Chip
+                          label={row.status} */}
+                          {/* color={statusColorMap[row.status] || "default"}
                           size="small"
-                        />            </TableCell>
+                        />             */}
+                        <span style={{ color: getCaseStatusColor(row.status) }}>
+                          {row.status}
+                        </span>
+                        {/* {getCaseStatusColor(row.status)} */}
+                        </TableCell>
                       <TableCell>{formatDMY(row.created_at)}</TableCell>
                     </TableRow>
                   ))}

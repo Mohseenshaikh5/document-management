@@ -41,6 +41,8 @@ import {
 } from '../../../../reduxServer/services/Cases';
 import { useGetLawyerListQuery } from 'src/reduxServer/services/lawyer';
 import { useGetSpecializationListQuery } from 'src/reduxServer/services/specializations';
+import AdminChatDrawer from 'src/content/pages/adminChat/ChatWidget';
+import ChatLauncher from 'src/content/pages/adminChat/ChatFloatingButton';
 
 const SectionCard = ({
   title,
@@ -111,7 +113,6 @@ const UpdateCaseDialog: FC<{
   mode: 'case' | 'lawyer' | 'specialization';
 }> = ({ open, onClose, data, mode }) => {
   const { control, handleSubmit, reset } = useForm({ defaultValues });
-
   const { data: lawyerList } = useGetLawyerListQuery();
   const { data: specializationList } = useGetSpecializationListQuery();
   const [updateCase, { isLoading }] = useUpdateCaseMutation();
@@ -164,6 +165,8 @@ const UpdateCaseDialog: FC<{
       showToast('error', 'Failed to update');
     }
   };
+
+
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
@@ -286,12 +289,17 @@ const CaseDetails = () => {
   const [mode, setMode] = useState<'case' | 'lawyer' | 'specialization'>(
     'case'
   );
+const [userDrawerOpen, setUserDrawerOpen] = useState(false);
 
   const [getCaseDetails, { data, isLoading }] = useGetCaseDetailsMutation();
 
   useEffect(() => {
     if (id) getCaseDetails(id);
   }, [id, getCaseDetails]);
+
+      const onhandleClose = () => {
+    setUserDrawerOpen(false)
+  }
 
   const caseDetails = data?.case;
 
@@ -309,7 +317,7 @@ const CaseDetails = () => {
         />
       </PageTitleWrapper>
 
-      <Container maxWidth="lg" sx={{ mt: 5 }}>
+      <Container maxWidth="xl" sx={{ mt: 5 }}>
         <UpdateCaseDialog
           open={open}
           mode={mode}
@@ -403,6 +411,21 @@ const CaseDetails = () => {
           </Grid>
         </Grid>
       </Container>
+
+
+   {
+        !userDrawerOpen && <ChatLauncher onClick={() => setUserDrawerOpen(true)} />
+      }
+
+
+
+
+      <AdminChatDrawer
+        open={userDrawerOpen}
+        onClose={onhandleClose}
+        consultationId={null}
+        caseId={Number(caseDetails?.id)} />
+
     </>
   );
 };

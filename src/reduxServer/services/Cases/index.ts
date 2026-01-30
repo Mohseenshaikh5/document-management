@@ -32,6 +32,8 @@ export const casesApi = createApi({
     specialization_id?: number | string;
     status?: string;
     case_type?: string;
+    page: number;
+    limit: number;
   }
 >({
   query: (params) => ({

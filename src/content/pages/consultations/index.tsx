@@ -71,6 +71,8 @@ const Consultations = () => {
     specialization_id: specializations,
     status: statusValue,
     consultation_type: typeValue,
+    page: page + 1,
+    limit: limit,
   });
   const [deleteConsultation] = useDeleteConsultationsMutation();
   const { data: Specialization } = useGetSpecializationListQuery()
@@ -82,8 +84,9 @@ const Consultations = () => {
   refetch();
 }, []);
 
+const totalCount = data?.count || 0;
 
-  const consultations = useMemo(() => {
+  const consultationsData = useMemo(() => {
     if (!data?.results?.consultations) return [];
 
     return data?.results?.consultations?.map((item: any) => ({
@@ -110,9 +113,9 @@ const Consultations = () => {
 
   console?.log("result>>>>>", data?.results)
 
-  const paginatedData = useMemo(
-    () => consultations.slice(page * limit, page * limit + limit),
-    [consultations, page, limit]
+  const consultations = useMemo(
+    () => consultationsData.slice(page * limit, page * limit + limit),
+    [consultationsData, page, limit]
   );
 
   /* -------------------- HANDLERS -------------------- */
@@ -186,11 +189,6 @@ const Consultations = () => {
       render: (row: any) => (
 
         <>
-          {/* <Tooltip title="Edit">
-            <IconButton onClick={() => handleEdit(row)}>
-              <EditIcon />
-            </IconButton>
-          </Tooltip> */}
 
           <Tooltip title="Delete">
             <IconButton
@@ -271,15 +269,15 @@ const Consultations = () => {
         <Card sx={{ minHeight: 500 }}>
           {isLoading ? (
             <Loader />
-          ) : consultations.length === 0 ? (
+          ) : consultationsData.length === 0 ? (
             <Box display="flex" justifyContent="center" p={5}>
               <NoDataFound />
             </Box>
           ) : (
             <Tables
               columns={columns}
-              data={paginatedData}
-              total={consultations.length}
+              data={consultationsData}
+              total={totalCount}
               page={page}
               limit={limit}
               onPageChange={(_, newPage) => setPage(newPage)}
