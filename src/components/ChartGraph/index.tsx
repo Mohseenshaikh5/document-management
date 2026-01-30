@@ -89,7 +89,7 @@ const ChartGraph = ({
                 <ListItem key={item.label} disableGutters>
                   <ListItemText
                     primary={item.label}
-                    secondary={`${item.value} Cases`}
+                    secondary={`${item.value}`}
                     primaryTypographyProps={{
                       variant: "h6",
                       fontWeight: 'bold'

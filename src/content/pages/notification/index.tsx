@@ -70,7 +70,6 @@ const fetchData = useMemo(() => {
     }));
   }, [notificationsData]);
 
-  // const paginatedData = fetchData.slice(page * limit, page * limit + limit);
 
   const handleEdit = (row: any) => {
     setOpenDialog(true);
@@ -166,7 +165,6 @@ const columns = [
           )}
         </Card>
 
-        <Footer />
       </Container>
 <NewNotificationDialog openDialog={openDialog} setOpenDialog={setOpenDialog} />
 <CommonDialog open={openDelete} onClose={handleCloseDialog} title={t("Want to delete this notification?")}

@@ -302,7 +302,6 @@ const LawyerPage = () => {
             />
           )}
         </Card>
-        <Footer />
       </Container>
 
       {/* Add / Edit */}
