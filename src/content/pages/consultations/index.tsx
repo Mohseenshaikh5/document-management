@@ -234,7 +234,7 @@ const totalCount = data?.count || 0;
                 />
 
                 <FormInputPage
-                  label="Specialization"
+                  label={t("Specialization")}
                   select
                   value={specializations}
                   onChange={setSpecializations}
@@ -242,7 +242,7 @@ const totalCount = data?.count || 0;
                 />
 
                 <FormInputPage
-                  label="Status"
+                  label={t("Status")}
                   select
                   value={statusValue}
                   onChange={setStatusValue}
@@ -250,7 +250,7 @@ const totalCount = data?.count || 0;
                 />
 
                 <FormInputPage
-                  label="Types"
+                  label={t("Types")}
                   select
 
                   value={typeValue}

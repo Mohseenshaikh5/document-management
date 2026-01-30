@@ -10,7 +10,7 @@ import {
   MenuItem,
 } from "@mui/material";
 import { useForm, Controller } from "react-hook-form";
-
+import { useTranslation } from "react-i18next";
 import { useGetLawyerListQuery } from "src/reduxServer/services/lawyer";
 import { useUpdateConsultationsMutation } from "src/reduxServer/services/consultations";
 import { useGetSpecializationListQuery } from "src/reduxServer/services/specializations";
@@ -42,8 +42,8 @@ const AddConsultationDialog: FC<Props> = ({
   data,
   isStatus = false,
 }) => {
+    const {t}= useTranslation();
   const { handleSubmit, reset, control } = useForm({ defaultValues });
-
   const { data: lawyerList } = useGetLawyerListQuery();
   const { data: specializationList } = useGetSpecializationListQuery();
   const [updateConsultation, { isLoading }] =
@@ -85,7 +85,7 @@ const AddConsultationDialog: FC<Props> = ({
   const ShowStatus = isStatus ;
 
   const dialogTitle = isLawyer
-    ? "Update Lawyer"
+    ? t("Update Lawyer")
     : isSpecialization
       ? "Update Specialization"
       : isStatus
@@ -107,7 +107,7 @@ const AddConsultationDialog: FC<Props> = ({
                 name="lawyer_id"
                 control={control}
                 render={({ field }) => (
-                  <TextField select label="Lawyer" fullWidth {...field}>
+                  <TextField select label={t("Lawyer")} fullWidth {...field}>
                     {lawyerList?.data?.map((lawyer) => (
                       <MenuItem key={lawyer.id} value={lawyer.id}>
                         {lawyer.first_name} {lawyer.last_name}
@@ -126,7 +126,7 @@ const AddConsultationDialog: FC<Props> = ({
                 name="specialization_id"
                 control={control}
                 render={({ field }) => (
-                  <TextField select label="Specialization" fullWidth {...field}>
+                  <TextField select label={t("Specialization")} fullWidth {...field}>
                     {specializationList?.data?.map((item) => (
                       <MenuItem key={item.id} value={item.id}>
                         {item.name_en} ({item.name_ar})
@@ -171,7 +171,7 @@ const AddConsultationDialog: FC<Props> = ({
                   name="title"
                   control={control}
                   render={({ field }) => (
-                    <TextField label="Title" fullWidth {...field} />
+                    <TextField label={t("Title")} fullWidth {...field} />
                   )}
                 />
               </Grid>
@@ -182,7 +182,7 @@ const AddConsultationDialog: FC<Props> = ({
                   control={control}
                   render={({ field }) => (
                     <TextField
-                      label="Description"
+                      label={t("Description")}
                       fullWidth
                       multiline
                       rows={3}
@@ -197,13 +197,13 @@ const AddConsultationDialog: FC<Props> = ({
       </DialogContent>
 
       <DialogActions>
-        <Button onClick={onClose}>Cancel</Button>
+        <Button onClick={onClose}>{t("Cancel")}</Button>
         <Button
           variant="contained"
           disabled={isLoading}
           onClick={handleSubmit(onSubmit)}
         >
-          {isLoading ? "Updating..." : "Update"}
+          {isLoading ? t("Updating...") : t("Update")}
         </Button>
       </DialogActions>
     </Dialog>

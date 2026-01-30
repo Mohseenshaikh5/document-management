@@ -4,10 +4,13 @@ import Chart from 'react-apexcharts';
 import { ApexOptions } from 'apexcharts';
 import TrendingUp from '@mui/icons-material/TrendingUp';
 import ChartGraph from 'src/components/ChartGraph';
+import { useTranslation } from 'react-i18next';
 
 
 
 const LegalCharts = ({caseData, consultationData}) => {
+  const { t } = useTranslation();
+  const theme = useTheme();
 
   return (
     <Box >

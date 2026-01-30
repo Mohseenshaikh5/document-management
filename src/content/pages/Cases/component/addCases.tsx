@@ -123,7 +123,7 @@ useEffect(() => {
   return (
     <Dialog open={open} onClose={onCancel} maxWidth="sm" fullWidth>
       <DialogTitle>
-        {UpdateData?.id ? t('edit_case') : t('Add_case')}
+        {UpdateData?.id ? t('edit_case') : t('Add Case')}
       </DialogTitle>
 
       <DialogContent>
@@ -190,10 +190,10 @@ useEffect(() => {
                 control={control}
                 rules={{ required: 'Status is required' }}
                 options={[
-                  { value: 'Draft', label: 'Draft' },
-                  { value: 'Ongoing', label: 'Ongoing' },
-                  { value: 'Closed', label: 'Closed' },
-                  { value: 'Rejected', label: 'Rejected' }
+                  { value: 'Draft', label: t('Draft') },
+                  { value: 'Ongoing', label: t('Ongoing') },
+                  { value: 'Closed', label: t('Closed') },
+                  { value: 'Rejected', label: t('Rejected') }
                 ]}
               />
             </Grid>

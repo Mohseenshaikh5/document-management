@@ -134,10 +134,12 @@ import { PageIcons } from "src/assets/icons";
 import Paginations from "src/components/Pagination/Pagination";
 import addBanner from "../../../assets/img/advertismnet1.png"
 import NoDataFound from "src/components/NoDataFound";
+import { useTranslation } from "react-i18next";
 
 const ITEMS_PER_PAGE = 10;
 
 const BannerPage = () => {
+  const { t } = useTranslation();
   const [openModel, setOpenModel] = useState(false);
   const [openDeleteModel, setOpenDeleteModel] = useState(false);
   const [selectedBanner, setSelectedBanner] = useState<any>(null);
@@ -173,11 +175,11 @@ const BannerPage = () => {
   const handleDelete = async () => {
     try {
       const res = await deleteBanner(selectedBanner.id).unwrap();
-      showToast("success", res?.message || "Banner deleted successfully");
+     showToast("success", res?.message || t("Banner deleted successfully"));
       setOpenDeleteModel(false);
       setPage(1); // reset page after delete
     } catch (err: any) {
-      showToast("error", err?.message || "Delete failed");
+     showToast("error", err?.message || t("Delete failed"));
     }
   };
 
@@ -191,8 +193,8 @@ return <NoDataFound/>
     <>
       <PageTitleWrapper>
         <PageHeader
-          title="Banner List"
-          buttonLabel="Add New"
+          title={t("Banner List")}
+          buttonLabel={t("Add New")}
           startIcon={<PageIcons.Add />}
           onButtonClick={() => {
             setEditBanner(null);
@@ -233,8 +235,9 @@ return <NoDataFound/>
         open={openDeleteModel}
         onClose={() => setOpenDeleteModel(false)}
         onConfirm={handleDelete}
-        confirmText="Confirm"
-        title="You Want Delete This Banner"
+        confirmText={t("Confirm")}
+        title={t("You want to delete this banner")}
+
         content={selectedBanner?.title}
       />
 

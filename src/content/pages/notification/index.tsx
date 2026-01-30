@@ -33,6 +33,7 @@ import { useDeleteNotificationMutation, useGetNotificationsQuery } from 'src/red
 import { formatDMY } from 'src/utils/help';
 import CommonDialog from 'src/utils/commenModel';
 import { showToast } from 'src/utils/toastfy';
+import { useTranslation } from 'react-i18next';
 
 /* ---------- Static Data ---------- */
 
@@ -46,6 +47,7 @@ const NotificationsPage = () => {
   const [openDialog, setOpenDialog] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
   const delete_Id = useRef(null);
+  const { t } = useTranslation();
   const {data:notifications,isLoading}=useGetNotificationsQuery({
     page: page + 1,
     limit: limit
@@ -59,12 +61,12 @@ const notificationsData = notifications?.results|| [];
 
 const fetchData = useMemo(() => {
     return notificationsData?.map((item: any) => ({
-      id: item.id,
-      title_en: item.title,
-      title_ar: item.title_ar,
-      description_en: item.description.slice(0, 100) + (item.description.length > 50 ? '...' : ''),
-      description_ar: item.description_ar,
-      date:formatDMY(item.created_at)
+      id: item?.id,
+      title_en: item?.title_en,
+      title_ar: item?.title_ar,
+      description_en: item?.description_en?.slice(0, 100) + (item?.description_en?.length > 50 ? '...' : ''),
+      description_ar: item?.description_ar?.slice(0, 100) + (item?.description_ar?.length > 50 ? '...' : ''),
+      date:formatDMY(item?.created_at)
     }));
   }, [notificationsData]);
 
@@ -133,8 +135,8 @@ const columns = [
     <>
       <PageTitleWrapper>
         <PageHeader
-          title="Notifications List"
-          buttonLabel="Add Notifications"
+          title={t('Notifications List')}
+          buttonLabel={t('Add Notifications')}
           startIcon={<AddIcon />}
           onButtonClick={() => setOpenDialog(true)}
         />

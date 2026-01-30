@@ -405,14 +405,14 @@ const Cases = () => {
         open={openDeleteDialog}
         onClose={() => setOpenDeleteDialog(false)}
       >
-        <DialogTitle>Confirm Delete</DialogTitle>
+        <DialogTitle>{t("Confirm Delete")}</DialogTitle>
         <DialogContent>
-          Are you sure you want to delete <b>{selectedCase?.title}</b>?
+         {t("Are you sure you want to delete")} <b>{selectedCase?.title}</b>?
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
           <Button color="error" variant="contained" onClick={confirmDelete}>
-            Delete
+            {t("Delete")}
           </Button>
         </DialogActions>
       </Dialog>

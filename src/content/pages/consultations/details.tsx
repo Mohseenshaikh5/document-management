@@ -18,7 +18,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import { IconButton } from "@mui/material";
 import StarIcon from "@mui/icons-material/Star";
 import { useParams } from "react-router-dom";
-
+import { Translation, useTranslation } from "react-i18next";
 import { useGetDetailsConsultationsQuery } from "../../../reduxServer/services/consultations";
 import { getConsultationStatusColor, formatDate, statusColorMap } from "../../../utils/help";
 import Loader from "../../../components/Loader";
@@ -32,11 +32,6 @@ import { InputOutlined } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import ChatLauncher from "../adminChat/ChatFloatingButton";
 import AdminChatDrawer from "../adminChat/ChatWidget";
-
-
-/* -------------------------------------------------------------------------- */
-/*                               Reusable UI                                  */
-/* -------------------------------------------------------------------------- */
 
 const SectionCard = ({
   icon,
@@ -99,6 +94,7 @@ const DataRow = ({
 
 
 const ConsultationDetails = () => {
+   const { t }= useTranslation();
   const theme = useTheme();
   const { id } = useParams()
   const [openModel, setOpenModel] = useState(false)
@@ -159,10 +155,10 @@ const ConsultationDetails = () => {
 
   return (
     <>
-      <PageTitleWrapper>
-        <PageHeader title={"Consultations Dtails"}
-          onButtonClick={() => { navigate(`/Page/documents/${consultation?.id}`) }}
-          buttonLabel={"Documnets"}
+          <PageTitleWrapper>
+            <PageHeader title={t("Consultation Details")} 
+            onButtonClick={()=>{navigate(`/Page/documents/${consultation?.id}`)}}
+            buttonLabel={"Documents"}
 
         />
       </PageTitleWrapper>
@@ -174,7 +170,7 @@ const ConsultationDetails = () => {
               {/* Consultation */}
               <Grid item xs={12}>
                 <SectionCard
-                  title="Consultation Details"
+                  title={t("Consultation Details")}
                   icon={
                     <DescriptionIcon
                       sx={{ fontSize: 32, mr: 1.5, color: theme.palette.primary.main }}
@@ -192,12 +188,12 @@ const ConsultationDetails = () => {
                 >
                   <Grid container spacing={3}>
                     <Grid item xs={12} md={6}>
-                      <DataRow label="Title" value={consultation?.title} />
+                      <DataRow label={t("Title")} value={consultation?.title} />
                     </Grid>
 
                     <Grid item xs={12} md={6}>
                       <DataRow
-                        label="Type"
+                        label={t("Type")}
                         value={
                           <Chip
                             label={consultation?.consultation_type}
@@ -211,7 +207,7 @@ const ConsultationDetails = () => {
                     <Grid item xs={12} md={6}>
                       <Stack direction="row" alignItems="center" spacing={1}>
                       <DataRow
-                        label="Status"
+                        label={t("Status")}
                         value={
                           <Chip
                             label={consultation?.status}
@@ -237,28 +233,28 @@ const ConsultationDetails = () => {
 
                     <Grid item xs={12} md={6}>
                       <DataRow
-                        label="Scheduled"
+                        label={t("Scheduled")}
                         value={formatDate(consultation?.scheduled_time)}
                       />
                     </Grid>
 
                     <Grid item xs={12}>
                       <DataRow
-                        label="Description"
+                        label={t("Description")}
                         value={consultation?.description}
                       />
                     </Grid>
 
                     <Grid item xs={12} sm={6}>
                       <DataRow
-                        label="Created"
+                        label={t("Created")}
                         value={formatDate(consultation?.created_at)}
                       />
                     </Grid>
 
                     <Grid item xs={12} sm={6}>
                       <DataRow
-                        label="Updated"
+                        label={t("Updated")}
                         value={formatDate(consultation?.updated_at)}
                       />
                     </Grid>
@@ -269,7 +265,7 @@ const ConsultationDetails = () => {
               {/* Specialization */}
               <Grid item xs={12}>
                 <SectionCard
-                  title="Specialization"
+                 title={t("Specialization")}
                   icon={
                     <LocalLibraryIcon
                       sx={{ fontSize: 32, mr: 1.5, color: theme.palette.primary.main }}
@@ -286,21 +282,21 @@ const ConsultationDetails = () => {
                   }
                 >
                   <DataRow
-                    label="Name"
+                    label={t("Name")}
                     value={specialization?.name_en}
                   />
 
                   <DataRow
-                    label="Description"
+                    label={t("Description")}
                     value={specialization?.description_en}
                   />
                   <DataRow
-                    label="Name"
+                    label={t("Name")}
                     value={specialization?.name_ar}
                   />
 
                   <DataRow
-                    label="Description"
+                    label={t("Description")}
                     value={specialization?.description_ar}
                   />
                 </SectionCard>
@@ -318,7 +314,7 @@ const ConsultationDetails = () => {
               {/* Lawyer */}
               <Grid item xs={12}>
                 <SectionCard
-                  title="Lawyer Information"
+                 title={t("LawyerInformation")}
                   icon={
                     <GavelIcon
                       sx={{ fontSize: 32, mr: 1.5, color: theme.palette.primary.main }}
@@ -338,22 +334,22 @@ const ConsultationDetails = () => {
                     <PageTypography sx={{
                       textAlign: "center"
                     }}>
-                      No Lawyer Information
+                      {t("NoLawyerInformation")}
                     </PageTypography>
                   ) : (
                     <>
                       <DataRow
-                        label="Name"
+                        label={t("Name")}
                         value={`${lawyer?.account?.first_name} ${lawyer?.account?.last_name}`}
                       />
-                      <DataRow label="License" value={lawyer?.license_number} />
+                      <DataRow label={t("License")} value={lawyer?.license_number} />
                       <DataRow
-                        label="Experience"
+                        label={t("Experience")}
                         value={`${lawyer?.experience_years} years`}
                       />
 
                       <DataRow
-                        label="Rating"
+                        label={t("Rating")}
                         value={
                           <Box display="flex" alignItems="center">
                             <StarIcon sx={{ fontSize: 16, color: "#ffb400", mr: 0.5 }} />
@@ -364,7 +360,7 @@ const ConsultationDetails = () => {
 
                       <Box mt={3} pt={3} borderTop={`1px solid ${theme.palette.divider}`}>
                         <Typography fontWeight={600} mb={1}>
-                          Bio
+                         {t("Bio")}
                         </Typography>
                         <Typography color="text.secondary">
                           {lawyer?.bio || "-"}
@@ -378,7 +374,7 @@ const ConsultationDetails = () => {
               {/* Client */}
               <Grid item xs={12}>
                 <SectionCard
-                  title="Client Information"
+                  title={t("ClientInformation")}
                   icon={
                     <PersonIcon
                       sx={{ fontSize: 32, mr: 1.5, color: theme.palette.primary.main }}
@@ -386,13 +382,13 @@ const ConsultationDetails = () => {
                   }
                 >
                   <DataRow
-                    label="Name"
+                    label={t("Name")}
                     value={`${client?.first_name} ${client?.last_name}`}
                   />
-                  <DataRow label="Client ID" value={`#${client?.id}`} />
+                  <DataRow label={t("Client ID")} value={`#${client?.id}`} />
                   <DataRow
-                    label="Gender"
-                    value={client?.gender === "M" ? "Male" : "Female"}
+                    label={t("Gender")}
+                    value={client?.gender === "M" ? t("Male") : t("Female")}
                   />
                 </SectionCard>
               </Grid>

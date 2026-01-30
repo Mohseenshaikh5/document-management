@@ -7,13 +7,15 @@ import {
   Typography,
   Avatar,
   alpha,
-  styled
+  styled  
 } from '@mui/material';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
 import PeopleTwoToneIcon from '@mui/icons-material/PeopleTwoTone';
 import GavelTwoToneIcon from '@mui/icons-material/GavelTwoTone';
 import WorkTwoToneIcon from '@mui/icons-material/WorkTwoTone';
 import AssignmentIndTwoToneIcon from '@mui/icons-material/AssignmentIndTwoTone';
+import { useTranslation } from "react-i18next";
+
 
 // Keeping your original styled components
 const AvatarWrapper = styled(Avatar)(
@@ -43,24 +45,25 @@ const AvatarWrapper = styled(Avatar)(
 
 
 function LegalStats( {data}:any) {
+  const { t } = useTranslation();
   const stats = [
     {
       title: 'Lawyers',
       value: data?.total_lawyers,
       icon: <GavelTwoToneIcon color="warning" />,
-      label: 'Professionals'
+      label: t('Professionals')
     },
     {
       title: 'Cases',
       value: data?.total_cases,
       icon: <WorkTwoToneIcon color="success" />,
-      label: 'Legal Matters'
+      label: t('Legal Matters')
     },
     {
       title: 'Consultations',
       value: data?.total_consultations,
       icon: <AssignmentIndTwoToneIcon color="info" />,
-      label: 'Appointments'
+      label: t('Appointments')
     }
   ];
 

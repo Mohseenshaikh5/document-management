@@ -15,6 +15,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AppChip from "src/components/pageStatusLable/AppChip";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 interface BannerCardProps {
   image: string;
@@ -39,6 +40,7 @@ const BannerCard = ({
 }: BannerCardProps) => {
   const [loaded, setLoaded] = useState(false);
   const navigate = useNavigate();
+  const { t } = useTranslation();
   return (
     <Card
       sx={{
