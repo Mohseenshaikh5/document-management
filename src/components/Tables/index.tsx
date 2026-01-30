@@ -26,6 +26,7 @@ interface ReusableTableProps {
   page: number;
   limit: number;
   total: number;
+  isShow?: boolean;
 
   onPageChange: (event: unknown, newPage: number) => void;
   onLimitChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
@@ -50,7 +51,8 @@ const Tables: React.FC<ReusableTableProps> = ({
   selected = [],
   onSelectAll,
   onSelectOne,
-  actions
+  actions,
+  isShow = true
 }) => {
   const allSelected = selectable && data.length > 0 && selected?.length === data.length;
   const someSelected = selectable && selected?.length > 0 && selected.length < data.length;
@@ -112,7 +114,7 @@ const Tables: React.FC<ReusableTableProps> = ({
 
         </Table>
       </TableContainer>
-{data?.length === 0 ? (""):(
+{ isShow === false ? (""):(
       <Box p={2}>
         <TablePagination
           component="div"

@@ -15,73 +15,32 @@ import {
   IconButton,
   Container,
   Tabs,
-  Tab
+  Tab,
+  Rating
 } from '@mui/material';
 import PageTitleWrapper from 'src/components/PageTitleWrapper';
 import PageHeader from 'src/components/pageHeader';
+import {
+    Star as StarIcon,
+} from '@mui/icons-material';
 import PageTypography from 'src/components/PageTypography/PageTypography';
 import { useState } from 'react';
 import { useLawyersDeshBoardQuery } from 'src/reduxServer/services/lawyer';
 import { useParams } from 'react-router-dom';
-import { consultationStatusColorMap, formatDMY, getStatusColor } from 'src/utils/help';
+import { consultationStatusColorMap, formatDMY, getCaseStatusColor, getStatusColor } from 'src/utils/help';
 import { statusColorMap } from 'src/utils/help';
+import Loader from 'src/components/Loader';
+import NoDataFound from 'src/components/NoDataFound';
+import ChartGraph from 'src/components/ChartGraph';
 import { useTranslation } from 'react-i18next';
-import Loader from "src/components/Loader";
-import NoDataFound from "src/components/NoDataFound";
-import StarIcon from "@mui/icons-material/Star";
-
-
-const categories = [
-  'Corporate Law',
-  'Litigation',
-  'Intellectual',
-  'Family Law'
-];
-
-export const consultationRows = [
-  {
-    id: "CONS-101",
-    title: "Consumer Rights Violation",
-    type: "Consumer Protection",
-    status: "Scheduled",
-    date: "2024-12-15",
-  },
-  {
-    id: "CONS-102",
-    title: "Property Dispute Consultation",
-    type: "Property Law",
-    status: "Completed",
-    date: "2024-12-10",
-  },
-  {
-    id: "CONS-103",
-    title: "Employment Contract Review",
-    type: "Labor Law",
-    status: "In Progress",
-    date: "2024-12-08",
-  },
-  {
-    id: "CONS-104",
-    title: "Divorce Legal Advice",
-    type: "Family Law",
-    status: "Cancelled",
-    date: "2024-12-05",
-  },
-  {
-    id: "CONS-105",
-    title: "Company Registration Guidance",
-    type: "Corporate Law",
-    status: "Completed",
-    date: "2024-11-30",
-  },
-];
 
 const LawyerPageDeshboard = () => {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState(0);
   const { id } = useParams();
-  const { data } = useLawyersDeshBoardQuery({
+  const { data,isLoading } = useLawyersDeshBoardQuery({
     lawyer_id: id,
+
 
   });
 
@@ -152,8 +111,19 @@ const LawyerPageDeshboard = () => {
     },
   ];
 
+const chartData = activeTab === 0 ? caseStatCards : consoltationStatCards
+
   console.log("case Data>>>>", caseData);
   console.log("lawyer Deshboard Data>>>>", data);
+
+  if(isLoading){
+    return <>
+    <Loader/>
+    </>;
+  }
+
+
+
 
   return (
     <>
@@ -186,17 +156,39 @@ const LawyerPageDeshboard = () => {
               </PageTypography>
 
               <PageTypography color="text.secondary" fontSize={13}>
-                <b>{t("Rating")}:</b> {lawyerData?.rating ?? "N/A"}
+                
               </PageTypography>
+                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+                                          <PageTypography color="text.secondary" fontSize={13}>
+                                        <b>Rating:</b>      {lawyerData?.rating}
+                                          </PageTypography>
+                                          <Rating
+                                              value={lawyerData?.rating}
+                                              precision={0.5}
+                                              readOnly
+                                              max={5}
+                                              emptyIcon={<StarIcon style={{ opacity: 0.55 }} fontSize="inherit" />}
+                                          />
+                                      </Box>
             </Box>
           </Stack>
         </Card>
 
+{
 
+  casesList.length === 0 &&
+  consultationsList.length === 0
+? (
+  <NoDataFound />
+) : (
+  <>
 
         <PageTypography fontWeight={700} mb={2}>
-          {t("Performance Analytics")}
+         {activeTab === 0 ? t("Case Performance Analytics") : t("Consultation Performance Analytics")}
         </PageTypography>
+
+
+
 
         <Grid container spacing={2}>
           {(activeTab === 0 ? caseStatCards : consoltationStatCards).map((item, i) => (
@@ -206,7 +198,7 @@ const LawyerPageDeshboard = () => {
                   p: 2,
                   textAlign: 'center',
                   borderRadius: 1,
-                  background: 'whitesmoke',
+                  // background: 'whitesmoke',
                   color: item.color
                 }}
               >
@@ -218,46 +210,14 @@ const LawyerPageDeshboard = () => {
             </Grid>
           ))}
         </Grid>
+        <Box mt={4}>
+<ChartGraph
+  title=""
+  totalLabel={activeTab === 0 ? t("Total Cases") : t("Total Consultations")}
+  items={chartData || []}
+/>
+</Box>
 
-
-
-
-
-        {/* <Card sx={{ p: 3, borderRadius: 1 ,mb:5}}>
-        <Stack direction="row" justifyContent="space-between" mb={2}>
-          <PageTypography fontWeight={700}>Case History</PageTypography>
-          <Chip label="Case History" color="primary" />
-        </Stack>
-
-        <Divider />
-
-        <TableContainer>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>Case ID</TableCell>
-                <TableCell>Title</TableCell>
-                <TableCell>Court</TableCell>
-                <TableCell>Status</TableCell>
-                <TableCell>Last Filing Date</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {rows.map((row, i) => (
-                <TableRow key={i}>
-                  <TableCell>{row.id}</TableCell>
-                  <TableCell>{row.title}</TableCell>
-                  <TableCell>{row.court}</TableCell>
-                  <TableCell>
-                    <Chip label={row.status} color="success" size="small" />
-                  </TableCell>
-                  <TableCell>{row.date}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      </Card> */}
         <Card sx={{ p: 3, borderRadius: 1, mb: 5, marginTop: 3 }}>
           <Stack
             direction="row"
@@ -301,11 +261,16 @@ const LawyerPageDeshboard = () => {
                       <TableCell>{row.title}</TableCell>
                       <TableCell>{row.court_name}</TableCell>
                       <TableCell>
-                        <Chip
-                          label={row.status}
-                          color={statusColorMap[row.status] || "default"}
+                        {/* <Chip
+                          label={row.status} */}
+                          {/* color={statusColorMap[row.status] || "default"}
                           size="small"
-                        />            </TableCell>
+                        />             */}
+                        <span style={{ color: getCaseStatusColor(row.status) }}>
+                          {row.status}
+                        </span>
+                        {/* {getCaseStatusColor(row.status)} */}
+                        </TableCell>
                       <TableCell>{formatDMY(row.created_at)}</TableCell>
                     </TableRow>
                   ))}
@@ -351,6 +316,9 @@ const LawyerPageDeshboard = () => {
             </TableContainer>
           )}
         </Card>
+        </>
+        )}
+
 
       </Container>
     </>

@@ -80,12 +80,13 @@ export const lawyerApi = createApi({
             providesTags: ["Lawyer"],
         }),
 
-           LawyersDeshBoard: builder.query< any,{ lawyer_id?: string;  }>({
-            query: ({ lawyer_id = "", }) => ({
+           LawyersDeshBoard: builder.query< any,{ lawyer_id?: string; limit?: number }>({
+            query: ({ lawyer_id = "", limit = 10 }) => ({
                 url: apiUrl.dashboardApi,
                 params: {
                 
                     lawyer_id,
+                    limit,
                 },
             }),
             providesTags: ["Lawyer"],

@@ -44,7 +44,8 @@ export interface ConsultationsApiItem {
 }
 
 export interface ConsultationsResponse {
-    success: boolean;   
+    count: number;
+    success: boolean;
     results: any;
     consultations: ConsultationsApiItem[];
 }
@@ -93,6 +94,8 @@ export const ConsultationsApiFetching = createApi({
                 specialization_id?: number | string;
                 status?: string;
                 consultation_type?: string;
+                page: number;
+                limit: number;
             }
         >({
             query: (params) => ({
@@ -118,9 +121,9 @@ export const ConsultationsApiFetching = createApi({
                 method: "PUT",
                 body: data,
             }),
-              invalidatesTags: (result, error, { id }) => [
-    { type: "consultations", id },
-  ],
+            invalidatesTags: (result, error, { id }) => [
+                { type: "consultations", id },
+            ],
         }),
         deleteConsultations: builder.mutation<{ success: boolean; message: string }, string>({
             query: (id) => ({
@@ -129,15 +132,15 @@ export const ConsultationsApiFetching = createApi({
             }),
             invalidatesTags: ["consultations"],
         }),
-       getDetailsConsultations: builder.query<
-  ConsultationDetailsResponse,
-  string | number
->({
-  query: (id) => `${apiUrl.consultations}${id}/`,
-  providesTags: (result, error, id) => [
-    { type: "consultations", id },
-  ],
-}),
+        getDetailsConsultations: builder.query<
+            ConsultationDetailsResponse,
+            string | number
+        >({
+            query: (id) => `${apiUrl.consultations}${id}/`,
+            providesTags: (result, error, id) => [
+                { type: "consultations", id },
+            ],
+        }),
 
     }),
 });

@@ -44,6 +44,18 @@ export const getStatusColor = (status: string ): string => {
   return colors[status.toLowerCase()] || "#6b7280"; // default gray
 };
 
+export const getCaseStatusColor = (status: string ): string => {
+  const colors: Record<string, string> = {
+    ongoing: "#f59e0b",   // yellow
+    closed: "#16a34a", // green
+    rejected: "#dc2626",  // red
+    draft: "#3b82f6",
+    approved: "#f4e006ff", // blue
+  };
+
+  return colors[status.toLowerCase()] || "#6b7280"; // default gray
+};
+
 export const getAvatar = (
   pic?: string,
   gender?: string
@@ -81,4 +93,29 @@ export const consultationStatusColorMap: Record<string, string> = {
   cancelled: "#ef4444",     // light red
   "in progress": "#3b82f6", // blue
   approved: "#f4e006ff",    // yellow
+};
+
+ export const getConsultationStatusColor = (status?: string) => {
+  switch (status?.toLowerCase()) {
+    case "pending":
+      return "#f59e0b"; // yellow
+
+    case "completed":
+      return "#16a34a"; // green
+
+    case "rejected":
+      return "#dc2626"; // red
+
+    case "cancelled":
+      return "#ef4444"; // light red
+
+    case "in progress":
+      return "#3b82f6"; // blue
+
+    case "approved":
+      return "#f4e006ff"; // yellow
+
+    default:
+      return "#9e9e9e"; // gray fallback
+  }
 };

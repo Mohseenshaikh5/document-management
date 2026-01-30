@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { Container, Grid } from '@mui/material';
+import { Box, Container, Grid } from '@mui/material';
 import { useEffect } from 'react';
 
 import PageTitleWrapper from 'src/components/PageTitleWrapper';
@@ -26,7 +26,11 @@ const CaseDocuments = () => {
   const documents = caseDetails?.documents || [];
 
   if (isLoading) return <Loader />;
-  if (isError || !caseDetails) return <NoDataFound />;
+  if (isError || documents.length === 0) return (
+  <Box sx={{ mt: 30 }}>
+  <NoDataFound />
+  </Box>
+  );
 
   return (
     <>

@@ -1,184 +1,222 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Card,
   CardHeader,
-  ListItemText,
-  List,
-  ListItem,
   Divider,
-  Switch,
-  ListItemAvatar,
-  Avatar,
-  styled,
-  Typography,
-  Box
+  Box,
+  Stack,
+  Tabs,
+  Tab
 } from '@mui/material';
-import GavelTwoToneIcon from '@mui/icons-material/GavelTwoTone';
-import TimerTwoToneIcon from '@mui/icons-material/TimerTwoTone';
-import VerifiedUserTwoToneIcon from '@mui/icons-material/VerifiedUserTwoTone';
-import Text from 'src/components/Text'; // Assuming this is your custom text component
-import { useTranslation} from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
+import { useLawyersDeshBoardQuery } from 'src/reduxServer/services/lawyer';
+import Tables from 'src/components/Tables';
+import Loader from 'src/components/Loader';
+import NoDataFound from 'src/components/NoDataFound';
 
-const AvatarWrapperError = styled(Avatar)(
-  ({ theme }) => `
-      background-color: ${theme.colors.error.lighter};
-      color:  ${theme.colors.error.main};
-`
-);
+import {
+  formatDMY,
+  getAvatar,
+  getCaseStatusColor,
+  getStatusColor
+} from 'src/utils/help';
 
-const AvatarWrapperSuccess = styled(Avatar)(
-  ({ theme }) => `
-      background-color: ${theme.colors.success.lighter};
-      color:  ${theme.colors.success.main};
-`
-);
+/* -------------------- Helpers -------------------- */
 
-const AvatarWrapperWarning = styled(Avatar)(
-  ({ theme }) => `
-      background-color: ${theme.colors.warning.lighter};
-      color:  ${theme.colors.warning.main};
-`
-);
+const mapCase = (item: any) => ({
+  id: item.id,
+  title: item.title,
+  description: item.description
+    ? `${item.description.slice(0, 50)}...`
+    : '-',
+  status: item.status,
+  status_color: getCaseStatusColor(item.status),
+  court_name: item.court_name,
+  created_at: item.created_at
+});
+
+const mapConsultation = (item: any) => ({
+  id: item.id,
+  pic: item.client.pic,
+  gender: item.client.gender,
+  full_name: `${item.client.first_name} ${item.client.last_name}`,
+  title: item.title,
+  consultation_type: item.consultation_type,
+  status: item.status,
+  status_color: getStatusColor(item.status),
+  scheduled_time: formatDMY(item.created_at)
+});
+
+/* -------------------- Component -------------------- */
 
 function CaseApprovals() {
-  // Managing which cases are "Active" via switch state
-  const [activeCases, setActiveCases] = useState(['case_01', 'lawyer_01']);
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
-  const handleToggle = (value: string) => () => {
-    const currentIndex = activeCases.indexOf(value);
-    const newActive = [...activeCases];
+  const [activeTab, setActiveTab] = useState(0);
+  const [unassignedTab, setUnassignedTab] = useState(0);
 
-    if (currentIndex === -1) {
-      newActive.push(value);
-    } else {
-      newActive.splice(currentIndex, 1);
+  const { data, isLoading } = useLawyersDeshBoardQuery({});
+
+  /* -------------------- Data -------------------- */
+
+  const casesData = useMemo(
+    () => (data?.recent?.cases ?? []).map(mapCase),
+    [data]
+  );
+
+  const consultations = useMemo(
+    () => (data?.recent?.consultations ?? []).map(mapConsultation),
+    [data]
+  );
+
+  const unassignedCases = useMemo(
+    () => (data?.counts?.unassigned?.cases?.list ?? []).map(mapCase),
+    [data]
+  );
+
+  const unassignedConsultations = useMemo(
+    () =>
+      (data?.counts?.unassigned?.consultations?.list ?? []).map(
+        mapConsultation
+      ),
+    [data]
+  );
+
+  /* -------------------- Columns -------------------- */
+
+  const caseColumns = [
+    {
+      key: 'title',
+      label: t('Case Title'),
+      render: (row: any) => (
+        <span
+          style={{ color: '#1976d2', cursor: 'pointer' }}
+          onClick={unassignedTab === 0 ? () => navigate(`/Page/cases-details/${row.id}`) : undefined}
+
+        >
+          {row.title}
+        </span>
+      )
+    },
+    { key: 'description', label: t('Description') },
+    { key: 'court_name', label: t('Court Name') },
+    {
+      key: 'status',
+      label: t('Status'),
+      render: (row: any) => (
+        <span style={{ color: row.status_color }}>{row.status}</span>
+      )
     }
+  ];
 
-    setActiveCases(newActive);
-  };
+  const consultationColumns = [
+    {
+      key: 'pic',
+      label: t('User'),
+      render: (row: any) => (
+        <img
+          src={getAvatar(row.pic, row.gender)}
+          alt="avatar"
+          width={40}
+          height={40}
+          style={{ borderRadius: '50%', objectFit: 'cover' }}
+        />
+      )
+    },
+    {
+      key: 'full_name',
+      label: t('Name'),
+      render: (row: any) => (
+        <span
+          style={{ color: '#1976d2', cursor: 'pointer' }}
+           onClick={unassignedTab === 1 ? () => navigate(`/Page/consultations-Details/${row.id}`) : undefined}
+          
+        >
+          {row.full_name}
+        </span>
+      )
+    },
+    { key: 'title', label: t('ConsultationTitle') },
+    {
+      key: 'status',
+      label: t('Status'),
+      render: (row: any) => (
+        <span style={{ color: row.status_color }}>{row.status}</span>
+      )
+    },
+    { key: 'scheduled_time', label: t('ScheduledTime') }
+  ];
+
 
   return (
-    <Card>
-      <CardHeader 
-        title={t("Active Cases & Pending Approvals")}
-        subheader={t("Manage lawyer verifications and case statuses")}
-      />
-      <Divider />
-      <List disablePadding>
-        
-        {/* Pending Lawyer Approval */}
-        <ListItem sx={{ py: 2 }}>
-          <ListItemAvatar>
-            <AvatarWrapperWarning>
-              <VerifiedUserTwoToneIcon />
-            </AvatarWrapperWarning>
-          </ListItemAvatar>
-          <ListItemText
-            primary={<Text color="black">Lawyer: Jane Doe</Text>}
-            primaryTypographyProps={{
-              variant: 'body1',
-              fontWeight: 'bold',
-              gutterBottom: true,
-              noWrap: true
-            }}
-            secondary={<Text color="warning">Pending Verification</Text>}
-            secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
+    <>
+      {/* Recent */}
+      <Card>
+        <Stack direction="row" justifyContent="space-between" p={2}>
+          <CardHeader
+            title={activeTab === 0 ? t('Recent Cases') : t('Recent Consultations')}
           />
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <Typography variant="caption" sx={{ mr: 1, color: 'text.secondary' }}>
-              Approve
-            </Typography>
-            <Switch
-              edge="end"
-              color="primary"
-              onChange={handleToggle('lawyer_01')}
-              checked={activeCases.indexOf('lawyer_01') !== -1}
-            />
+          <Tabs value={activeTab} onChange={(_, v) => setActiveTab(v)}>
+            <Tab label={t("Cases")} />
+            <Tab label={t("Consultations")} />
+          </Tabs>
+        </Stack>
+        <Divider />
+
+        {(casesData.length === 0 && consultations.length === 0) ? (
+          <Box p={5} display="flex" justifyContent="center">
+            <NoDataFound />
           </Box>
-        </ListItem>
+        ) : (
+          <Tables
+            columns={activeTab === 0 ? caseColumns : consultationColumns}
+            data={activeTab === 0 ? casesData : consultations}
+            isShow={false}
+            page={0} limit={0} total={0} onPageChange={() => { }}
+            onLimitChange={() => { }}
+          />
+        )}
+      </Card>
+
+      {/* Unassigned */}
+      <Card sx={{ mt: 4 }}>
+        <Stack direction="row" justifyContent="space-between" p={2}>
+          <CardHeader
+            title={
+              unassignedTab === 0
+                ? t('unassigned_cases')
+          : t('unassigned_consultations')
+            }
+          />
+          <Tabs
+            value={unassignedTab}
+            onChange={() => setUnassignedTab(1)}
+          >
+            <Tab label={t('cases')} />
+      <Tab label={t('consultations')} />
+          </Tabs>
+        </Stack>
         <Divider />
 
-        {/* High Priority Active Case */}
-        <ListItem sx={{ py: 2 }}>
-          <ListItemAvatar>
-            <AvatarWrapperSuccess>
-              <GavelTwoToneIcon />
-            </AvatarWrapperSuccess>
-          </ListItemAvatar>
-          <ListItemText
-            primary={<Text color="black">Case #4402 - Corporate Dispute</Text>}
-            primaryTypographyProps={{
-              variant: 'body1',
-              fontWeight: 'bold',
-              gutterBottom: true,
-              noWrap: true
-            }}
-            secondary={<Text color="success">Active / Ongoing</Text>}
-            secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
-          />
-          <Switch
-            edge="end"
-            color="primary"
-            onChange={handleToggle('case_01')}
-            checked={activeCases.indexOf('case_01') !== -1}
-          />
-        </ListItem>
-        <Divider />
-               <ListItem sx={{ py: 2 }}>
-          <ListItemAvatar>
-            <AvatarWrapperSuccess>
-              <GavelTwoToneIcon />
-            </AvatarWrapperSuccess>
-          </ListItemAvatar>
-          <ListItemText
-            primary={<Text color="black">Case #4402 - Corporate Dispute</Text>}
-            primaryTypographyProps={{
-              variant: 'body1',
-              fontWeight: 'bold',
-              gutterBottom: true,
-              noWrap: true
-            }}
-            secondary={<Text color="success">Active / Ongoing</Text>}
-            secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
-          />
-          <Switch
-            edge="end"
-            color="primary"
-            onChange={handleToggle('case_01')}
-            checked={activeCases.indexOf('case_01') !== -1}
-          />
-        </ListItem>
-        <Divider />
-
-        {/* New Case Request */}
-        <ListItem sx={{ py: 2 }}>
-          <ListItemAvatar>
-            <AvatarWrapperError>
-              <TimerTwoToneIcon />
-            </AvatarWrapperError>
-          </ListItemAvatar>
-          <ListItemText
-            primary={<Text color="black">Case #4405 - Divorce Filing</Text>}
-            primaryTypographyProps={{
-              variant: 'body1',
-              fontWeight: 'bold',
-              gutterBottom: true,
-              noWrap: true
-            }}
-            secondary={<Text color="error">Awaiting Assignment</Text>}
-            secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
-          />
-          <Switch
-            edge="end"
-            color="primary"
-            onChange={handleToggle('case_02')}
-            checked={activeCases.indexOf('case_02') !== -1}
-          />
-        </ListItem>
-      </List>
-    </Card>
+        {(unassignedCases.length === 0 &&
+          unassignedConsultations.length === 0) ? (
+          <Box p={5} display="flex" justifyContent="center">
+            <NoDataFound />
+          </Box>
+        ) : (
+          <Tables
+            columns={unassignedTab === 0 ? caseColumns : consultationColumns}
+            data={unassignedTab === 0
+              ? unassignedCases
+              : unassignedConsultations}
+            isShow={false} page={0} limit={0} total={0} onPageChange={() => { }}
+            onLimitChange={() => { }} />
+        )}
+      </Card>
+    </>
   );
 }
 

@@ -133,6 +133,7 @@ import CommonDialog from "src/utils/commenModel";
 import { PageIcons } from "src/assets/icons";
 import Paginations from "src/components/Pagination/Pagination";
 import addBanner from "../../../assets/img/advertismnet1.png"
+import NoDataFound from "src/components/NoDataFound";
 import { useTranslation } from "react-i18next";
 
 const ITEMS_PER_PAGE = 10;
@@ -183,6 +184,10 @@ const BannerPage = () => {
   };
 
   if (isLoading) return <Loader />;
+
+  if(banners.length===0){
+return <NoDataFound/>
+  }
 
   return (
     <>

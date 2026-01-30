@@ -8,6 +8,7 @@ import {
   Box,
   Chip,
   useTheme,
+  Stack,
 } from "@mui/material";
 import PersonIcon from "@mui/icons-material/Person";
 import GavelIcon from "@mui/icons-material/Gavel";
@@ -19,7 +20,7 @@ import StarIcon from "@mui/icons-material/Star";
 import { useParams } from "react-router-dom";
 import { Translation, useTranslation } from "react-i18next";
 import { useGetDetailsConsultationsQuery } from "../../../reduxServer/services/consultations";
-import { formatDate } from "../../../utils/help";
+import { getConsultationStatusColor, formatDate, statusColorMap } from "../../../utils/help";
 import Loader from "../../../components/Loader";
 import NoDataFound from "../../../components/NoDataFound";
 import PageTypography from "src/components/PageTypography/PageTypography";
@@ -102,12 +103,12 @@ const ConsultationDetails = () => {
   // const [getDetails, { data, isLoading }] = useGetDetailsConsultationsMutation();
   const { data, isLoading, refetch, } = useGetDetailsConsultationsQuery(id!, { skip: !id, });
   const navigate = useNavigate()
-    const [openChat, setOpenChat] = useState(false);
-      const [userDrawerOpen, setUserDrawerOpen] = useState(false);
+  const [openChat, setOpenChat] = useState(false);
+  const [userDrawerOpen, setUserDrawerOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<any>(null);
+  const [updateStatus, setUpdateStatus] = useState(false);
 
-  const onhandleClose = () =>{
+  const onhandleClose = () => {
     setUserDrawerOpen(false)
   }
   // useEffect(() => {
@@ -133,7 +134,13 @@ const ConsultationDetails = () => {
     setOpenModel(false)
     setIsLawyer(false)
     setIsSpecialization(false)
+    setUpdateStatus(false)
 
+  }
+
+  const handleOpenStatus = () => {
+    setOpenModel(true)
+    setUpdateStatus(true)
   }
 
   // 🔹 LOADING
@@ -153,8 +160,8 @@ const ConsultationDetails = () => {
             onButtonClick={()=>{navigate(`/Page/documents/${consultation?.id}`)}}
             buttonLabel={t("Documents")}
 
-            />
-    </PageTitleWrapper>
+        />
+      </PageTitleWrapper>
       <Container maxWidth="xl" sx={{ mt: 6 }}>
         <Grid container spacing={4}>
           
@@ -198,12 +205,30 @@ const ConsultationDetails = () => {
                     </Grid>
 
                     <Grid item xs={12} md={6}>
+                      <Stack direction="row" alignItems="center" spacing={1}>
                       <DataRow
                         label={t("Status")}
                         value={
-                          <Chip label={consultation?.status} size="small" />
+                          <Chip
+                            label={consultation?.status}
+                            size="small"
+                            sx={{
+                              bgcolor: getConsultationStatusColor(consultation?.status),
+                              color: "#fff",
+                              fontWeight: 500,
+                              textTransform: "capitalize",
+                            }}
+                          />
                         }
                       />
+                        <IconButton
+                      size="small"
+                      color="primary"
+                      onClick={handleOpenStatus}
+                    >
+                      <EditIcon />
+                    </IconButton>
+                    </Stack>
                     </Grid>
 
                     <Grid item xs={12} md={6}>
@@ -375,16 +400,17 @@ const ConsultationDetails = () => {
         data={consultation}
         isLawyer={isLawyer}
         isSpecialization={isSpecialization}
+        isStatus={updateStatus}
       />
 
-        {
-      !userDrawerOpen && <ChatLauncher onClick={() => setUserDrawerOpen(true)} />
-    }
-   
+      {
+        !userDrawerOpen && <ChatLauncher onClick={() => setUserDrawerOpen(true)} />
+      }
 
- 
 
-        <AdminChatDrawer
+
+
+      <AdminChatDrawer
         open={userDrawerOpen}
         onClose={onhandleClose}
         consultationId={Number(consultation?.id)}

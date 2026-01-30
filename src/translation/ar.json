@@ -110,7 +110,7 @@
     "Add_case": "إضافة قضية",
       "Types": "النوع",
         "Search Cases": "بحث عن القضايا",
-        "Cases": "القضايا",
+  "Cases": "القضايا",
   "Add Case": "إضافة قضية",
   "years": "سنة",
   "Lawyer Dashboard": "لوحة تحكم المحامي",
@@ -236,12 +236,46 @@
       "Documents List": "قائمة المستندات",
        "Lawyers": "المحامون",
        "Banners": "البنرات",
-        "Notifications": "الإشعارات"
+        "Notifications": "الإشعارات",
+  "notifications_list": "قائمة الإشعارات",
+  "add_notifications": "إضافة إشعار",
+  "title_en": "العنوان (إنجليزي)",
+  "title_ar": "العنوان (عربي)",
+  "description_en": "الوصف (إنجليزي)",
+  "Description (AR)": "الوصف (عربي)",
+  "date": "التاريخ",
+  "action": "الإجراء",
+  "delete": "حذف",
+  "Want to delete this notification?": "هل تريد حذف هذا الإشعار؟",
 
-
+  "active_case_load": "الحالات النشطة",
+  "total_cases": "إجمالي القضايا",
+  "Active Consultation Load": "الاستشارات النشطة",
+  "total_consultations": "إجمالي الاستشارات",
+  
+  "case_title": "عنوان القضية",
+  "description": "الوصف",
+  "court_name": "اسم المحكمة",
+  "status": "الحالة",
+  "user": "المستخدم",
+  "name": "الاسم",
+  "consultation_title": "عنوان الاستشارة",
+  "scheduled_time": "وقت الجدولة",
+  "Recent Cases": "القضايا الحديثة",
+  "recent_consultations": "الاستشارات الحديثة",
+  "cases": "القضايا",
+  "unassigned_cases": "قضايا غير مُسندة",
+  "unassigned_consultations": "استشارات غير مُسندة",
+  
+  "Case Performance Analytics": "تحليلات أداء القضايا",
+  "Consultation Performance Analytics": "تحليلات أداء الاستشارات",
+  "email": "البريد الإلكتروني",
+  "mobile": "الجوال"
 
 
 }
+
+
 
 
 

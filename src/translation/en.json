@@ -252,11 +252,43 @@
   "Documents List": "Documents List",
   "Lawyers": "Lawyers",
   "Banners": "Banners",
-  "Notifications":"Notifications"
+  "Notifications":"Notifications",
+  "notifications_list": "Notifications List",
+  "add_notifications": "Add Notifications",
+  "title_en": "Title (EN)",
+  "title_ar": "Title (AR)",
+  "description_en": "Description (EN)",
+  "description_ar": "Description (AR)",
+  "date": "Date",
+  "action": "Action",
+  "delete": "Delete",
+  "delete_notification_confirm": "Want to delete this notification?",
 
-
-
+  "active_case_load": "Active Case Load",
+  "total_cases": "Total Cases",
+  "active_consultation_load": "Active Consultation Load",
+  "total_consultations": "Total Consultations",
+  "case_title": "Case Title",
+  "description": "Description",
+  "court_name": "Court Name",
+  "status": "Status",
+  "user": "User",
+  "name": "Name",
+  "consultation_title": "Consultation Title",
+  "scheduled_time": "Scheduled Time",
+  "recent_cases": "Recent Cases",
+  "recent_consultations": "Recent Consultations",
+  "cases": "Cases",
+  "unassigned_cases": "Unassigned Cases",
+  "unassigned_consultations": "Unassigned Consultations",
+   "case_performance_analytics": "Case Performance Analytics",
+  "consultation_performance_analytics": "Consultation Performance Analytics"
+ 
 }
+
+
+
+
 
 
 

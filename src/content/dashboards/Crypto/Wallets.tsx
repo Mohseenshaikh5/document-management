@@ -44,34 +44,24 @@ const AvatarWrapper = styled(Avatar)(
 );
 
 
-function LegalStats() {
-   const { t } = useTranslation();
+function LegalStats( {data}:any) {
+  const { t } = useTranslation();
   const stats = [
     {
-      title: t('Total Users'),
-      value: '2,543',
-      subValue: t('+12% from last month'),
-      icon: <PeopleTwoToneIcon color="primary" />,
-      label: t('Clients')
-    },
-    {
-      title: t('Total Lawyers'),
-      value: '840',
-      subValue: t('45 currently online'),
+      title: t('Lawyers'),
+      value: data?.total_lawyers,
       icon: <GavelTwoToneIcon color="warning" />,
       label: t('Professionals')
     },
     {
-      title: t('Total Cases'),
-      value: '1,240',
-      subValue: t('Lifetime cases'),
+      title: t('Cases'),
+      value: data?.total_cases,
       icon: <WorkTwoToneIcon color="success" />,
       label: t('Legal Matters')
     },
     {
       title: t('Consultations'),
-      value: '156',
-      subValue: t('88 scheduled today'),
+      value: data?.total_consultations,
       icon: <AssignmentIndTwoToneIcon color="info" />,
       label: t('Appointments')
     }
@@ -79,22 +69,6 @@ function LegalStats() {
 
   return (
     <>
-      {/* <Box
-        display="flex"
-        alignItems="center"
-        justifyContent="space-between"
-        sx={{ pb: 3 }}
-      >
-        <Typography variant="h3">Platform Overview</Typography>
-        <Button
-          size="small"
-          variant="outlined"
-          startIcon={<AddTwoToneIcon fontSize="small" />}
-        >
-          Generate Report
-        </Button>
-      </Box> */}
-
       <Grid container spacing={3} mt={1}>
         {stats.map((stat, index) => (
           <Grid key={index} xs={12} sm={6} md={3} item>
@@ -113,29 +87,12 @@ function LegalStats() {
                   <Typography variant="h3" gutterBottom noWrap>
                     {stat.value}
                   </Typography>
-                  <Typography variant="subtitle2" noWrap color="text.secondary">
-                    {stat.subValue}
-                  </Typography>
+          
                 </Box>
               </CardContent>
             </Card>
           </Grid>
         ))}
-
-        {/* Keeping your Action Card for adding new cases/users */}
-        {/* <Grid xs={12} sm={6} md={3} item>
-          <Tooltip arrow title="Click to create a new case file">
-            <CardAddAction>
-              <CardActionArea sx={{ px: 1 }}>
-                <CardContent>
-                  <AvatarAddWrapper>
-                    <AddTwoToneIcon fontSize="large" />
-                  </AvatarAddWrapper>
-                </CardContent>
-              </CardActionArea>
-            </CardAddAction>
-          </Tooltip>
-        </Grid> */}
       </Grid>
     </>
   );

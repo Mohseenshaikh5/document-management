@@ -63,7 +63,7 @@ const AddCases = ({ open, onCancel, UpdateData }: AddCasesProps) => {
     })) ?? [];
 
   const { data: consultationsResponse, isLoading: clientsLoading } =
-  useGetConsultationsListQuery({ search: '' });
+  useGetConsultationsListQuery({ search: '', page: 1, limit: 100 });
 
 
  const clientOptions =
