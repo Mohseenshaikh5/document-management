@@ -193,7 +193,7 @@
   "Are you sure you want to delete": "Are you sure you want to delete",
   "Case deleted successfully": "Case deleted successfully",
   
-  "updateProfile": "Update Profile",
+  "UpdateProfile": "Update Profile",
   "aboutProfile": "About Profile",
   "lawyerProfile": "Lawyer Profile",
   "professionalInfo": "PROFESSIONAL INFO",
@@ -298,7 +298,9 @@
   "Case ID Label": "رقم القضية: {{id}}",
   "Consultation ID Label": "رقم الاستشارة: {{id}}",
   "My Profile": "My Profile",
-  "Sign out": "Sign out"
+  "Sign out": "Sign out",
+  "lawyer_Profile":"Update Lawyer Profile",
+  "lawyer_status_alert":"Change Lawyer Status?"
 
 
  

@@ -100,7 +100,7 @@ const UpdateLawyerDialog = ({
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>{t('Update Lawyer Profile')}</DialogTitle>
+      <DialogTitle>{t('updateLawyerProfile')}</DialogTitle>
 
       <DialogContent dividers>
         <Box component="form" onSubmit={handleSubmit(onSubmit)} mt={1}>

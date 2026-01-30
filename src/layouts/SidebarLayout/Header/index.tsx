@@ -107,7 +107,7 @@ function Header() {
         <IconButton color="primary" onClick={handleThemeToggle}>
           {mode === "light" ? <Brightness4Icon /> : <LightModeIcon />}
         </IconButton>
-        <HeaderButtons />
+        {/* <HeaderButtons /> */}
         <HeaderUserbox />
         <Box
           component="span"

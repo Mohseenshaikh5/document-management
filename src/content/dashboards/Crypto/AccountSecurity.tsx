@@ -193,7 +193,7 @@ function CaseApprovals() {
           />
           <Tabs
             value={unassignedTab}
-            onChange={() => setUnassignedTab(1)}
+            onChange={(_, v) => setUnassignedTab(v)}
           >
             <Tab label={t('cases')} />
       <Tab label={t('consultations')} />

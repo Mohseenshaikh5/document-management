@@ -106,9 +106,9 @@ showToast("success", result.message || "Notification created successfully");
           <Grid item xs={12}>
             <FormInput
                           name="description_ar"
-              label={t("Description (AR)")}
+              label={t("description_ar")}
               control={control}
-              rules={{ required: t("Description (AR) is required") }}
+              rules={{ required: t("description_ar is required") }}
               multiline
               rows={3}
             />

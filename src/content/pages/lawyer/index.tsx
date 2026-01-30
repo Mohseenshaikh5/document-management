@@ -326,10 +326,10 @@ const LawyerPage = () => {
       <CommonDialog
         open={openStatusDialog}
         onClose={() => setOpenStatusDialog(false)}
-        title="Change Lawyer Status?"
+        title={t("lawyer_status_alert")}
         content={statusLawyerRef.current?.full_name}
         onConfirm={confirmStatusChange}
-        confirmText="Confirm"
+        confirmText={t("Confirm")}
       />
     </>
   );
