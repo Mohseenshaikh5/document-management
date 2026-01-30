@@ -9,9 +9,10 @@ import NoDataFound from 'src/components/NoDataFound';
 
 import DocumentsSection from './DocumentsSection';
 import { useGetCaseDetailsMutation } from 'src/reduxServer/services/Cases';
+import { useTranslation } from 'react-i18next';
 const CaseDocuments = () => {
   const { id } = useParams();
-
+  const { t } = useTranslation();
   const [getCaseDetails, { data, isLoading, isError }] =
     useGetCaseDetailsMutation();
 
@@ -30,7 +31,7 @@ const CaseDocuments = () => {
   return (
     <>
       <PageTitleWrapper>
-        <PageHeader title="Case Documents" />
+        <PageHeader title={t("Documents List")} />
       </PageTitleWrapper>
 
       <Container maxWidth="lg" sx={{ mt: 4 }}>

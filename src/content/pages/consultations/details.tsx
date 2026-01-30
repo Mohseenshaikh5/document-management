@@ -151,13 +151,13 @@ const ConsultationDetails = () => {
           <PageTitleWrapper>
             <PageHeader title={t("Consultation Details")} 
             onButtonClick={()=>{navigate(`/Page/documents/${consultation?.id}`)}}
-            buttonLabel={"Documents"}
+            buttonLabel={t("Documents")}
 
             />
     </PageTitleWrapper>
       <Container maxWidth="xl" sx={{ mt: 6 }}>
         <Grid container spacing={4}>
-          {/* ---------------- Consultation & Client ---------------- */}
+          
           <Grid item xs={12} lg={7}>
             <Grid container spacing={4}>
               {/* Consultation */}

@@ -229,7 +229,14 @@
   "addressRequired": "العنوان مطلوب",
   "cityRequired": "المدينة مطلوبة",
   "accountUpdateSuccess": "تم تحديث بيانات الحساب بنجاح",
-  "accountUpdateFailed": "فشل تحديث الحساب"
+  "accountUpdateFailed": "فشل تحديث الحساب",
+    "FAQ": "الأسئلة الشائعة",
+  "Overview": "نظرة عامة",
+    "Dashboards": "لوحات التحكم",
+      "Documents List": "قائمة المستندات",
+       "Lawyers": "المحامون",
+       "Banners": "البنرات",
+        "Notifications": "الإشعارات"
 
 
 

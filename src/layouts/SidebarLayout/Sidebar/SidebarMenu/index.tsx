@@ -14,6 +14,7 @@ import { SidebarContext } from 'src/contexts/SidebarContext';
 
 import DesignServicesTwoToneIcon from '@mui/icons-material/DesignServicesTwoTone';
 import BrightnessLowTwoToneIcon from '@mui/icons-material/BrightnessLowTwoTone';
+import { t } from 'i18next';
 
 
 const MenuWrapper = styled(Box)(
@@ -168,7 +169,7 @@ function SidebarMenu() {
           component="div"
           subheader={
             <ListSubheader component="div" disableSticky>
-              Dashboards
+              {t("Dashboards")}
             </ListSubheader>
           }
         >
@@ -182,7 +183,7 @@ function SidebarMenu() {
                   to="/dashboards/crypto"
                   
                 >
-                  Overview
+                  {t("Overview")}
                 </Button>
               </ListItem>
             </List>
@@ -194,7 +195,7 @@ function SidebarMenu() {
                   onClick={closeSidebar}
                   to="/Page/faq"
                 >
-                  FAQ
+                  {t("FAQ")}
                 </Button>
               </ListItem>
             </List>
@@ -206,7 +207,7 @@ function SidebarMenu() {
                   onClick={closeSidebar}
                   to="/Page/specializations"
                 >
-                  Specializations
+                  {t("Specializations")}
                 </Button>
               </ListItem>
             </List>
@@ -218,7 +219,7 @@ function SidebarMenu() {
                   onClick={closeSidebar}
                   to="/Page/consultations"
                 >
-                  Consultations
+                  {t("Consultations")}
                 </Button>
               </ListItem>
               <ListItem component="div">
@@ -228,7 +229,7 @@ function SidebarMenu() {
                   onClick={closeSidebar}
                   to="/Page/cases"
                   >
-                    Cases
+                    {t("Cases")}
                     </Button>
                   </ListItem>
                 <ListItem component="div">
@@ -238,7 +239,7 @@ function SidebarMenu() {
                   onClick={closeSidebar}
                   to="/Page/lawyer"
                 >
-                  Lawyers
+                  {t("Lawyers")}
                 </Button>
               </ListItem>
                     <ListItem component="div">
@@ -248,7 +249,7 @@ function SidebarMenu() {
                   onClick={closeSidebar}
                   to="/Page/banners"
                 >
-                  Banners
+                  {t("Banners")}
                 </Button>
               </ListItem>
                       <ListItem component="div">
@@ -258,7 +259,7 @@ function SidebarMenu() {
                   onClick={closeSidebar}
                   to="/Page/notifications"
                 >
-                  Notifications
+                  {t("Notifications")}
                 </Button>
               </ListItem>
             </List>

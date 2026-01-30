@@ -7,10 +7,10 @@ import Loader from 'src/components/Loader'
 import PageTitleWrapper from 'src/components/PageTitleWrapper'
 import PageHeader from 'src/components/pageHeader'
 import PageTypography from 'src/components/PageTypography/PageTypography'
-
+import { useTranslation } from 'react-i18next'
 const DocumentPage = () => {
     const { id } = useParams()
-
+    const { t } = useTranslation();
     const { data, isLoading, refetch, } = useGetDetailsConsultationsQuery(id!, { skip: !id, });
     const consultation = useMemo(() => data?.consultation.documents, [data]);
 
@@ -20,7 +20,7 @@ const DocumentPage = () => {
     return (
         <>
             <PageTitleWrapper>
-                <PageHeader title={"Documents List"} />
+                <PageHeader title={t("Documents List")} />
             </PageTitleWrapper>
             <Container maxWidth="xl" sx={{ marginTop: "20px" }}>
                 {consultation.length === 0 ? (

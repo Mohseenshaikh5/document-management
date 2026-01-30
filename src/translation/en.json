@@ -245,8 +245,14 @@
   "addressRequired": "Address is required",
   "cityRequired": "City is required",
  "accountUpdateSuccess": "Account data successfully updated",
-  "accountUpdateFailed": "Update account failed"
-
+  "accountUpdateFailed": "Update account failed",
+   "Dashboards": "Dashboards",
+  "Overview": "Overview",
+  "FAQ": "FAQ",
+  "Documents List": "Documents List",
+  "Lawyers": "Lawyers",
+  "Banners": "Banners",
+  "Notifications":"Notifications"
 
 
 
