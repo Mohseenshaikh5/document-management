@@ -56,13 +56,18 @@ export const casesApi = createApi({
     }),
 
  
-updateCase: builder.mutation<Case, UpdateCasePayload>({
-  query: ({ id, ...data }) => ({
+updateCase: builder.mutation<
+  Case,
+  { id: number | string; data: Partial<UpdateCasePayload> }
+>({
+  query: ({ id, data }) => ({
     url: `/workflow/cases/${id}/`,
-    method: "PUT",                 
-    body: data,                    
+    method: "PUT",
+    body: data,
   }),
-  invalidatesTags: ["Cases"],
+  invalidatesTags: (result, error, { id }) => [
+    { type: "Cases", id },
+  ],
 }),
 
 

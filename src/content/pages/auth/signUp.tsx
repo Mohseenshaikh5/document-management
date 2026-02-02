@@ -152,12 +152,12 @@ const SignUpAuth = () => {
                     <form onSubmit={handleSubmit(onSubmit)}>
 
                         <FormInput
-                            name={"first_name"}
-                            label={t("first_name")}
-                            type="text"
+                                    name="first_name"
+                                label={t("first_name")}
+                                type="text"
+                                control={control}
+                                rules={{ required: "first_name is Required" }}
                             variant="outlined"
-                            rules={{ ...register("first_name") }}
-                            control={control}
                             sx={{
                                 mb: 3,
                                 "& .MuiInputBase-root": {
@@ -171,7 +171,8 @@ const SignUpAuth = () => {
                             label={t("last_name")}
                             type="text"
                             variant="outlined"
-                            rules={{ ...register("last_name") }}
+                            rules={{ required: "last_name is Required" }}
+
                             control={control}
                             sx={{
                                 mb: 3,
@@ -188,7 +189,7 @@ const SignUpAuth = () => {
                             label={t("email_address")}
                             type="email"
                             variant="outlined"
-                            rules={{ ...register("email") }}
+                            rules={{ required: "email is Required" }}
                             control={control}
                             sx={{
                                 mb: 3,
@@ -203,7 +204,7 @@ const SignUpAuth = () => {
                             label={t("mobile")}
                             type="text"
                             variant="outlined"
-                            rules={{ ...register("mobile") }}
+                            rules={{ required: "mobile is Required" }}
                             control={control}
                             sx={{
                                 mb: 3,
@@ -214,30 +215,13 @@ const SignUpAuth = () => {
                         />
                             
 
-                        <FormInput
-                            name={"mobile"}
-                            label={t("mobile")}
-                            type="text"
-                            variant="outlined"
-                            rules={{ ...register("mobile") }}
-                            control={control}
-                            sx={{
-                                mb: 3,
-                                "& .MuiInputBase-root": {
-                                    backgroundColor: theme.palette.background.default
-                                }
-                            }}
-                        />
-
                         {/* Password */}
                         <FormInput
                             name={"password"}
                             label={t("passWord")}
                             type={showPassword ? "text" : "password"}
                             variant="outlined"
-                            rules={{ ...register("password") }}
-                            error={Boolean(errors.password)}
-                            helperText={errors.password?.message}
+                            rules={{ required: "password is Required" }}
                             control={control}
                             sx={{
                                 mb: 2,

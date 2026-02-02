@@ -102,6 +102,11 @@ const [page, setPage] = useState(1);
     setOpenModel(false);
   };
 
+   const handleOpenModel = () => {
+  setSpecializationsForm(defaultFaqValues);   
+  setOpenModel(true);
+};
+
 
    const handleSubmit = async (form: formValues) => {
     try {
@@ -159,7 +164,7 @@ const [page, setPage] = useState(1);
         <PageHeader
           title={t("Specialization")}
           buttonLabel={t("addNew")}
-          onButtonClick={() => setOpenModel(true)}
+          onButtonClick={handleOpenModel}
           startIcon={<PageIcons.Add/>}
         />
       </PageTitleWrapper>
@@ -195,6 +200,7 @@ const [page, setPage] = useState(1);
       </Box>
 
       <AddSpecializationsForm
+      key={`${openModel}-${specializationsForm.id ?? 'new'}`}
         open={openModel}
         title={specializationsForm.id ? t("editeSpecialization") : t("addNew")}
         onClose={handleModalClose}

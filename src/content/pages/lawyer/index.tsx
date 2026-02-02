@@ -263,6 +263,8 @@ const LawyerPage = () => {
               options={option}
               control={control}
               rules={{ required: '' }}
+             sx={{marginLeft:"20px"}}
+
             />
             <FormInput
               name="serach"
