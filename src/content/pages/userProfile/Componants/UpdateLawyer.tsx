@@ -6,21 +6,21 @@ import {
   Box,
   Grid,
   CircularProgress
-} from "@mui/material";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import FormInput from "../../../../components/FormFields/FormFields";
-import MultipleSelector from "../../../../components/FormFields/MultipleSelectInput";
-import PageButton from "../../../../components/PageButton";
-import { useUpdateLawyerProfileMutation } from "../../../../reduxServer/services/userAccount";
-import { showToast } from "../../../../utils/toastfy";
-import { useGetSpecializationListQuery } from "../../../../reduxServer/services/specializations";
+} from '@mui/material';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import FormInput from '../../../../components/FormFields/FormFields';
+import MultipleSelector from '../../../../components/FormFields/MultipleSelectInput';
+import PageButton from '../../../../components/PageButton';
+import { useUpdateLawyerProfileMutation } from '../../../../reduxServer/services/userAccount';
+import { showToast } from '../../../../utils/toastfy';
+import { useGetSpecializationListQuery } from '../../../../reduxServer/services/specializations';
+import { useTranslation } from 'react-i18next';
 
 interface UpdateLawyerDialogProps {
   open: boolean;
   onClose: () => void;
-  userData: any
-
+  userData: any;
 }
 
 interface LawyerFormValues {
@@ -30,26 +30,27 @@ interface LawyerFormValues {
   bio: string;
 }
 
-const UpdateLawyerDialog = ({ open, onClose, userData }: UpdateLawyerDialogProps) => {
+const UpdateLawyerDialog = ({
+  open,
+  onClose,
+  userData
+}: UpdateLawyerDialogProps) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
 
-  const [UpdateLawyerData] = useUpdateLawyerProfileMutation()
-  const { data: specializations } = useGetSpecializationListQuery()
+  const [UpdateLawyerData] = useUpdateLawyerProfileMutation();
+  const { data: specializations } = useGetSpecializationListQuery();
 
-  const {
-    control,
-    handleSubmit,
-    reset
-  } = useForm<LawyerFormValues>({
+  const { control, handleSubmit, reset } = useForm<LawyerFormValues>({
     defaultValues: {
-      license_number: "",
+      license_number: '',
       experience_years: 0,
       specializations: [],
-      bio: ""
+      bio: ''
     }
   });
 
-  console.log("lawyer Data>>>", userData)
+  console.log('lawyer Data>>>', userData);
 
   const specializationOptions =
     specializations?.data?.map((item) => ({
@@ -57,115 +58,105 @@ const UpdateLawyerDialog = ({ open, onClose, userData }: UpdateLawyerDialogProps
       label: item?.name_en
     })) || [];
 
-  // 🔄 Load data when dialog opens
   useEffect(() => {
     if (!open) return;
-
-
 
     const timer = setTimeout(() => {
       reset({
         license_number: userData?.license_number,
         experience_years: userData?.experience_years,
-        specializations: userData.specializations.map(item => item.id),
+        specializations: userData?.specializations?.map((item) => item.id),
         bio: userData?.bio
       });
-
-
     }, 800);
 
     return () => clearTimeout(timer);
   }, [open, reset]);
 
   const onSubmit = async (data: any) => {
-    console.log("Updated Lawyer Data:", data);
+    console.log('Updated Lawyer Data:', data);
 
     try {
-
       const response = await UpdateLawyerData(data).unwrap();
 
-      //🔹SUCCESS TOAST
+    
       showToast(
-        "success",
-        response?.msg || "Lawyer profile updated successfully"
+        'success',
+        response?.msg || 'Lawyer profile updated successfully'
       );
 
       onClose();
     } catch (error: any) {
-      console.error("Lawyer Update Error:", error);
+      console.error('Lawyer Update Error:', error);
 
-      // 🔹 EXTRACT ERROR MESSAGE SAFELY
+      
       const errorMessage =
-        error?.data?.msg ||
-        error?.error ||
-        "Lawyer profile update failed";
+        error?.data?.msg || error?.error || 'Lawyer profile update failed';
 
-      showToast("error", errorMessage);
+      showToast('error', errorMessage);
       onClose();
     }
   };
 
-
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>Update Lawyer Profile</DialogTitle>
+      <DialogTitle>{t('Update Lawyer Profile')}</DialogTitle>
 
       <DialogContent dividers>
-
         <Box component="form" onSubmit={handleSubmit(onSubmit)} mt={1}>
           <Grid container spacing={2}>
             <Grid item xs={12}>
               <FormInput
-                name="license_number"
-                label="License Number"
+                name='license_number'
+                label={t("License Number")}
                 control={control}
-                rules={{ required: "License Number is required" }}
+                rules={{ required: t('License Number is required') }}
               />
             </Grid>
 
             <Grid item xs={12}>
               <FormInput
-                name="experience_years"
-                label="Experience (Years)"
+                name='experience_years'
+                label={t("Experience (Years)")}
                 type="number"
                 control={control}
-                rules={{ required: "Experience (Years) is required" }}
+                rules={{ required: t('Experience (Years) is required') }}
               />
             </Grid>
 
             <Grid item xs={12}>
               <MultipleSelector
-                name="specializations"
-                label="Specializations"
+                name='specializations'
+                label={t("Specializations")}
                 control={control}
                 select
                 multiple
                 options={specializationOptions}
-                rules={{ required: "Please select at least one specialization" }}
+                rules={{
+                  required: t('Please select at least one specialization')
+                }}
               />
             </Grid>
 
             <Grid item xs={12}>
               <FormInput
-                name="bio"
-                label="Bio"
+                name='bio'
+                label={t("Bio")}
                 multiline
                 rows={4}
                 control={control}
-                rules={{ required: "Bio is required" }}
-
+                rules={{ required: t('Bio is required') }}
               />
             </Grid>
           </Grid>
 
           <DialogActions sx={{ px: 0, pt: 3 }}>
-            <PageButton onClick={onClose}>Cancel</PageButton>
-            <PageButton type="submit" variant="contained" >
-              Update
+            <PageButton onClick={onClose}>{t('Cancel')}</PageButton>
+            <PageButton type="submit" variant="contained">
+              {t('Update')}
             </PageButton>
           </DialogActions>
         </Box>
-
       </DialogContent>
     </Dialog>
   );

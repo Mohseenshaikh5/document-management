@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Box,
   Card,
   Container,
+  Grid,
   IconButton,
+  Stack,
   TextField,
   Tooltip,
 } from "@mui/material";
@@ -15,23 +17,41 @@ import PageTitleWrapper from "../../../components/PageTitleWrapper";
 import PageHeader from "../../../components/pageHeader";
 import Loader from "../../../components/Loader";
 import Footer from "../../../components/Footer";
-import NoDataFound from "../../../components/NoDataFpound";
+import NoDataFound from "../../../components/NoDataFound";
 import CommonDialog from "../../../utils/commenModel";
 import {
   useGetConsultationsListQuery,
   useDeleteConsultationsMutation,
 } from "../../../reduxServer/services/consultations";
+import { useGetSpecializationListQuery } from "../../../reduxServer/services/specializations";
 
 import { formatDMY, getStatusColor, getAvatar } from "../../../utils/help";
 import { showToast } from "../../../utils/toastfy";
 import { useDebounce } from "src/utils/debounce";
 import { useTranslation } from "react-i18next";
-import { render } from "react-dom";
+
+import FormInputPage from "src/components/FormFields/PageInput"
+
+const status = [
+  { label: "Completed", value: "Completed" },
+  { label: "Pending", value: "Pending" },
+  { label: "Approved", value: "Approved" },
+  { label: "In Progress", value: "In Progress" },
+  { label: "Cancelled", value: "Cancelled" },
+  
+
+
+]
+const Types = [
+  { label: "Free", value: "Free" },
+  { label: "Paid", value: "Paid" },
+
+]
 
 
 const Consultations = () => {
   const navigate = useNavigate();
-const {t} = useTranslation()
+  const { t } = useTranslation()
   // Pagination
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
@@ -39,17 +59,34 @@ const {t} = useTranslation()
   // Dialog State
   const [openDelete, setOpenDelete] = useState(false);
   const [selectedRow, setSelectedRow] = useState<any>(null);
-  const [search,setSearch] = useState('')
+  const [search, setSearch] = useState('')
+  const [statusValue, setStatusValue] = useState("");
+  const [typeValue, setTypeValue] = useState("");
+  const [specializations, setSpecializations] = useState("")
 
   const debouncedSearch = useDebounce(search, 500);
   // API
-  const { data, isLoading, isError } = useGetConsultationsListQuery({ search: debouncedSearch });
+  const { data, isLoading, isError ,refetch} = useGetConsultationsListQuery({
+    search: debouncedSearch,
+    specialization_id: specializations,
+    status: statusValue,
+    consultation_type: typeValue,
+    page: page + 1,
+    limit: limit,
+  });
   const [deleteConsultation] = useDeleteConsultationsMutation();
-
+  const { data: Specialization } = useGetSpecializationListQuery()
   const actions = t("Actions")
 
   /* -------------------- FORMAT DATA -------------------- */
-  const consultations = useMemo(() => {
+
+  useEffect(() => {
+  refetch();
+}, []);
+
+const totalCount = data?.count || 0;
+
+  const consultationsData = useMemo(() => {
     if (!data?.results?.consultations) return [];
 
     return data?.results?.consultations?.map((item: any) => ({
@@ -66,11 +103,19 @@ const {t} = useTranslation()
     }));
   }, [data]);
 
-  console?.log("result>>>>>",data?.results)
+  const SpecializationList = useMemo(() => {
+    if (!Specialization?.data) return [];
 
-  const paginatedData = useMemo(
-    () => consultations.slice(page * limit, page * limit + limit),
-    [consultations, page, limit]
+    return Specialization?.data?.map((item: any) => ({
+      label: `${item?.name_en} (${item?.name_ar})`, value: item?.id
+    }));
+  }, [Specialization]);
+
+  console?.log("result>>>>>", data?.results)
+
+  const consultations = useMemo(
+    () => consultationsData.slice(page * limit, page * limit + limit),
+    [consultationsData, page, limit]
   );
 
   /* -------------------- HANDLERS -------------------- */
@@ -139,27 +184,22 @@ const {t} = useTranslation()
     },
     { key: "scheduled_time", label: t("ScheduledTime") },
     {
-      key:"action",
-      label:t("Actions"),
-      render:(row:any) =>(
-        
-                <>
-                  <Tooltip title="Edit">
-                    <IconButton onClick={() => handleEdit(row)}>
-                      <EditIcon />
-                    </IconButton>
-                  </Tooltip>
+      key: "action",
+      label: t("Actions"),
+      render: (row: any) => (
 
-                  <Tooltip title="Delete">
-                    <IconButton
-                      color="error"
-                      onClick={() => handleDeleteClick(row)}
-                    >
-                      <DeleteIcon />
-                    </IconButton>
-                  </Tooltip>
-                </>
-             
+        <>
+
+          <Tooltip title={t("Delete")}>
+            <IconButton
+              color="error"
+              onClick={() => handleDeleteClick(row)}
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
+        </>
+
       )
     }
   ];
@@ -168,33 +208,76 @@ const {t} = useTranslation()
   return (
     <>
       <PageTitleWrapper>
-        <PageHeader title={t('consultations')} >
-     <TextField
-            name="search_by"
-            label={t("SearchConsultations")}
-            type="search"
-            variant="outlined"
-            fullWidth
-           value={search}
-    onChange={(e) => setSearch(e.target.value)}
-          />
+        <Container maxWidth="xl">
+          <Grid container alignItems="center" spacing={2}>
 
-        </PageHeader>
+            {/* LEFT: TITLE */}
+            <Grid item xs={12} md={4}>
+              <PageHeader title={t("consultations")} />
+            </Grid>
+
+            {/* RIGHT: FILTERS */}
+            <Grid item xs={12} md={8}>
+              <Stack
+                direction={{ xs: "column", md: "row" }}
+                spacing={2}
+                justifyContent="flex-end"
+              >
+                <TextField
+                  name="search_by"
+                  label={t("SearchConsultations")}
+                  type="search"
+                  variant="outlined"
+                  fullWidth
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+
+                <FormInputPage
+                  label={t("Specialization")}
+                  select
+                  value={specializations}
+                  onChange={setSpecializations}
+                  options={SpecializationList}
+                />
+
+                <FormInputPage
+                  label={t("Status")}
+                  select
+                  value={statusValue}
+                  onChange={setStatusValue}
+                  options={status}
+                />
+
+                <FormInputPage
+                  label={t("Types")}
+                  select
+
+                  value={typeValue}
+                  onChange={setTypeValue}
+                  options={Types}
+                />
+              </Stack>
+            </Grid>
+
+          </Grid>
+        </Container>
       </PageTitleWrapper>
+
 
       <Container maxWidth="xl">
         <Card sx={{ minHeight: 500 }}>
           {isLoading ? (
             <Loader />
-          ) : consultations.length === 0 ? (
+          ) : consultationsData.length === 0 ? (
             <Box display="flex" justifyContent="center" p={5}>
               <NoDataFound />
             </Box>
           ) : (
             <Tables
               columns={columns}
-              data={paginatedData}
-              total={consultations.length}
+              data={consultationsData}
+              total={totalCount}
               page={page}
               limit={limit}
               onPageChange={(_, newPage) => setPage(newPage)}
@@ -206,7 +289,6 @@ const {t} = useTranslation()
           )}
         </Card>
 
-        <Footer />
       </Container>
 
       {/* Delete Confirmation */}

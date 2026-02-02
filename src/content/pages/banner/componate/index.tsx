@@ -15,6 +15,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AppChip from "src/components/pageStatusLable/AppChip";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 interface BannerCardProps {
   image: string;
@@ -39,7 +40,7 @@ const BannerCard = ({
 }: BannerCardProps) => {
   const [loaded, setLoaded] = useState(false);
   const navigate = useNavigate();
-
+  const { t } = useTranslation();
   return (
     <Card
       sx={{
@@ -78,19 +79,6 @@ const BannerCard = ({
             objectFit: "cover",
             opacity: loaded ? 1 : 0,
             transition: "opacity 0.3s ease",
-          }}
-        />
-
-        <AppChip
-          label={status}
-          variantType={status === "ACTIVE" ? "success" : "error"}
-          size="small"
-          sx={{
-            position: "absolute",
-            top: 12,
-            right: 12,
-            fontWeight: 600,
-            zIndex: 1,
           }}
         />
       </Box>

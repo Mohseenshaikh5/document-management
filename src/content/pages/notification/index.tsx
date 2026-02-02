@@ -1,175 +1,3 @@
-// import {
-//   Box,
-//   Card,
-//   Typography,
-//   Table,
-//   TableBody,
-//   TableCell,
-//   TableContainer,
-//   TableHead,
-//   TableRow,
-//   IconButton,
-//   Button,
-//   Dialog,
-//   DialogTitle,
-//   DialogContent,
-//   DialogActions,
-//   TextField,
-//   Chip,
-//   Grid
-// } from '@mui/material';
-
-// import PageTitleWrapper from '../../../components/PageTitleWrapper';
-// import PageHeader from '../../../components/pageHeader';
-
-// import EditIcon from '@mui/icons-material/Edit';
-// import DeleteIcon from '@mui/icons-material/Delete';
-// import AddIcon from '@mui/icons-material/Add';
-
-// import { useState } from 'react';
-// import PageButton from 'src/components/PageButton/index';
-
-// const notifications = [
-//   {
-//     id: 1,
-//     title: 'System Maintenance',
-//     description: 'System will be down tonight',
-//     link: 'https://example.com',
-//     city: 'New York',
-//     date: '2024-01-10'
-//   },
-//   {
-//     id: 2,
-//     title: 'New Feature',
-//     description: 'Dashboard update released',
-//     link: 'https://example.com',
-//     city: 'Chicago',
-//     date: '2024-01-08'
-//   },
-//   {
-//     id: 3,
-//     title: 'Policy Update',
-//     description: 'Privacy policy updated',
-//     link: 'https://example.com',
-//     city: 'Houston',
-//     date: '2024-01-05'
-//   }
-
-// ];
-
-// const NotificationsPage = () => {
-//   const [openDialog, setOpenDialog] = useState(false);
-
-//   return (
-//     <PageTitleWrapper>
-//               <PageHeader
-//           title="Notifications List "
-//           buttonLabel={"Add Notifications"}
-//           startIcon={<AddIcon />}
-//            onButtonClick={() => {}}
-
-//         />
-
-
-
-//       <Card sx={{ borderRadius: 2, p: 2 }}>
-//         <TableContainer>
-//           <Table>
-//             <TableHead>
-//               <TableRow>
-//                 <TableCell>
-//                   <b>Title</b>
-//                 </TableCell>
-//                 <TableCell>
-//                   <b>Description</b>
-//                 </TableCell>
-//                 <TableCell>
-//                   <b>Action Link</b>
-//                 </TableCell>
-//                 <TableCell>
-//                   <b>City</b>
-//                 </TableCell>
-//                 <TableCell>
-//                   <b>Date</b>
-//                 </TableCell>
-//                 <TableCell align="right">
-//                   <b>Actions</b>
-//                 </TableCell>
-//               </TableRow>
-//             </TableHead>
-
-//             <TableBody>
-//               {notifications.map((row) => (
-//                 <TableRow key={row.id} hover>
-//                   <TableCell>
-//                     <b>{row.title}</b>
-//                   </TableCell>
-//                   <TableCell>{row.description}</TableCell>
-//                   <TableCell>{row.link}</TableCell>
-//                   <TableCell>{row.city}</TableCell>
-//                   <TableCell>{row.date}</TableCell>
-//                   <TableCell align="right">
-//                     <IconButton size="small" color="primary">
-//                       <EditIcon fontSize="small" />
-//                     </IconButton>
-//                     <IconButton size="small" color="error">
-//                       <DeleteIcon fontSize="small" />
-//                     </IconButton>
-//                   </TableCell>
-//                 </TableRow>
-//               ))}
-//             </TableBody>
-//           </Table>
-//         </TableContainer>
-//       </Card>
-
-//       <Dialog
-//         open={openDialog}
-//         onClose={() => setOpenDialog(false)}
-//         maxWidth="sm"
-//         fullWidth
-//         PaperProps={{ sx: { borderRadius: 1 } }}
-//       >
-//         <DialogTitle>
-//           <Typography fontWeight={700}>New Notification</Typography>
-//         </DialogTitle>
-
-//         <DialogContent dividers>
-//           <Grid container spacing={2}>
-//             <Grid item xs={12}>
-//               <TextField label="Title (EN)" fullWidth />
-//             </Grid>
-
-//             <Grid item xs={12}>
-//               <TextField label="Title (AR)" fullWidth />
-//             </Grid>
-
-//             <Grid item xs={12}>
-//               <TextField
-//                 label="Description (EN)"
-//                 multiline
-//                 rows={3}
-//                 fullWidth
-//               />
-//             </Grid>
-
-//             <Grid item xs={12}>
-//               <TextField label="Action Link" fullWidth />
-//             </Grid>
-//           </Grid>
-//         </DialogContent>
-
-//         <DialogActions sx={{ p: 2 }}>
-//           <Button variant="outlined">Preview</Button>
-//           <Button variant="contained">Send</Button>
-//         </DialogActions>
-//       </Dialog>
-//     </PageTitleWrapper>
-//   );
-// };
-
-// export default NotificationsPage;
-
 import {
   Box,
   Card,
@@ -189,89 +17,59 @@ import PageTitleWrapper from '../../../components/PageTitleWrapper';
 import PageHeader from '../../../components/pageHeader';
 import Footer from '../../../components/Footer';
 import Loader from '../../../components/Loader';
-import NoDataFound from '../../../components/NoDataFpound';
+import NoDataFound from '../../../components/NoDataFound';
 import Tables from '../../../components/Tables';
 
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import AddIcon from '@mui/icons-material/Add';
 
-import { useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import PageTypography from 'src/components/PageTypography/PageTypography';
 import PageButton from 'src/components/PageButton/index';
 import FormInput from 'src/components/FormFields/FormFields';
+import NewNotificationDialog from './component/notificationAdd';
+import { useDeleteNotificationMutation, useGetNotificationsQuery } from 'src/reduxServer/services/notifications';
+import { formatDMY } from 'src/utils/help';
+import CommonDialog from 'src/utils/commenModel';
+import { showToast } from 'src/utils/toastfy';
+import { useTranslation } from 'react-i18next';
 
-/* ---------- Static Data ---------- */
-const notifications = [
-  {
-    id: 1,
-    title: 'System Maintenance',
-    description: 'System will be down tonight',
-    link: 'https://example.com',
-    city: 'New York',
-    date: '2024-01-10'
-  },
-  {
-    id: 2,
-    title: 'New Feature',
-    description: 'Dashboard update released',
-    link: 'https://example.com',
-    city: 'Chicago',
-    date: '2024-01-08'
-  },
-  {
-    id: 3,
-    title: 'Policy Update',
-    description: 'Privacy policy updated',
-    link: 'https://example.com',
-    city: 'Houston',
-    date: '2024-01-05'
-  },
-    {
-    id: 4,
-    title: 'System Maintenance',
-    description: 'System will be down tonight',
-    link: 'https://example.com',
-    city: 'New York',
-    date: '2024-01-10'
-  },
-  {
-    id: 5,
-    title: 'New Feature',
-    description: 'Dashboard update released',
-    link: 'https://example.com',
-    city: 'Chicago',
-    date: '2024-01-08'
-  },
-  {
-    id: 6,
-    title: 'Policy Update',
-    description: 'Privacy policy updated',
-    link: 'https://example.com',
-    city: 'Houston',
-    date: '2024-01-05'
-  }
 
-];
 
-/* ---------- Table Columns ---------- */
-const columns = [
-  { key: 'title', label: 'Title' },
-  { key: 'description', label: 'Description' },
-  { key: 'link', label: 'Action Link' },
-  { key: 'city', label: 'City' },
-  { key: 'date', label: 'Date' }
-];
+
+
 
 const NotificationsPage = () => {
-  const [isLoading] = useState(false);
+  
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(5);
-const [openDialog, setOpenDialog] = useState(false);
-  const paginatedData = notifications.slice(
-    page * limit,
-    page * limit + limit
-  );
+  const [openDialog, setOpenDialog] = useState(false);
+  const [openDelete, setOpenDelete] = useState(false);
+  const delete_Id = useRef(null);
+  const { t } = useTranslation();
+  const {data:notifications,isLoading}=useGetNotificationsQuery({
+    page: page + 1,
+    limit: limit
+  })
+  const [deleteData,] = useDeleteNotificationMutation();
+
+
+
+const notificationsData = notifications?.results|| [];
+ const totalCount = notifications?.count ?? 0;
+
+const fetchData = useMemo(() => {
+    return notificationsData?.map((item: any) => ({
+      id: item?.id,
+      title_en: item?.title_en,
+      title_ar: item?.title_ar,
+      description_en: item?.description_en?.slice(0, 100) + (item?.description_en?.length > 50 ? '...' : ''),
+      description_ar: item?.description_ar?.slice(0, 100) + (item?.description_ar?.length > 50 ? '...' : ''),
+      date:formatDMY(item?.created_at)
+    }));
+  }, [notificationsData]);
+
 
   const handleEdit = (row: any) => {
     setOpenDialog(true);
@@ -280,35 +78,82 @@ const [openDialog, setOpenDialog] = useState(false);
 
   const handleDeleteClick = (row: any) => {
     console.log('Delete:', row);
+    delete_Id.current = row.id;
+     setOpenDelete(true);
   };
 
   const handleCloseDialog = () => {
-    setOpenDialog(false);
+    setOpenDelete(false)
+  };
+
+
+ const onDeleteConfirm = async () => {
+  if (!delete_Id.current) {
+    showToast("error", "Invalid notification id");
+    return;
   }
+
+  try {
+    await deleteData(delete_Id.current).unwrap();
+
+    showToast("success", "Notification deleted successfully");
+
+    handleCloseDialog();
+  } catch (error: any) {
+    console.error("Delete error:", error);
+    showToast(
+      "error",
+      error?.data?.message || error?.data?.detail || "Delete failed"
+    );
+  }
+};
+
+
+  /* ---------- Table Columns ---------- */
+const columns = [
+  { key: 'title_en', label: t('title_en') },
+  { key: 'title_ar', label: t('title_ar') },
+  { key: 'description_en', label: t('description_en') },
+  { key: 'description_ar', label: t('description_ar') },
+  { key: 'date', label: t('date') },
+  {
+    key: 'action',
+    label: t('action'),
+    render: (row: any) => (
+      <>
+        <Tooltip title={t('delete')}>
+          <IconButton color="error" onClick={() => handleDeleteClick(row)}>
+            <DeleteIcon />
+          </IconButton>
+        </Tooltip>
+      </>
+    )
+  }
+];
 
   return (
     <>
-    <PageTitleWrapper>
-      <PageHeader
-        title="Notifications List"
-        buttonLabel="Add Notifications"
-        startIcon={<AddIcon />}
-        onButtonClick={() => setOpenDialog(true)}
-      />
-</PageTitleWrapper>
+      <PageTitleWrapper>
+        <PageHeader
+          title={t('Notifications List')}
+          buttonLabel={t('Add Notifications')}
+          startIcon={<AddIcon />}
+          onButtonClick={() => setOpenDialog(true)}
+        />
+      </PageTitleWrapper>
       <Container maxWidth="xl">
         <Card sx={{ minHeight: 500 }}>
           {isLoading ? (
             <Loader />
-          ) : notifications.length === 0 ? (
+          ) : notificationsData.length === 0 ? (
             <Box display="flex" justifyContent="center" p={5}>
               <NoDataFound />
             </Box>
           ) : (
-            <Tables
+             <Tables
               columns={columns}
-              data={paginatedData}
-              total={notifications.length}
+              data={fetchData}
+              total={totalCount}
               page={page}
               limit={limit}
               onPageChange={(_, newPage) => setPage(newPage)}
@@ -316,74 +161,16 @@ const [openDialog, setOpenDialog] = useState(false);
                 setLimit(Number(e.target.value));
                 setPage(0);
               }}
-              actions={(row: any) => (
-                <>
-                  <Tooltip title="Edit">
-                    <IconButton onClick={() => handleEdit(row)}>
-                      <EditIcon />
-                    </IconButton>
-                  </Tooltip>
-
-                  <Tooltip title="Delete">
-                    <IconButton
-                      color="error"
-                      onClick={() => handleDeleteClick(row)}
-                    >
-                      <DeleteIcon />
-                    </IconButton>
-                  </Tooltip>
-                </>
-              )}
             />
           )}
         </Card>
 
-
-
-        <Footer />
       </Container>
-
-          <Dialog
-        open={openDialog}
-        onClose={() => setOpenDialog(false)}
-        maxWidth="sm"
-        fullWidth
-        PaperProps={{ sx: { borderRadius: 1 } }}
-      >
-        <DialogTitle>
-          <Typography fontWeight={700}>New Notification</Typography>
-        </DialogTitle>
-
-        <DialogContent dividers>
-          <Grid container spacing={2}>
-            <Grid item xs={12}>
-              <TextField label="Title (EN)" fullWidth  />
-            </Grid>
-
-            <Grid item xs={12}>
-              <TextField label="Title (AR)" fullWidth  />
-            </Grid>
-
-            <Grid item xs={12}>
-              <TextField
-                label="Description (EN)"
-                multiline
-                rows={3}
-                fullWidth 
-              />
-            </Grid>
-
-            <Grid item xs={12}>
-              <TextField label="Action Link" fullWidth  />
-            </Grid>
-          </Grid>
-        </DialogContent>
-
-        <DialogActions sx={{ p: 2 }}>
-          <PageButton variant="outlined" onClick={handleCloseDialog}>Cancel</PageButton>
-          <PageButton variant="contained">Add</PageButton>
-        </DialogActions>
-      </Dialog>
+<NewNotificationDialog openDialog={openDialog} setOpenDialog={setOpenDialog} />
+<CommonDialog open={openDelete} onClose={handleCloseDialog} title={t("Want to delete this notification?")}
+confirmText={t("Delete")}
+onConfirm={onDeleteConfirm}
+/>
     </>
   );
 };

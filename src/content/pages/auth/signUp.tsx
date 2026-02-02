@@ -257,7 +257,7 @@ const SignUpAuth = () => {
                         />
 
                         <Stack spacing={2}>
-                            <label>Gender</label>
+                            <label>{t("Gender")}</label>
 
                             <Controller
                                 name="gender"
@@ -268,12 +268,12 @@ const SignUpAuth = () => {
                                         <FormControlLabel
                                             value="M"
                                             control={<Radio />}
-                                            label="Male"
+                                            label={t("Male")}
                                         />
                                         <FormControlLabel
                                             value="F"
                                             control={<Radio />}
-                                            label="Female"
+                                            label={t("Female")}
                                         />
                                     </RadioGroup>
                                 )}

@@ -59,8 +59,273 @@
   "female":"Female",
   "male":"Male",
   "Update":"Update",
-  "add_lawyer":"Add Lawyer"
+  "add_lawyer":"Add Lawyer",
+"ConsultationDetails": "Consultation Details",
+  "Documents": "Documents",
+  "LawyerInformation": "Lawyer Information",
+  "ClientInformation": "Client Information",
+  "Title": "Title",
+  "Type": "Type",
+    "Scheduled": "Scheduled",
+    "Description": "Description",
+  "Created": "Created",
+  "Updated": "Updated",
+  "NoLawyerInformation": "No Lawyer Information",
+  "ClientID": "Client ID",
+   "license": "license",
+   "Experience":"Experience",
+   "Rating":"Rating",
+   "Gender":"Gender",
+   "Document":"Document",
+   "Revenue Analytics": "RevenueAnalytics",
+  "Active Case Load": "Active Cases Load",
+    "ytdTrend": "YTD Trend",
+  "Active Cases Pending Approvals": "ActiveCasesPendingApprovals",
+    "manageLawyerVerificationsAndCaseStatuses":"manageLawyerVerificationsAndCaseStatuse",
+    "Total Users": "Total Users",
+    "UsersGrowth": "+12% from last month",
+    "clients": "Clients",
+    "Total Lawyers": "Total Lawyers",
+    "Lawyers Online": "45 currently online",
+    "professionals": "Professionals",
+    "Total Cases": "Total Cases",
+    "lifetime Cases": "Lifetime cases",
+    "LegalMatters": "Legal Matters",
+    "Today Consultations": "88 scheduled today",
+    "Appointments": "Appointments",
+    "Case Details": "Case Details",
+  "Lawyer ID": "Lawyer",
+  "Case Title": "Case Title",
+  "Court": "Court",
+   "Lawyer Information": "Lawyer Information",
+  "Client Information": "Client Information",
+   "License": "License",
+  "Client ID": "Client ID",
+"Court Name": "Court Name",
+  "Lawyer": "Lawyer",
+  "Draft": "Draft",
+  "Ongoing": "Ongoing",
+  "Closed": "Closed",
+  "Rejected": "Rejected",
+  "Active": "Active",
+  "Pending": "Pending",
+  "Add_case": "Add Case",
+  "Types": "Types",
+    "Search Cases": "Search Cases",
+      "Add Case": "Add Case",
+        "Cases": "Cases",
+          "years": "years",
+
+  "Lawyer Dashboard": "Lawyer Dashboard",
+  
+  "Performance Analytics": "Performance Analytics",
+
+  "Case History": "Case History",
+  "Consultations History": "Consultations History",
+
+ 
+  "Consultations": "Consultations",
+
+  "Case ID": "Case ID",
+ 
+  "Last Filing Date": "Last Filing Date",
+
+  "ID": "ID",
+  
+  "Date": "Date",
+
+  "Total": "Total",
+  
+
+  
+  "In Progress": "In Progress",
+  "Approved": "Approved",
+  "Completed": "Completed",
+  "Cancelled": "Cancelled",
+
+  "draft": "Draft",
+  "ongoing": "Ongoing",
+  "closed": "Closed",
+  "rejected": "Rejected",
+  "pending": "Pending",
+  "in_progress": "In Progress",
+  "approved": "Approved",
+  "completed": "Completed",
+  "cancelled": "Cancelled",
+  "Edit Banner": "Edit Banner",
+  "Add Banner": "Add Banner",
+  "Click to upload banner image": "Click to upload banner image",
+  "Start Date": "Start Date",
+  "End Date": "End Date",
+  "Link": "Link",
+  
+  "Add": "Add",
+  "Banner updated": "Banner updated",
+  "Banner created": "Banner created",
+  "Something went wrong": "Something went wrong",
+  
+  "Ad Details": "Ad Details",
+  "Inactive": "Inactive",
+  "Priority": "Priority",
+  "Normal": "Normal",
+  "Click Count": "Click Count",
+  "Created At": "Created At",
+  "Updated At": "Updated At",
+
+  "ACTIVE": "Active",
+  "INACTIVE": "Inactive",
+  "You want to delete this banner": "You want to delete this banner",
+  "Banner deleted successfully": "Banner deleted successfully",
+  "Delete failed": "Delete failed",
+  "Banner List": "Banner List",
+  "Add New": "Add New",
+  "Notifications List": "Notifications List",
+  "Add Notifications": "Add Notifications",
+  "Action Link": "Action Link",
+  "City": "City",
+  "Edit": "Edit",
+  "Delete": "Delete",
+  "New Notification": "New Notification",
+  "Title (EN)": "Title (EN)",
+  "Title (AR)": "Title (AR)",
+  "Description (EN)": "Description (EN)",
+  "Confirm Delete": "Confirm Delete",
+  "Are you sure you want to delete": "Are you sure you want to delete",
+  "Case deleted successfully": "Case deleted successfully",
+  
+  "updateProfile": "Update Profile",
+  "aboutProfile": "About Profile",
+  "lawyerProfile": "Lawyer Profile",
+  "professionalInfo": "PROFESSIONAL INFO",
+  "specializations": "SPECIALIZATIONS",
+  "contactInformation": "CONTACT INFORMATION",
+  "basicInformation": "BASIC INFORMATION",
+  "specializationDetails": "Specialization Details",
+  "primary": "Primary",
+  "secondary": "Secondary",
+  
+  "experience": "Experience",
+  "phone": "Phone",
+  "address": "Address",
+  
+  "bio": "Bio / Site",
+  "id": "ID",
+  "gender": "Gender",
+  "employeeId": "Employee ID",
+  "joined": "Joined",
+  "adminStaffStatus": "Admin Staff Status",
+  "staffActive": "Staff Active",
+  "staffInactive": "Staff Inactive",
+  "na": "N/A",
+  "noSpecializations": "No detailed specializations found.",
+  "Admin":"Admin",
+  "Other Roles":"Other Roles",
+  "updateAdminStaffProfile": "Update Admin Staff Profile", 
+  "dateOfJoin": "Date of Join",
+  "activeStaff": "Active Staff",
+  "cancel": "Cancel",
+  "update": "Update",
+  "employeeIdRequired": "Employee ID is required",
+  "dateJoinedRequired": "Date of join is required",
+  "updateLawyerProfile": "Update Lawyer Profile",
+  "licenseNumber": "License Number",
+  "experienceYears": "Experience (Years)",
+  "licenseNumberRequired": "License number is required",
+  "experienceYearsRequired": "Experience years is required",
+  "specializationsRequired": "Please select at least one specialization",
+  "bioRequired": "Bio is required",
+  "uploadPhoto": "Upload Photo",
+  "firstName": "First Name",
+  "lastName": "Last Name",
+  "city": "City",
+  "firstNameRequired": "First name is required",
+  "lastNameRequired": "Last name is required",
+  "emailRequired": "Email is required",
+  "mobileRequired": "Mobile number is required",
+  "addressRequired": "Address is required",
+  "cityRequired": "City is required",
+ "accountUpdateSuccess": "Account data successfully updated",
+  "accountUpdateFailed": "Update account failed",
+   "Dashboards": "Dashboards",
+  "Overview": "Overview",
+  "FAQ": "FAQ",
+  "Documents List": "Documents List",
+  "Lawyers": "Lawyers",
+  "Banners": "Banners",
+  "Notifications":"Notifications",
+  "notifications_list": "Notifications List",
+  "add_notifications": "Add Notifications",
+  "title_en": "Title (EN)",
+  "title_ar": "Title (AR)",
+  "description_en": "Description (EN)",
+  "description_ar": "Description (AR)",
+  "date": "Date",
+  "action": "Action",
+  "delete": "Delete",
+  "delete_notification_confirm": "Want to delete this notification?",
+
+  "active_case_load": "Active Case Load",
+  "total_cases": "Total Cases",
+  "active_consultation_load": "Active Consultation Load",
+  "total_consultations": "Total Consultations",
+  "case_title": "Case Title",
+  "description": "Description",
+  "court_name": "Court Name",
+  "status": "Status",
+  "user": "User",
+  "name": "Name",
+  "consultation_title": "Consultation Title",
+  "scheduled_time": "Scheduled Time",
+  "recent_cases": "Recent Cases",
+  "recent_consultations": "Recent Consultations",
+  "cases": "Cases",
+  "unassigned_cases": "Unassigned Cases",
+  "unassigned_consultations": "Unassigned Consultations",
+   "case_performance_analytics": "Case Performance Analytics",
+  "consultation_performance_analytics": "Consultation Performance Analytics",
+  "Update Lawyer": "Update Lawyer",
+  "Update Specialization": "Update Specialization",
+  "Update Status": "Update Status",
+  "Update Consultation": "Update Consultation",
+  "Edit case": "Edit Case",
+  "Client is required": "Client is required",
+  "Lawyer is required": "Lawyer is required",
+  "Title is required": "Title is required",
+  "Description is required": "Description is required",
+  "Court name is required": "Court name is required",
+  "Status is required": "Status is required",
+  "Update Case": "Update Case",
+  "Case ID Label": "رقم القضية: {{id}}",
+  "Consultation ID Label": "رقم الاستشارة: {{id}}",
+  "My Profile": "My Profile",
+  "Sign out": "Sign out"
+
+
+ 
+}
 
   
 
-}
+
+
+ 
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+

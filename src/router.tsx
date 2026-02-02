@@ -10,6 +10,11 @@ import SuspenseLoader from 'src/components/SuspenseLoader';
 import FaqsPage from '@content/pages/faqs';
 import AdDetailsPage from 'src/content/pages/banner/componate/bannerDetails';
 import LawyerPageDeshboard from 'src/content/pages/lawyer/components/lawyerDeshboard';
+import cases from 'src/content/pages/Cases';
+import path from 'path';
+import CaseDocuments from
+  "src/content/pages/Cases/Documents";
+
 
 const Loader = (Component) => (props) =>
   (
@@ -24,8 +29,6 @@ const Loader = (Component) => (props) =>
 const LoginAuth = Loader(
   lazy(() => import('src/content/pages/auth/loginAuth'))
 );
-
-
 
 const SignUpAuth = Loader(lazy(() => import('src/content/pages/auth/signUp')));
 const ForgotPassword = Loader(
@@ -46,9 +49,12 @@ const UserProfile = Loader(lazy(() => import('src/content/pages/userProfile/inde
 const LawyerManagement = Loader(lazy(() => import('src/content/pages/lawyer/index')))
 const BannerManagement = Loader(lazy(() => import('src/content/pages/banner/index')))
 const Notifications = Loader(lazy(() => import('src/content/pages/notification/index')));
+const DocumentPage  = Loader(lazy(()=>import('src/content/pages/consultations/documentPage')))
 
-
-
+const Cases = Loader(lazy(() => import('src/content/pages/Cases/index')));
+const CaseDetails = Loader(
+  lazy(() => import('src/content/pages/Cases/component/details'))
+);
 
 
 // Dashboards
@@ -188,46 +194,64 @@ const routes: RouteObject[] = [
       },
 
       {
-        path: "faq",
+        path: 'faq',
         element: <FaqsPages />
       },
       {
-        path: "specializations",
+        path: 'specializations',
         element: <Specializations />
       },
       {
-        path: "consultations",
+        path: 'consultations',
         element: <Consultations />
       },
       {
-        path: "consultations-Details/:id",
+        path: 'consultations-Details/:id',
         element: <ConsultationDetails />
       },
-  {
-        path: "userProfile",
+      {
+        path: 'userProfile',
         element: <UserProfile />
       },
-        {
-        path: "lawyer",
+      {
+        path: 'lawyer',
         element: <LawyerManagement />
       },
       {
-        path:'lawyerDashboard',
-        element:<LawyerPageDeshboard />
-
+        path: 'lawyerDashboard/:id',
+        element: <LawyerPageDeshboard />
       },
-       {
-        path: "banners",
+      {
+        path: 'banners',
         element: <BannerManagement />
       },
-        {
-        path: "AdDetails/:id",
+      {
+        path: 'AdDetails/:id',
         element: <AdDetailsPage />
       },
-          {
-        path: "notifications",
+      {
+        path: 'notifications',
         element: <Notifications />
-      }
+      },
+      {
+        path: "documents/:id",
+        element: <DocumentPage/>
+      },
+
+      {
+        path: 'cases',
+        element: <Cases />
+      },
+      {
+         path: 'cases-details/:id',
+        element: <CaseDetails/>
+
+      },
+      {
+        path: 'cases/:id/documents',
+        element: <CaseDocuments />
+}
+
     ]
   },
   {

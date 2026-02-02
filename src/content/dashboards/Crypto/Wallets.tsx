@@ -7,13 +7,15 @@ import {
   Typography,
   Avatar,
   alpha,
-  styled
+  styled  
 } from '@mui/material';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
 import PeopleTwoToneIcon from '@mui/icons-material/PeopleTwoTone';
 import GavelTwoToneIcon from '@mui/icons-material/GavelTwoTone';
 import WorkTwoToneIcon from '@mui/icons-material/WorkTwoTone';
 import AssignmentIndTwoToneIcon from '@mui/icons-material/AssignmentIndTwoTone';
+import { useTranslation } from "react-i18next";
+
 
 // Keeping your original styled components
 const AvatarWrapper = styled(Avatar)(
@@ -42,56 +44,31 @@ const AvatarWrapper = styled(Avatar)(
 );
 
 
-function LegalStats() {
+function LegalStats( {data}:any) {
+  const { t } = useTranslation();
   const stats = [
     {
-      title: 'Total Users',
-      value: '2,543',
-      subValue: '+12% from last month',
-      icon: <PeopleTwoToneIcon color="primary" />,
-      label: 'Clients'
-    },
-    {
-      title: 'Total Lawyers',
-      value: '840',
-      subValue: '45 currently online',
+      title: t('Lawyers'),
+      value: data?.total_lawyers,
       icon: <GavelTwoToneIcon color="warning" />,
-      label: 'Professionals'
+      label: t('Professionals')
     },
     {
-      title: 'Total Cases',
-      value: '1,240',
-      subValue: 'Lifetime cases',
+      title: t('Cases'),
+      value: data?.total_cases,
       icon: <WorkTwoToneIcon color="success" />,
-      label: 'Legal Matters'
+      label: t('Legal Matters')
     },
     {
-      title: 'Consultations',
-      value: '156',
-      subValue: '88 scheduled today',
+      title: t('Consultations'),
+      value: data?.total_consultations,
       icon: <AssignmentIndTwoToneIcon color="info" />,
-      label: 'Appointments'
+      label: t('Appointments')
     }
   ];
 
   return (
     <>
-      {/* <Box
-        display="flex"
-        alignItems="center"
-        justifyContent="space-between"
-        sx={{ pb: 3 }}
-      >
-        <Typography variant="h3">Platform Overview</Typography>
-        <Button
-          size="small"
-          variant="outlined"
-          startIcon={<AddTwoToneIcon fontSize="small" />}
-        >
-          Generate Report
-        </Button>
-      </Box> */}
-
       <Grid container spacing={3} mt={1}>
         {stats.map((stat, index) => (
           <Grid key={index} xs={12} sm={6} md={3} item>
@@ -110,29 +87,12 @@ function LegalStats() {
                   <Typography variant="h3" gutterBottom noWrap>
                     {stat.value}
                   </Typography>
-                  <Typography variant="subtitle2" noWrap color="text.secondary">
-                    {stat.subValue}
-                  </Typography>
+          
                 </Box>
               </CardContent>
             </Card>
           </Grid>
         ))}
-
-        {/* Keeping your Action Card for adding new cases/users */}
-        {/* <Grid xs={12} sm={6} md={3} item>
-          <Tooltip arrow title="Click to create a new case file">
-            <CardAddAction>
-              <CardActionArea sx={{ px: 1 }}>
-                <CardContent>
-                  <AvatarAddWrapper>
-                    <AddTwoToneIcon fontSize="large" />
-                  </AvatarAddWrapper>
-                </CardContent>
-              </CardActionArea>
-            </CardAddAction>
-          </Tooltip>
-        </Grid> */}
       </Grid>
     </>
   );

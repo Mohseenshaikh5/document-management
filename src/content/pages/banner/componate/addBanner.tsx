@@ -22,6 +22,8 @@ import {
 import { showToast } from "src/utils/toastfy";
 import { baseUrl } from "src/utils/apis";
 import Loader from "src/components/Loader";
+import { useTranslation } from "react-i18next";
+
 
 interface AddBannerDialogProps {
     open: boolean;
@@ -48,6 +50,7 @@ const defaultValues: BannerFormValues = {
 };
 
 const AddBannerDialog = ({ open, onClose, EditeData }: AddBannerDialogProps) => {
+    const { t } = useTranslation();
     const isEditMode = Boolean(EditeData?.id);
     const [preview, setPreview] = useState<string | null>(null);
 
@@ -86,7 +89,7 @@ const {
                 is_active: data.data.is_active,
             });
 
-            setPreview(baseUrl + "core" + data.data.image_url);
+            setPreview(data.data.image_url);
         } else {
             reset(defaultValues);
             setPreview(null);
@@ -123,15 +126,15 @@ const {
                     body: formData,
                 }).unwrap();
 
-                showToast("success", res?.data?.message || "Banner updated");
+                showToast("success", res?.data?.message || t("Banner updated"));
             } else {
                 const res = await createBanner(formData).unwrap();
-                showToast("success", res?.data?.message || "Banner created");
+                showToast("success", res?.data?.message ||  t("Banner created"));
             }
 
             handleClose();
         } catch (err: any) {
-            showToast("error", err?.data?.message || "Something went wrong");
+            showToast("error", err?.data?.message || t("Something went wrong"));
         }
     };
 
@@ -145,7 +148,7 @@ const {
 
     return (
         <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
-            <DialogTitle>{isEditMode ? "Edit Banner" : "Add Banner"}</DialogTitle>
+            <DialogTitle>{isEditMode ? t("Edit Banner") : t("Add Banner")}</DialogTitle>
 
             <DialogContent>
                 <Box display="flex" flexDirection="column" gap={2} mt={1}>
@@ -171,7 +174,7 @@ const {
                             />
                         ) : (
                             <Typography color="text.secondary">
-                                Click to upload banner image
+                              {t("Click to upload banner image")}
                             </Typography>
                         )}
                         <input
@@ -185,14 +188,14 @@ const {
                     </Box>
 
                     <TextField
-                        label="Title"
+                        label={t("Title")}
                         {...register("title")}
                         error={!!errors.title}
                         helperText={errors.title?.message}
                     />
 
                     <TextField
-                        label="Start Date"
+                        label={t("Start Date")}
                         type="date"
                         {...register("start_date")}
                         InputLabelProps={{ shrink: true }}
@@ -201,7 +204,7 @@ const {
                     />
 
                     <TextField
-                        label="End Date"
+                        label={t("End Date")}
                         type="date"
                         {...register("end_date")}
                         InputLabelProps={{ shrink: true }}
@@ -210,7 +213,7 @@ const {
                     />
 
                     <TextField
-                        label="Link"
+                        label={t("Link")}
                         {...register("link")}
                         error={!!errors.link}
                         helperText={errors.link?.message}
@@ -222,7 +225,7 @@ const {
                         render={({ field }) => (
                             <FormControlLabel
                                 control={<Switch {...field} checked={field.value} />}
-                                label="Active"
+                                label={t("Active")}
                             />
                         )}
                     />
@@ -230,9 +233,9 @@ const {
             </DialogContent>
 
             <DialogActions>
-                <Button onClick={handleClose}>Cancel</Button>
+                <Button onClick={handleClose}>{t("Cancel")}</Button>
                 <Button variant="contained" onClick={handleSubmit(onSubmit)}>
-                    {isEditMode ? "Update" : "Add"}
+                     {isEditMode ? t("Update") : t("Add")}
                 </Button>
             </DialogActions>
         </Dialog>

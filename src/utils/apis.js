@@ -29,7 +29,14 @@ const apiUrl = {
 
   // banner 
   bannerApi:`${baseUrl}core/banners/`,
+cahtHistoryApi:`${baseUrl}messaging/chat/history/`,
+ casesUrl: `${baseUrl}workflow/cases/`,
+  searchCases: `${baseUrl}workflow/cases/search/`,
+  // dashboard
+  dashboardApi:`${baseUrl}workflow/dashboard/`,
 
+  // notifications
+  notificationsApi:`${baseUrl}core/notifications/`,
 };
 
 const role = sessionStorage.getItem('role');
