@@ -158,7 +158,7 @@ const ConsultationDetails = () => {
           <PageTitleWrapper>
             <PageHeader title={t("Consultation Details")} 
             onButtonClick={()=>{navigate(`/Page/documents/${consultation?.id}`)}}
-            buttonLabel={"Documents"}
+            buttonLabel={t("Documents")}
 
         />
       </PageTitleWrapper>

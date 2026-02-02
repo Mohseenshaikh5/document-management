@@ -124,7 +124,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                 name="first_name"
                                 label={t("first_name")}
                                 control={control}
-                                rules={{ required: "Required" }}
+                                rules={{ required: t("This Field is Required") }}
                             />
                         </Grid>
 
@@ -133,7 +133,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                 name="last_name"
                                 label={t("last_name")}
                                 control={control}
-                                rules={{ required: "Required" }}
+                                rules={{ required: t("This Field is Required") }}
                             />
                         </Grid>
 
@@ -142,7 +142,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                 name="email"
                                 label={t("email")}
                                 control={control}
-                                rules={{ required: "Required" }}
+                                rules={{ required: t("This Field is Required") }}
                             />
                         </Grid>
 
@@ -151,7 +151,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                 name="mobile"
                                 label={t("mobile")}
                                 control={control}
-                                rules={{ required: "Required" }}
+                                rules={{ required: t("This Field is Required") }}
                             />
                         </Grid>
 
@@ -164,7 +164,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                         label={t("passWord")}
                                         type="password"
                                         control={control}
-                                        rules={{ required: "Required" }}
+                                        rules={{ required: t("This Field is Required") }}
                                     />
                                 </Grid>
                             )
@@ -176,7 +176,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                 name="lawyerprofile.license_number"
                                 label={t("license_number")}
                                 control={control}
-                                rules={{ required: "Required" }}
+                                rules={{ required:t("This Field is Required") }}
                             />
                         </Grid>
 
@@ -186,7 +186,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                 label={t("experience_years")}
                                 type="number"
                                 control={control}
-                                rules={{ required: "Required" }}
+                                rules={{ required: t("This Field is Required") }}
                             />
                         </Grid>
 
@@ -197,25 +197,25 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                 multiple={true}
                                 rows={3}
                                 control={control}
-                                rules={{ required: "Required" }}
+                                rules={{ required: t("This Field is Required") }}
                             />
                         </Grid>
                         <Grid item xs={12}>
                             <Controller
                                 name="gender"
                                 control={control}
-                                rules={{ required: "Gender is required" }}
+                                rules={{ required: t("Gender is required") }}
                                 render={({ field }) => (
                                     <RadioGroup {...field} row>
                                         <FormControlLabel
                                             value="M"
                                             control={<Radio />}
-                                            label={t("male")}
+                                            label={t("Male")}
                                         />
                                         <FormControlLabel
                                             value="F"
                                             control={<Radio />}
-                                            label={t("female")}
+                                            label={t("Female")}
                                         />
                                     </RadioGroup>
                                 )}

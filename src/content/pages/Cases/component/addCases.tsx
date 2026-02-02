@@ -137,7 +137,7 @@ useEffect(() => {
                 name="client_id"
                 label={t('Client ID')}
                 control={control}
-                rules={{ required: 'Client is required' }}
+                rules={{ required: t('Client is required') }}
                 select
                 options={clientOptions}
                 loading={clientsLoading}
@@ -149,7 +149,7 @@ useEffect(() => {
                 name="lawyer_id"
                 label={t('Lawyer ID')}
                 control={control}
-                rules={{ required: 'Lawyer is required' }}
+                rules={{ required: t('Lawyer is required') }}
                 select
                 options={lawyerOptions}
                 disabled={lawyersLoading}
@@ -161,7 +161,7 @@ useEffect(() => {
                 name="title"
                 label={t('Case Title')}
                 control={control}
-                rules={{ required: 'Title is required' }}
+                rules={{ required: t('Title is required') }}
               />
             </Grid>
 
@@ -170,7 +170,7 @@ useEffect(() => {
                 name="description"
                 label={t('Description')}
                 control={control}
-                rules={{ required: 'Description is required' }}
+                rules={{ required: t('Description is required') }}
                 multiline
                 rows={4}
               />
@@ -181,7 +181,7 @@ useEffect(() => {
                 name="court_name"
                 label={t('Court Name')}
                 control={control}
-                rules={{ required: 'Court name is required' }}
+                rules={{ required: t('Court name is required') }}
               />
             </Grid>
 
@@ -191,7 +191,7 @@ useEffect(() => {
                 label={t('Status')}
                 select
                 control={control}
-                rules={{ required: 'Status is required' }}
+                rules={{ required: t('Status is required') }}
                 options={[
                   { value: 'Draft', label: t('Draft') },
                   { value: 'Ongoing', label: t('Ongoing') },
