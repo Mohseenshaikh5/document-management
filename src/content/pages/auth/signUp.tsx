@@ -262,7 +262,7 @@ const SignUpAuth = () => {
                             <Controller
                                 name="gender"
                                 control={control}
-                                rules={{ required: "Gender is required" }}
+                                rules={{ required: t("Gender is required") }}
                                 render={({ field }) => (
                                     <RadioGroup {...field} row>
                                         <FormControlLabel

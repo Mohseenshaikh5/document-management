@@ -126,15 +126,15 @@ const {
                     body: formData,
                 }).unwrap();
 
-                showToast("success", res?.data?.message || t("Banner updated"));
+                showToast("success", res?.data?.message || "Banner updated");
             } else {
                 const res = await createBanner(formData).unwrap();
-                showToast("success", res?.data?.message ||  t("Banner created"));
+                showToast("success", res?.data?.message ||  "Banner created");
             }
 
             handleClose();
         } catch (err: any) {
-            showToast("error", err?.data?.message || t("Something went wrong"));
+            showToast("error", err?.data?.message || "Something went wrong");
         }
     };
 

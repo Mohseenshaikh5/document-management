@@ -97,7 +97,7 @@ showToast("success", result.message || "Notification created successfully");
               name="description_en"
               label={t("Description (EN)")}
               control={control}
-              rules={{ required: "Description is required" }}
+              rules={{ required: t("Description is required") }}
               multiline
               rows={3}
             />

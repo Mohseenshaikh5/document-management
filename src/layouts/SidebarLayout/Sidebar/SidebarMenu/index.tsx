@@ -174,7 +174,7 @@ function SidebarMenu() {
           component="div"
           subheader={
             <ListSubheader component="div" disableSticky>
-              Dashboards
+              {t("Dashboards")}
             </ListSubheader>
           }
         >

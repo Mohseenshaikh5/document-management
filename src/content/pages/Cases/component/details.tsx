@@ -171,7 +171,7 @@ const UpdateCaseDialog: FC<{
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle>
-        {t('Update')} {mode}
+        {t('Update')} {t(mode)}
       </DialogTitle>
 
       <DialogContent>
@@ -275,13 +275,13 @@ const UpdateCaseDialog: FC<{
       </DialogContent>
 
       <DialogActions>
-        <Button onClick={onClose}>Cancel</Button>
+        <Button onClick={onClose}>{t("Cancel")}</Button>
         <Button
           variant="contained"
           disabled={isLoading}
           onClick={handleSubmit(onSubmit)}
         >
-          {t('Update')}
+          {t('Update')} 
         </Button>
       </DialogActions>
     </Dialog>
