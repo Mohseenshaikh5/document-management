@@ -207,7 +207,7 @@ const LawyerPage = () => {
       render: (row: any) => (
         <PageButton variant="text" onClick={() => handleStatusClick(row)}>
           <AppChip
-            label={row.status ? 'Active' : 'Inactive'}
+            label={row.status ? t('Active') : t('Inactive')}
             variantType={row.status ? 'success' : 'error'}
           />
         </PageButton>
@@ -263,6 +263,8 @@ const LawyerPage = () => {
               options={option}
               control={control}
               rules={{ required: '' }}
+             sx={{marginLeft:"20px"}}
+
             />
             <FormInput
               name="serach"
@@ -326,10 +328,10 @@ const LawyerPage = () => {
       <CommonDialog
         open={openStatusDialog}
         onClose={() => setOpenStatusDialog(false)}
-        title="Change Lawyer Status?"
+        title={t("lawyer_status_alert")}
         content={statusLawyerRef.current?.full_name}
         onConfirm={confirmStatusChange}
-        confirmText="Confirm"
+        confirmText={t("Confirm")}
       />
     </>
   );

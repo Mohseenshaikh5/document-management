@@ -100,7 +100,6 @@ const ConsultationDetails = () => {
   const [openModel, setOpenModel] = useState(false)
   const [isLawyer, setIsLawyer] = useState(false)
   const [isSpecialization, setIsSpecialization] = useState(false)
-  // const [getDetails, { data, isLoading }] = useGetDetailsConsultationsMutation();
   const { data, isLoading, refetch, } = useGetDetailsConsultationsQuery(id!, { skip: !id, });
   const navigate = useNavigate()
   const [openChat, setOpenChat] = useState(false);
@@ -111,9 +110,6 @@ const ConsultationDetails = () => {
   const onhandleClose = () => {
     setUserDrawerOpen(false)
   }
-  // useEffect(() => {
-  //   if (id) getDetails(id);
-  // }, [id, getDetails]);
 
   const consultation = useMemo(() => data?.consultation, [data]);
   const client = consultation?.client;
@@ -164,7 +160,7 @@ const ConsultationDetails = () => {
       </PageTitleWrapper>
       <Container maxWidth="xl" sx={{ mt: 6 }}>
         <Grid container spacing={4}>
-          
+          {/* ---------------- Consultation & Client ---------------- */}
           <Grid item xs={12} lg={7}>
             <Grid container spacing={4}>
               {/* Consultation */}

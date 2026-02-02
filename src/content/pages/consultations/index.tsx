@@ -231,6 +231,7 @@ const totalCount = data?.count || 0;
                   fullWidth
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
+                  sx={{marginLeft:"20px"}}
                 />
 
                 <FormInputPage

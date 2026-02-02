@@ -107,6 +107,11 @@ const FaqsPage: React.FC = () => {
     setOpenModal(true);
   };
 
+  const handleOpenModel = () => {
+  setFaqForm(DEFAULT_FAQ_VALUES);   // reset first
+  setOpenModal(true);
+};
+
   const handleModalClose = () => {
     setOpenModal(false);
   };
@@ -165,7 +170,7 @@ const FaqsPage: React.FC = () => {
           title={t('faq')}
           buttonLabel={t('addNew')}
           startIcon={<PageIcons.Add />}
-          onButtonClick={() => setOpenModal(true)}
+          onButtonClick={handleOpenModel}
         />
       </PageTitleWrapper>
 
@@ -201,6 +206,7 @@ const FaqsPage: React.FC = () => {
       </Box>
 
       <DialogForm
+        key={`${openModal}-${faqForm.id ?? 'new'}`}
         open={openModal}
         title={faqForm.id ? t('editFaq') : t('addNew')}
         onClose={handleModalClose}
