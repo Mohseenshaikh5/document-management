@@ -46,8 +46,7 @@ const AddConsultationDialog: FC<Props> = ({
   const { handleSubmit, reset, control } = useForm({ defaultValues });
   const { data: lawyerList } = useGetLawyerListQuery();
   const { data: specializationList } = useGetSpecializationListQuery();
-  const [updateConsultation, { isLoading }] =
-    useUpdateConsultationsMutation();
+  const [updateConsultation, { isLoading }] = useUpdateConsultationsMutation();
 
   // Prefill form
   useEffect(() => {
@@ -104,7 +103,7 @@ const AddConsultationDialog: FC<Props> = ({
           {showLawyerOnly && (
             <Grid item xs={12}>
               <Controller
-                name={t("lawyer_id")}
+                name={"lawyer_id"}
                 control={control}
                 render={({ field }) => (
                   <TextField select label={t("Lawyer")} fullWidth {...field}>
@@ -123,7 +122,7 @@ const AddConsultationDialog: FC<Props> = ({
           {showSpecializationOnly && (
             <Grid item xs={12}>
               <Controller
-                name={t("specialization_id")}
+                name={"specialization_id"}
                 control={control}
                 render={({ field }) => (
                   <TextField select label={t("Specialization")} fullWidth {...field}>
@@ -140,7 +139,7 @@ const AddConsultationDialog: FC<Props> = ({
           {ShowStatus && (
                    <Grid item xs={12}>
                 <Controller
-                  name={t("status")}
+                  name={"status"}
                   control={control}
                   render={({ field }) => (
                     <TextField select label={t("Status")} fullWidth {...field}>
@@ -168,7 +167,7 @@ const AddConsultationDialog: FC<Props> = ({
             <>
               <Grid item xs={12}>
                 <Controller
-                  name={t("title")}
+                  name={"title"}
                   control={control}
                   render={({ field }) => (
                     <TextField label={t("Title")} fullWidth {...field} />
@@ -178,7 +177,7 @@ const AddConsultationDialog: FC<Props> = ({
 
               <Grid item xs={12}>
                 <Controller
-                  name={t("description")}
+                  name={"description"}
                   control={control}
                   render={({ field }) => (
                     <TextField

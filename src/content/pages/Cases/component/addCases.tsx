@@ -101,7 +101,10 @@ useEffect(() => {
     };
     try {
       if (UpdateData?.id) {
-        await updateCase({ id: UpdateData.id, ...payload }).unwrap();
+        await updateCase({
+          id: UpdateData.id,
+          data: payload
+        }).unwrap();
         showToast('success', 'Case updated successfully');
       } else {
         await createCase(payload).unwrap();

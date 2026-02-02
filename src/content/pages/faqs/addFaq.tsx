@@ -45,12 +45,24 @@ const DialogForm: React.FC<DialogFormProps> = ({
     },
   });
 
-  useEffect(() => {
-    reset(initialValues);
-  }, [initialValues, reset]);
+
+const handleClose = () => {
+  reset({
+    question_en: "",
+    question_ar: "",
+    answer_en: "",
+    answer_ar: "",
+  });
+  onClose();
+};
+
+
+useEffect(() => {
+  reset(initialValues);
+}, [initialValues, reset]);
 
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="md">
+    <Dialog open={open} onClose={handleClose} fullWidth maxWidth="md">
       <DialogTitle>{title}</DialogTitle>
 
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -105,7 +117,7 @@ const DialogForm: React.FC<DialogFormProps> = ({
         </DialogContent>
 
         <DialogActions>
-          <PageButton onClick={onClose} variant="outlined">
+          <PageButton onClick={handleClose} variant="outlined">
            { t("Cancel")}
           </PageButton>
           <PageButton type="submit" variant="contained" color="primary">

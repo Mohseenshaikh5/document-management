@@ -326,6 +326,8 @@ const Cases = () => {
                 control={control}
                 label={t('Search Cases')}
                 rules={{}}
+                sx={{marginLeft:"20px"}}
+
               />
       
                       <FormInputPage
