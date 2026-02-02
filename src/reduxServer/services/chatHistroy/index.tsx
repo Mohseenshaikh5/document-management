@@ -17,7 +17,7 @@ export const ChatHistroyApiFetching = createApi({
 
       headers.set("Content-Type", "application/json");
       if (token) {
-        headers.set("Authorization", `${token}`);
+        headers.set("Authorization", `Bearer ${token}`);
       }
 
       return headers;
