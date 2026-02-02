@@ -1,23 +1,24 @@
-import React, { useMemo, useState } from "react";
-import { Box, Card, Container } from "@mui/material";
-import { useTranslation } from "react-i18next";
+import React, { useMemo, useState } from 'react';
+import { Box, Card, Container } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
-import { PageIcons } from "../../../assets/icons";
-import Accordions from "../../../components/Accordion";
-import PageTitleWrapper from "../../../components/PageTitleWrapper";
-import PageHeader from "../../../components/pageHeader";
-import DialogForm from "./addFaq";
-import Loader from "../../../components/Loader";
-import CommonDialog from "../../../utils/commenModel";
-import { showToast } from "../../../utils/toastfy";
+import { PageIcons } from '../../../assets/icons';
+import Accordions from '../../../components/Accordion';
+import PageTitleWrapper from '../../../components/PageTitleWrapper';
+import PageHeader from '../../../components/pageHeader';
+import DialogForm from './addFaq';
+import Loader from '../../../components/Loader';
+import CommonDialog from '../../../utils/commenModel';
+import { showToast } from '../../../utils/toastfy';
 
 import {
   useDeleteFaqMutation,
   useGetFaqListQuery,
   usePostFaqMutation,
-  useUpdateFaqMutation,
-} from "../../../reduxServer/services/faqs";
-import NoDataFound from "../../../components/NoDataFpound";
+  useUpdateFaqMutation
+} from '../../../reduxServer/services/faqs';
+import NoDataFound from '../../../components/NoDataFound';
+import Paginations from 'src/components/Pagination/Pagination';
 
 /* ===================== TYPES ===================== */
 
@@ -37,14 +38,16 @@ interface DeleteTarget {
 /* ===================== CONSTANTS ===================== */
 
 const DEFAULT_FAQ_VALUES: FaqFormValues = {
-  id: "",
-  question_en: "",
-  question_ar: "",
-  answer_en: "",
-  answer_ar: "",
+  id: '',
+  question_en: '',
+  question_ar: '',
+  answer_en: '',
+  answer_ar: ''
 };
 
 /* ===================== COMPONENT ===================== */
+
+const ITEMS_PER_PAGE = 10;
 
 const FaqsPage: React.FC = () => {
   const { t } = useTranslation();
@@ -53,6 +56,7 @@ const FaqsPage: React.FC = () => {
   const [faqForm, setFaqForm] = useState<FaqFormValues>(DEFAULT_FAQ_VALUES);
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
   const [openAlert, setOpenAlert] = useState(false);
+  const [page, setPage] = useState(1);
 
   const { data, isLoading, refetch } = useGetFaqListQuery();
   const [addFaq] = usePostFaqMutation();
@@ -61,31 +65,31 @@ const FaqsPage: React.FC = () => {
 
   /* ===================== MEMOIZED FAQ LIST ===================== */
 
-const faqList = useMemo(() => {
-  if (!data?.data) return [];
+  const faqList =
+    data?.data.flatMap((faq: any) => [
+      {
+        id: faq.id,
+        title: faq.question_en,
+        Sub_title: '',
+        content: faq.answer_en,
+        Sub_content: '',
+        lang: 'en',
+        full: faq
+      },
+      {
+        id: faq.id,
+        title: faq.question_ar,
+        Sub_title: '',
+        content: faq.answer_ar,
+        Sub_content: '',
+        lang: 'ar',
+        full: faq
+      }
+    ]) || [];
 
-  return data?.data.flatMap((faq: any) => [
-    {
-      id: faq.id,
-      title: faq.question_en,
-      Sub_title: "",
-      content: faq.answer_en,
-      Sub_content: "",
-      lang: "en",
-      full: faq,
-    },
-    {
-      id: faq.id,
-      title: faq.question_ar,
-      Sub_title: "",
-      content: faq.answer_ar,
-      Sub_content: "",
-      lang: "ar",
-      full: faq,
-    },
-  ]);
-}, [data]);
-
+  const paginatedfaqList = useMemo(() => {
+    return faqList.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
+  }, [faqList, page]);
 
   /* ===================== HANDLERS ===================== */
 
@@ -97,14 +101,18 @@ const faqList = useMemo(() => {
       question_en: full.question_en,
       question_ar: full.question_ar,
       answer_en: full.answer_en,
-      answer_ar: full.answer_ar,
+      answer_ar: full.answer_ar
     });
 
     setOpenModal(true);
   };
 
+  const handleOpenModel = () => {
+  setFaqForm(DEFAULT_FAQ_VALUES);   // reset first
+  setOpenModal(true);
+};
+
   const handleModalClose = () => {
-    resetForm();
     setOpenModal(false);
   };
 
@@ -116,12 +124,13 @@ const faqList = useMemo(() => {
 
       const res = await action.unwrap();
 
-      showToast("success", res.message);
+      showToast('success', res.message);
       refetch();
+      setFaqForm(DEFAULT_FAQ_VALUES)
       handleModalClose();
     } catch (err: any) {
-      console.error("FAQ Submit Error:", err);
-      showToast("error", err?.data?.message || t("somethingWentWrong"));
+      console.error('FAQ Submit Error:', err);
+      showToast('error', err?.data?.message || t('somethingWentWrong'));
       handleModalClose();
     }
   };
@@ -129,7 +138,7 @@ const faqList = useMemo(() => {
   const handleDeleteClick = (item: any) => {
     setDeleteTarget({
       id: item.id,
-      question: item.title,
+      question: item.title
     });
     setOpenAlert(true);
   };
@@ -139,49 +148,67 @@ const faqList = useMemo(() => {
 
     try {
       const res = await deleteFaq(deleteTarget.id).unwrap();
-      showToast("success", res.message);
+      showToast('success', res.message);
       refetch();
     } catch {
-      showToast("error", t("deleteFailed"));
+      showToast('error', t('deleteFailed'));
     } finally {
       setOpenAlert(false);
       setDeleteTarget(null);
     }
   };
   if (isLoading) {
-    return <Loader  />;
+    return <Loader />;
   }
-    if (!data?.data) {
-      return <NoDataFound />; // OR <PageNotFound />
-    }
+
   /* ===================== RENDER ===================== */
 
   return (
     <>
       <PageTitleWrapper>
         <PageHeader
-          title={t("faq")}
-          buttonLabel={t("addNew")}
+          title={t('faq')}
+          buttonLabel={t('addNew')}
           startIcon={<PageIcons.Add />}
-          onButtonClick={() => setOpenModal(true)}
+          onButtonClick={handleOpenModel}
         />
       </PageTitleWrapper>
 
-      <Box sx={{ height: "calc(100vh - 180px)", overflowY: "auto", p: 2 }}>
-        <Container maxWidth="lg">
-            <Card sx={{ minHeight: 500 }}>
-              <Accordions
-                items={faqList}
-                onEdit={handleEdit}
-                onDelete={handleDeleteClick}
-              />
-            </Card>
+      <Box sx={{ height: 'calc(100vh - 180px)', overflowY: 'auto', p: 2 }}>
+        <Container maxWidth="xl">
+          <>
+        
+          <Card sx={{ minHeight: 500 }}>
+            {faqList?.length === 0?(
+              <>
+              <NoDataFound />
+              </>
+            ):(
+              <>
+                  <Accordions
+              items={paginatedfaqList}
+              onEdit={handleEdit}
+              onDelete={handleDeleteClick}
+            />
+              </>
+            )
+            }
+        
+          </Card>
+                  <Paginations
+                          page={page}
+                          totalItems={faqList.length}
+                          itemsPerPage={ITEMS_PER_PAGE}
+                          onChange={setPage}
+                        />
+                          </>
         </Container>
       </Box>
 
       <DialogForm
+        key={`${openModal}-${faqForm.id ?? 'new'}`}
         open={openModal}
-        title={faqForm.id ? t("editFaq") : t("addNew")}
+        title={faqForm.id ? t('editFaq') : t('addNew')}
         onClose={handleModalClose}
         onSubmit={handleSubmit}
         initialValues={faqForm}
@@ -190,10 +217,11 @@ const faqList = useMemo(() => {
       <CommonDialog
         open={openAlert}
         onClose={() => setOpenAlert(false)}
-        title={t("confirmDelete")}
+        title={t('deleteConform')}
         content={deleteTarget?.question}
         onConfirm={confirmDelete}
-        confirmText={t("confirm")}
+        confirmText={t('Confirm')}
+        cancelText={t('Cancel')}
       />
     </>
   );

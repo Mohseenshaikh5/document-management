@@ -14,8 +14,10 @@ import { useUpdateProfileMutation } from ".././../../../reduxServer/services/use
 import { showToast } from "../../../../utils/toastfy";
 import FormInput from "../../../../components/FormFields/FormFields";
 import PageButton from "../../../../components/PageButton";
+import { useTranslation } from "react-i18next";
 
 const UpdateProfileDialog = ({ open, onClose, userData }) => {
+    const { t } = useTranslation();
     const ImgUrl = apiUrl?.imgUrl
     const [updateProfileData] = useUpdateProfileMutation()
     const [isLoading,setIsLoading] = useState(false)
@@ -87,7 +89,7 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
 
     return (
         <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-            <DialogTitle>Update Profile</DialogTitle>
+            <DialogTitle>{t('Update Profile')}</DialogTitle>
 
             <DialogContent>
                 <Box
@@ -100,11 +102,11 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
                 >
                     <Box display="flex" alignItems="center" gap={2}>
                         <Avatar
-                            src={photo?.[0] ? URL.createObjectURL(photo[0]) : ImgUrl + userData?.photo}
+                            src={photo?.[0] ? URL.createObjectURL(photo[0]) :userData?.photo}
                             sx={{ width: 64, height: 64 }}
                         />
                         <Button variant="outlined" component="label">
-                            Upload Photo
+                            {t('Upload Photo')}
                             <input
                                 hidden
                                 type="file"
@@ -115,44 +117,44 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
                     </Box>
 
                     <FormInput
-                        label="First Name"
+                        label={t("First Name")}
                         name="first_name"
                         control={control}
-                        rules={{ required: "First name required" }}
+                        rules={{ required: t("First name required") }}
                     />
 
 
                     <FormInput
-                        label="Last Name"
+                        label={t("Last Name")}
                         name="last_name"
-                        rules={{ required: "Last name required" }}
+                        rules={{ required: t("Last name required") }}
                         control={control}
                     />
 
                     <FormInput
-                        label="Email"
+                        label={t("Email")}
                         name="email"
-                        rules={{ required: "email is required" }}
+                        rules={{ required: t("email is required") }}
                         control={control}
                     />
 
                     <FormInput
-                        label="Mobile"
+                        label={t("Mobile")}
                         name="mobile"
-                        rules={{ required: "Mobile is required" }}
+                        rules={{ required: t("Mobile is required") }}
                         control={control}
                     />
 
                     <FormInput
-                        label="Address"
+                        label={t("Address")}
                         name="address"
-                        rules={{ required: "Address is required" }}
+                        rules={{ required: t("Address is required") }}
                         control={control}
                     />
                     <FormInput
-                        label="City"
+                        label={t("City")}
                         name="city"
-                        rules={{ required: "City is required" }}
+                        rules={{ required: t("City is required") }}
                         control={control}
 
                     />
@@ -160,10 +162,10 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
                     <DialogActions>
 
                         <PageButton onClick={onClose} variant="outlined">
-                            Cancel
+                            {t("Cancel")}
                         </PageButton>
                         <PageButton type="submit" variant="contained" loading={isLoading}>
-                            Update Profile
+                            {t("Update Profile")}
                         </PageButton>
                        
                     </DialogActions>

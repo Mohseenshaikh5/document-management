@@ -1,36 +1,43 @@
 import React from "react";
-import Pagination from "@mui/material/Pagination";
-import Stack from "@mui/material/Stack";
+import { Pagination, Stack, Typography } from "@mui/material";
 
-interface MuiPaginationProps {
-  currentPage: number;
+interface PaginationProps {
+  page: number;
   totalItems: number;
-  itemsPerPage: number;
-  onPageChange: (page: number) => void;
+  itemsPerPage?: number;
+  onChange: (page: number) => void;
 }
 
-const Paginations: React.FC<MuiPaginationProps> = ({
-  currentPage,
+const Paginations: React.FC<PaginationProps> = ({
+  page,
   totalItems,
-  itemsPerPage,
-  onPageChange,
+  itemsPerPage = 10,
+  onChange,
 }) => {
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  const totalPages = Math.max(
+    1,
+    Math.ceil(totalItems / itemsPerPage)
+  );
 
   if (totalPages <= 1) return null;
 
   return (
-    <Stack spacing={2} alignItems="center" mt={3}>
+    <Stack spacing={1.5} alignItems="center" mt={4}>
       <Pagination
         count={totalPages}
-        page={currentPage}
-        onChange={(_, page) => onPageChange(page)}
-        variant="outlined"
+        page={page}
+        onChange={(_, value) => onChange(value)}
         color="primary"
         shape="rounded"
         showFirstButton
         showLastButton
+        siblingCount={1}
+        boundaryCount={1}
       />
+
+      <Typography variant="caption" color="text.secondary">
+        Page {page} of {totalPages}
+      </Typography>
     </Stack>
   );
 };

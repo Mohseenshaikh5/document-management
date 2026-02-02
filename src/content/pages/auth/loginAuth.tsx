@@ -2,8 +2,7 @@ import {
   Box,
   Card,
   Typography,
-  TextField,
-  Button,
+
   Link,
   Grid
 } from "@mui/material";
@@ -24,6 +23,9 @@ import { useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { setAccessTkenSession, setAccountSession } from "../../../utils/session";
+import PageButton from "src/components/PageButton";
+import PageTypography from "src/components/PageTypography/PageTypography";
+import FormInput from "src/components/FormFields/FormFields";
 
 
 
@@ -59,7 +61,8 @@ const LoginAuth = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
+    control
   } = useForm<LoginForm>({
     resolver: yupResolver(schema) as any
   });
@@ -111,47 +114,58 @@ const LoginAuth = () => {
             borderRadius: 1,
           }}
         >
-         
-          <Typography variant="h3" fontWeight={700}>
-            {t("Sign_in")}
-          </Typography>
 
-          <Typography
+          <PageTypography variant="h3" fontWeight={700}>
+            {t("Sign_in")}
+          </PageTypography>
+
+          <PageTypography
             variant="subtitle1"
             sx={{ color: theme.palette.text.secondary, mt: 1, mb: 4 }}
           >
             {t("signTitle")}
-          </Typography>
+          </PageTypography>
 
 
 
           <form onSubmit={handleSubmit(onSubmit)}>
 
-            <TextField
-              fullWidth
-              label={t("email_address")}
+            {/* <FormInput
+              name="username"
               type="email"
               variant="outlined"
-              {...register("username")}
+              rules={{ ...register("username") }}
               error={Boolean(errors.username)}
               helperText={errors.username?.message}
+              control={control}
               sx={{
                 mb: 3,
                 "& .MuiInputBase-root": {
                   backgroundColor: theme.palette.background.default
                 }
               }}
-            />
+            /> */}
 
-            
-            <TextField
-              fullWidth
+                           <FormInput
+                                name="username"
+                                label={t("email_address")}
+                                type="email"
+                                control={control}
+                                rules={{ required: "email is Required" }}
+                                  sx={{
+                mb: 3,
+                "& .MuiInputBase-root": {
+                  backgroundColor: theme.palette.background.default
+                }
+              }}
+                            />
+
+            <FormInput
+              name={"password"}
               label={t("passWord")}
               type={showPassword ? "text" : "password"}
-              variant="outlined"
-              {...register("password")}
-              error={Boolean(errors.password)}
-              helperText={errors.password?.message}
+               rules={{ required: "password is Required" }}
+              control={control}
               sx={{
                 mb: 2,
                 "& .MuiInputBase-root": {
@@ -187,7 +201,7 @@ const LoginAuth = () => {
             </Grid>
 
 
-            <Button
+            <PageButton
               fullWidth
               variant="contained"
               type="submit"
@@ -200,20 +214,22 @@ const LoginAuth = () => {
                 backgroundColor: theme.palette.primary.main,
                 ":hover": { backgroundColor: theme.palette.primary.dark }
               }}
+              disabled={isLoading}
+              loading={isLoading}
             >
               {isLoading ? `${t("Sign_in")}...` : t("Sign_in")}
-            </Button>
+            </PageButton>
           </form>
           <Box mt={2}
             textAlign={{ xs: "center", sm: "center" }}
 
           >
-            <Typography variant="h5">
+            <PageTypography variant="h5">
               {t("creatAccount")}
               <Link
                 href="/account/signUp" underline="always"
                 sx={{ color: theme.palette.primary.main }}>{t("Sign_up")}</Link>
-            </Typography>
+            </PageTypography>
           </Box>
         </Card>
       </Box>

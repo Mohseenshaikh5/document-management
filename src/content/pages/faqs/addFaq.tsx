@@ -11,6 +11,7 @@ import {
 import { useForm } from "react-hook-form";
 import FormInput from "../../../components/FormFields/FormFields";
 import PageButton from "../../../components/PageButton/index";
+import { t } from "i18next";
 
 interface DialogFormProps {
   open: boolean;
@@ -44,12 +45,24 @@ const DialogForm: React.FC<DialogFormProps> = ({
     },
   });
 
-  useEffect(() => {
-    reset(initialValues);
-  }, [initialValues, reset]);
+
+const handleClose = () => {
+  reset({
+    question_en: "",
+    question_ar: "",
+    answer_en: "",
+    answer_ar: "",
+  });
+  onClose();
+};
+
+
+useEffect(() => {
+  reset(initialValues);
+}, [initialValues, reset]);
 
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="md">
+    <Dialog open={open} onClose={handleClose} fullWidth maxWidth="md">
       <DialogTitle>{title}</DialogTitle>
 
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -59,8 +72,8 @@ const DialogForm: React.FC<DialogFormProps> = ({
               <FormInput
                 name="question_en"
                 fullWidth
-                label="Question (English)"
-                rules={{ required: "This Field is Required" }}
+                label={t("QuestionEnglish")}
+                rules={{ required: t("This Field is Required") }}
                 control={control}
               />
             </Grid>
@@ -69,9 +82,9 @@ const DialogForm: React.FC<DialogFormProps> = ({
               <FormInput
                 fullWidth
                 name="question_ar"
-                label="Question (Arabic)"
+                label={t("QuestionArabic")}
                 control={control}
-                rules={{ required: "This Field is Required" }}
+                rules={{ required: t("This Field is Required") }}
 
               />
             </Grid>
@@ -83,8 +96,8 @@ const DialogForm: React.FC<DialogFormProps> = ({
                 name="answer_en"
                 rows={3}
                 control={control}
-                label="Answer (English)"
-                rules={{ required: "This Field is Required" }}
+                label={t("AnswerEnglish")}
+                rules={{ required: t("This Field is Required") }}
               />
             </Grid>
 
@@ -95,8 +108,8 @@ const DialogForm: React.FC<DialogFormProps> = ({
                 multiline
                 rows={3}
                 control={control}
-                label="Answer (Arabic)"
-                rules={{ required: "This Field isRequired" }}
+                label={t("AnswerArabic")}
+                rules={{ required: t("This Field is Required") }}
 
               />
             </Grid>
@@ -104,11 +117,11 @@ const DialogForm: React.FC<DialogFormProps> = ({
         </DialogContent>
 
         <DialogActions>
-          <PageButton onClick={onClose} variant="outlined">
-            Cancel
+          <PageButton onClick={handleClose} variant="outlined">
+           { t("Cancel")}
           </PageButton>
           <PageButton type="submit" variant="contained" color="primary">
-            Save
+            {t("Save")}
           </PageButton>
         </DialogActions>
       </form>

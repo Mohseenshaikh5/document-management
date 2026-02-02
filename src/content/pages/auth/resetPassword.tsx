@@ -1,13 +1,10 @@
 import {
   Box,
   Card,
-  Typography,
-  TextField,
-  Button,
   IconButton,
   InputAdornment
 } from '@mui/material';
-import { Visibility, VisibilityOff } from '@mui/icons-material';
+import { RemoveFromQueue, Visibility, VisibilityOff } from '@mui/icons-material';
 import { Helmet } from 'react-helmet-async';
 import { useTheme } from '@mui/material';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -18,6 +15,9 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { showToast } from 'src/utils/toastfy';
 import { useResetPasswordMutation } from 'src/reduxServer/services/auth/auth';
 import { useTranslation } from 'react-i18next';
+import PageTypography from 'src/components/PageTypography/PageTypography';
+import FormInput from 'src/components/FormFields/FormFields';
+import PageButton from 'src/components/PageButton';
 
 interface ResetForm {
   password: string;
@@ -29,7 +29,7 @@ const ResetPassword = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  
+
   const [fetchResetPassword, { isLoading }] = useResetPasswordMutation();
 
   const location = useLocation() as { state: { email: string; code: string } };
@@ -55,12 +55,12 @@ const ResetPassword = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors }
+    formState: { errors }, control
   } = useForm<ResetForm>({
     resolver: yupResolver(schema) as any
   });
 
-  
+
   const onSubmit = async (data: ResetForm) => {
     try {
       const body = { email, code, password: data.password };
@@ -98,24 +98,25 @@ const ResetPassword = () => {
             borderRadius: 1
           }}
         >
-          <Typography variant="h3" fontWeight={700}>
+          <PageTypography variant="h3" fontWeight={700}>
             {t('Reset Password')}
-          </Typography>
+          </PageTypography>
 
-          <Typography
+          <PageTypography
             sx={{ color: theme.palette.text.secondary, mt: 1, mb: 4 }}
           >
             {t('Enter new password')}
-          </Typography>
+          </PageTypography>
 
           <form onSubmit={handleSubmit(onSubmit)}>
-          
-            <TextField
-              fullWidth
+
+            <FormInput
+              name={"password"}
               label={t('New password')}
               type={showPassword ? 'text' : 'password'}
               variant="outlined"
-              {...register('password')}
+              rules={{ ...register('password') }}
+              control={control}
               error={Boolean(errors.password)}
               helperText={errors.password?.message}
               sx={{
@@ -140,13 +141,14 @@ const ResetPassword = () => {
               }}
             />
 
-          
-            <TextField
-              fullWidth
+
+            <FormInput
+              name={"confirmPassword"}
               label={t('Confirm password')}
               type={showConfirmPassword ? 'text' : 'password'}
               variant="outlined"
-              {...register('confirmPassword')}
+              rules={{ ...register('confirmPassword') }}
+              control={control}
               error={Boolean(errors.confirmPassword)}
               helperText={errors.confirmPassword?.message}
               sx={{
@@ -177,7 +179,7 @@ const ResetPassword = () => {
               }}
             />
 
-            <Button
+            <PageButton
               fullWidth
               variant="contained"
               type="submit"
@@ -192,7 +194,7 @@ const ResetPassword = () => {
               }}
             >
               {isLoading ? 'Updating...' : t('reset_PassWord')}
-            </Button>
+            </PageButton>
           </form>
         </Card>
       </Box>

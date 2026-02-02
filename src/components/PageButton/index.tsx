@@ -1,6 +1,7 @@
 import { Button, CircularProgress } from "@mui/material";
 import { ReactNode, useState } from "react";
 import { SxProps, Theme } from "@mui/material/styles";
+import { useTheme } from "@mui/material";
 
 
 interface AppButtonProps {
@@ -16,7 +17,7 @@ interface AppButtonProps {
   confirm?: boolean;
   confirmText?: string;
   onClick?: () => void;
-  sx?: SxProps<Theme>; 
+  sx?: SxProps<Theme>;
 }
 
 const PageButton = ({
@@ -32,10 +33,10 @@ const PageButton = ({
   confirm = false,
   confirmText = "Are you sure?",
   onClick,
-  sx,  
+  sx,
 }: AppButtonProps) => {
   const [confirmed, setConfirmed] = useState(false);
-
+  const theme = useTheme();
   const handleClick = () => {
     if (confirm && !confirmed) {
       setConfirmed(true);
@@ -55,9 +56,16 @@ const PageButton = ({
       startIcon={!loading ? startIcon : undefined}
       endIcon={!loading ? endIcon : undefined}
       onClick={handleClick}
-         sx={{
-        textTransform: "none", 
-        ...sx,                 
+      
+      sx={{
+        textTransform: "none",
+        
+      
+        fontSize: "1rem",
+        borderRadius: 2,
+        // backgroundColor: theme.palette.primary.main,
+        ":hover": { backgroundColor: theme.palette.primary.dark },
+        ...sx,
       }}
     >
       {loading ? (

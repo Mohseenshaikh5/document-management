@@ -27,6 +27,7 @@ import { useDispatch } from "react-redux";
 import { logout } from "../../../../reduxServer/slices/userSlice";
 import { getUserBasicDetails } from '../../../../utils/session';
 import { apiUrl } from '../../../../utils/apis';
+import { useTranslation } from 'react-i18next';
 
 const UserBoxButton = styled(Button)(
   ({ theme }) => `
@@ -66,10 +67,11 @@ const UserBoxDescription = styled(Typography)(
 function HeaderUserbox() {
   const navigete = useNavigate()
   const userProfile = getUserBasicDetails()
+  const { t } = useTranslation(); 
 
   const user = {
     name: `${userProfile?.first_name} ${userProfile?.last_name}`,
-    avatar:apiUrl?.imgUrl+userProfile?.pic,
+    avatar:userProfile?.pic,
     jobtitle: userProfile?.mobile
   };
 
@@ -94,7 +96,7 @@ function HeaderUserbox() {
   return (
     <>
       <UserBoxButton color="secondary" ref={ref} onClick={handleOpen}>
-        <Avatar variant="rounded" alt={user.name} src={user.avatar} />
+        <Avatar variant="rounded" alt={user.name} src={user.avatar} style={{marginLeft:"10px"}} />
         <Hidden mdDown>
           <UserBoxText>
             <UserBoxLabel variant="body1">{user.name}</UserBoxLabel>
@@ -133,26 +135,14 @@ function HeaderUserbox() {
         <List sx={{ p: 1 }} component="nav">
           <ListItem button to="/page/userProfile" component={NavLink}>
             <AccountBoxTwoToneIcon fontSize="small" />
-            <ListItemText primary="My Profile" />
-          </ListItem>
-          <ListItem button to="/dashboards/messenger" component={NavLink}>
-            <InboxTwoToneIcon fontSize="small" />
-            <ListItemText primary="Messenger" />
-          </ListItem>
-          <ListItem
-            button
-            to="/management/profile/settings"
-            component={NavLink}
-          >
-            <AccountTreeTwoToneIcon fontSize="small" />
-            <ListItemText primary="Account Settings" />
+            <ListItemText primary={t("My Profile")} />
           </ListItem>
         </List>
         <Divider />
         <Box sx={{ m: 1 }}>
           <Button color="primary" fullWidth onClick={handleLogout}>
             <LockOpenTwoToneIcon sx={{ mr: 1 }} />
-            Sign out
+            {t("Sign out")}
           </Button>
         </Box>
       </Popover>

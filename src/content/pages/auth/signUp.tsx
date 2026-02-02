@@ -1,15 +1,15 @@
 import {
     Box,
     Card,
-    Typography,
     TextField,
     Button,
     Link,
     Grid,
     Stack,
     FormControlLabel,
-    Radio, 
-    RadioGroup, 
+    Radio,
+    RadioGroup,
+    Container,
 } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -27,6 +27,9 @@ import { useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useSignUpMutation } from "src/reduxServer/services/auth/auth";
+import PageTypography from "src/components/PageTypography/PageTypography";
+import FormInput from "src/components/FormFields/FormFields";
+import PageButton from "src/components/PageButton";
 
 
 
@@ -63,9 +66,9 @@ const SignUpAuth = () => {
     const schema = Yup.object({
         first_name: Yup.string().required(t("firstName_required")),
         last_name: Yup.string().required(t("lastName_required")),
-        mobile: Yup.string().required(t("mobileNo_required")),
+        mobile: Yup.string().required(t("mobile_number_is_required")),
         email: Yup.string().email(t("invalid_Email")).required(t("email_required")),
-        gender: Yup.string().required(t("gender required")),
+        gender: Yup.string().required(t("gender_required")),
         password: Yup.string().required(t("password_required")),
     }).required();
 
@@ -83,12 +86,12 @@ const SignUpAuth = () => {
     const onSubmit = async (data: LoginForm) => {
         const payload = {
             first_name: data.first_name,
-            last_name:data.last_name,
-            mobile:data.mobile,
-            email:data.email,
+            last_name: data.last_name,
+            mobile: data.mobile,
+            email: data.email,
             password: data.password,
-            gender:data.gender
-            
+            gender: data.gender
+
         };
 
         try {
@@ -96,7 +99,7 @@ const SignUpAuth = () => {
 
             if (res.code === 200) {
 
-                showToast("success",res.msg || "Account created successfully");
+                showToast("success", res.msg || "Account created successfully");
                 navigate("/account/login");
             } else {
                 showToast("error", res.msg || "SignUp failed");
@@ -123,6 +126,7 @@ const SignUpAuth = () => {
                     p: 2
                 }}
             >
+             
                 <Card
                     sx={{
                         width: "100%",
@@ -132,29 +136,28 @@ const SignUpAuth = () => {
                     }}
                 >
                     {/* Heading */}
-                    <Typography variant="h3" fontWeight={700}>
+                    <PageTypography variant="h3" fontWeight={700}>
                         {t("Sign_up")}
-                    </Typography>
+                    </PageTypography>
 
-                    <Typography
+                    <PageTypography
                         variant="subtitle1"
                         sx={{ color: theme.palette.text.secondary, mt: 1, mb: 4 }}
                     >
                         {t("signUpTitle")}
-                    </Typography>
+                    </PageTypography>
 
 
 
                     <form onSubmit={handleSubmit(onSubmit)}>
 
-                        <TextField
-                            fullWidth
-                            label={t("first_name")}
-                            type="text"
+                        <FormInput
+                                    name="first_name"
+                                label={t("first_name")}
+                                type="text"
+                                control={control}
+                                rules={{ required: "first_name is Required" }}
                             variant="outlined"
-                            {...register("first_name")}
-                            error={Boolean(errors.first_name)}
-                            helperText={errors.first_name?.message}
                             sx={{
                                 mb: 3,
                                 "& .MuiInputBase-root": {
@@ -163,14 +166,14 @@ const SignUpAuth = () => {
                             }}
                         />
 
-                        <TextField
-                            fullWidth
+                        <FormInput
+                            name={"last_name"}
                             label={t("last_name")}
                             type="text"
                             variant="outlined"
-                            {...register("last_name")}
-                            error={Boolean(errors.last_name)}
-                            helperText={errors.last_name?.message}
+                            rules={{ required: "last_name is Required" }}
+
+                            control={control}
                             sx={{
                                 mb: 3,
                                 "& .MuiInputBase-root": {
@@ -181,14 +184,13 @@ const SignUpAuth = () => {
 
 
 
-                        <TextField
-                            fullWidth
+                        <FormInput
+                            name={"email"}
                             label={t("email_address")}
                             type="email"
                             variant="outlined"
-                            {...register("email")}
-                            error={Boolean(errors.email)}
-                            helperText={errors.email?.message}
+                            rules={{ required: "email is Required" }}
+                            control={control}
                             sx={{
                                 mb: 3,
                                 "& .MuiInputBase-root": {
@@ -197,14 +199,13 @@ const SignUpAuth = () => {
                             }}
                         />
 
-                        <TextField
-                            fullWidth
+                        <FormInput
+                            name={"mobile"}
                             label={t("mobile")}
                             type="text"
                             variant="outlined"
-                            {...register("mobile")}
-                            error={Boolean(errors.mobile)}
-                            helperText={errors.mobile?.message}
+                            rules={{ required: "mobile is Required" }}
+                            control={control}
                             sx={{
                                 mb: 3,
                                 "& .MuiInputBase-root": {
@@ -212,16 +213,16 @@ const SignUpAuth = () => {
                                 }
                             }}
                         />
+                            
 
                         {/* Password */}
-                        <TextField
-                            fullWidth
+                        <FormInput
+                            name={"password"}
                             label={t("passWord")}
                             type={showPassword ? "text" : "password"}
                             variant="outlined"
-                            {...register("password")}
-                            error={Boolean(errors.password)}
-                            helperText={errors.password?.message}
+                            rules={{ required: "password is Required" }}
+                            control={control}
                             sx={{
                                 mb: 2,
                                 "& .MuiInputBase-root": {
@@ -240,36 +241,36 @@ const SignUpAuth = () => {
                         />
 
                         <Stack spacing={2}>
-                            <label>Gender</label>
+                            <label>{t("Gender")}</label>
 
                             <Controller
                                 name="gender"
                                 control={control}
-                                rules={{ required: "Gender is required" }}
+                                rules={{ required: t("Gender is required") }}
                                 render={({ field }) => (
                                     <RadioGroup {...field} row>
                                         <FormControlLabel
                                             value="M"
                                             control={<Radio />}
-                                            label="Male"
+                                            label={t("Male")}
                                         />
                                         <FormControlLabel
                                             value="F"
                                             control={<Radio />}
-                                            label="Female"
+                                            label={t("Female")}
                                         />
                                     </RadioGroup>
                                 )}
                             />
 
                             {errors.gender && (
-                                <Typography color="error">
+                                <PageTypography color="error">
                                     {errors.gender.message}
-                                </Typography>
+                                </PageTypography>
                             )}
                         </Stack>
 
-                        <Button
+                        <PageButton
                             fullWidth
                             variant="contained"
                             type="submit"
@@ -284,7 +285,7 @@ const SignUpAuth = () => {
                             }}
                         >
                             {isLoading ? `${t("Sign_up")}...` : t("Sign_up")}
-                        </Button>
+                        </PageButton>
                     </form>
                     <Grid container alignItems="center" sx={{ mt: 1, mb: 3 }}>
                         <Grid item xs={12} sm={7}>
@@ -297,17 +298,19 @@ const SignUpAuth = () => {
                             // lg={5}
                             textAlign={{ xs: "center", sm: "center" }}
                         >
-                            <Typography variant="h5">
+                            <PageTypography variant="h5">
                                 {t("signIn_Account")}
 
                                 <Link
                                     href="/account/login" underline="always"
                                     sx={{ color: theme.palette.primary.main }}>{t("Sign_in")}</Link>
-                            </Typography>
+                            </PageTypography>
                         </Grid>
                     </Grid>
                 </Card>
-            </Box>
+            
+        </Box >
+            
         </>
     );
 };

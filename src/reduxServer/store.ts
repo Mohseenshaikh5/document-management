@@ -8,6 +8,10 @@ import { specializationsApiFetching } from "./services/specializations";
 import { ConsultationsApiFetching } from "./services/consultations";
 import { profileApi } from "./services/userAccount";
 import { lawyerApi } from "./services/lawyer";
+import { bannerApi } from "./services/banner";  
+import { ChatHistroyApiFetching } from "./services/chatHistroy";
+import { casesApi } from "./services/Cases";
+import { notificationApi } from "./services/notifications";
 
 export const store = configureStore({
 
@@ -21,6 +25,10 @@ export const store = configureStore({
      [ConsultationsApiFetching.reducerPath]: ConsultationsApiFetching.reducer,
      [profileApi.reducerPath]: profileApi.reducer,
      [lawyerApi.reducerPath]: lawyerApi.reducer,
+     [bannerApi.reducerPath]: bannerApi.reducer,
+     [ChatHistroyApiFetching.reducerPath]: ChatHistroyApiFetching.reducer,
+     [casesApi.reducerPath]: casesApi.reducer,
+      [notificationApi.reducerPath]: notificationApi.reducer,
 
 
 
@@ -35,7 +43,10 @@ export const store = configureStore({
       ConsultationsApiFetching.middleware,
       profileApi.middleware,
       lawyerApi.middleware,
-
+      bannerApi.middleware,
+      ChatHistroyApiFetching.middleware,
+      casesApi.middleware,
+      notificationApi.middleware
 
     ),
 });

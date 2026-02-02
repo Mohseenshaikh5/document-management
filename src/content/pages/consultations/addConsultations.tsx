@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { FC, useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -7,164 +7,205 @@ import {
   Button,
   Grid,
   TextField,
-  MenuItem
+  MenuItem,
 } from "@mui/material";
-
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as Yup from "yup";
-
-// ----------- Yup Schema -----------
-const schema = Yup.object().shape({
-  client_id: Yup.string().required("Client ID is required"),
-  lawyer_id: Yup.string().required("Lawyer ID is required"),
-  title: Yup.string().required("Title is required"),
-  description: Yup.string().required("Description is required"),
-  consultation_type: Yup.string().required("Consultation type is required"),
-  status: Yup.string().required("Status is required"),
-  scheduled_time: Yup.string().required("Scheduled time is required")
-});
-
-// ----------- Default Values -----------
-
+import { useForm, Controller } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { useGetLawyerListQuery } from "src/reduxServer/services/lawyer";
+import { useUpdateConsultationsMutation } from "src/reduxServer/services/consultations";
+import { useGetSpecializationListQuery } from "src/reduxServer/services/specializations";
+import { showToast } from "src/utils/toastfy";
+import { is } from "date-fns/locale";
 
 interface Props {
   open: boolean;
-  initialValues?: any;
   onClose: () => void;
-  onSubmitForm: (data: any) => void;
+  isLawyer?: boolean;
+  isSpecialization?: boolean;
+  data?: any;
+  isStatus?: boolean;
 }
+
+const defaultValues = {
+  lawyer_id: "",
+  specialization_id: "",
+  title: "",
+  description: "",
+  status: "",
+};
 
 const AddConsultationDialog: FC<Props> = ({
   open,
   onClose,
-  onSubmitForm,
-  initialValues
+  isLawyer = false,
+  isSpecialization = false,
+  data,
+  isStatus = false,
 }) => {
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors }
-  } = useForm({
-    resolver: yupResolver(schema),
-    defaultValues:initialValues={
-  client_id: "",
-  lawyer_id: "",
-  title: "",
-  description: "",
-  consultation_type: "",
-  status: "",
-  scheduled_time: ""
-}
-  });
+  const { t } = useTranslation();
+  const { handleSubmit, reset, control } = useForm({ defaultValues });
+  const { data: lawyerList } = useGetLawyerListQuery();
+  const { data: specializationList } = useGetSpecializationListQuery();
+  const [updateConsultation, { isLoading }] = useUpdateConsultationsMutation();
 
-  const handleSubmitForm = (values: any) => {
-    const payload = {
-      ...values,
-      scheduled_time: new Date(values.scheduled_time).toISOString()
-    };
+  // Prefill form
+  useEffect(() => {
+    if (!data) return;
 
-    onSubmitForm(payload);
-    reset();
-    onClose();
+    reset({
+      lawyer_id: data?.lawyer?.account?.id ?? "",
+      specialization_id: data?.specialization?.id ?? "",
+      title: data?.title ?? "",
+      description: data?.description ?? "",
+      status: data?.status ?? "",
+    });
+  }, [data, reset]);
+
+  const onSubmit = async (values: any) => {
+    try {
+      await updateConsultation({
+        id: data?.id,
+        data: values,
+      }).unwrap();
+
+      const updateMsg = t("Updated_SucessFully")
+
+      showToast("success", updateMsg)
+      reset();
+      onClose();
+    } catch (error) {
+      console.error("Update failed:", error);
+    }
   };
+
+  /** =========================
+   * UI LOGIC FLAGS
+   ========================== */
+  const showLawyerOnly = isLawyer;
+  const showSpecializationOnly = isSpecialization;
+  const showFullForm = !isLawyer && !isSpecialization && !isStatus;
+  const ShowStatus = isStatus;
+
+  const dialogTitle = isLawyer
+    ? t("Update Lawyer")
+    : isSpecialization
+      ? t("Update Specialization")
+      : isStatus
+        ? t("Update Status")
+        : t("Update Consultation");
+
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle>Add Consultation</DialogTitle>
+      <DialogTitle>{dialogTitle}</DialogTitle>
 
       <DialogContent>
         <Grid container spacing={2} mt={1}>
-          <Grid item xs={12} md={6}>
-            <TextField
-              label="Client ID"
-              fullWidth
-              {...register("client_id")}
-              error={!!errors.client_id}
-              helperText={errors.client_id?.message}
-            />
-          </Grid>
 
-          <Grid item xs={12} md={6}>
-            <TextField
-              label="Lawyer ID"
-              fullWidth
-              {...register("lawyer_id")}
-              error={!!errors.lawyer_id}
-              helperText={errors.lawyer_id?.message}
-            />
-          </Grid>
+          {/* LAWYER ONLY */}
+          {showLawyerOnly && (
+            <Grid item xs={12}>
+              <Controller
+                name={"lawyer_id"}
+                control={control}
+                render={({ field }) => (
+                  <TextField select label={t("Lawyer")} fullWidth {...field}>
+                    {lawyerList?.data?.map((lawyer) => (
+                      <MenuItem key={lawyer.id} value={lawyer.id}>
+                        {lawyer.first_name} {lawyer.last_name}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                )}
+              />
+            </Grid>
+          )}
 
-          <Grid item xs={12}>
-            <TextField
-              label="Title"
-              fullWidth
-              {...register("title")}
-              error={!!errors.title}
-              helperText={errors.title?.message}
-            />
-          </Grid>
+          {/* SPECIALIZATION ONLY */}
+          {showSpecializationOnly && (
+            <Grid item xs={12}>
+              <Controller
+                name={"specialization_id"}
+                control={control}
+                render={({ field }) => (
+                  <TextField select label={t("Specialization")} fullWidth {...field}>
+                    {specializationList?.data?.map((item) => (
+                      <MenuItem key={item.id} value={item.id}>
+                        {item.name_en} ({item.name_ar})
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                )}
+              />
+            </Grid>
+          )}
+          {ShowStatus && (
+            <Grid item xs={12}>
+              <Controller
+                name={"status"}
+                control={control}
+                render={({ field }) => (
+                  <TextField select label={t("Status")} fullWidth {...field}>
+                    {[
+                      "Approved",
+                      "Pending",
+                      "Completed",
+                      "In Progress",
+                      "Cancelled",
+                    ].map((status) => (
+                      <MenuItem key={status} value={status}>
+                        {status}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                )}
+              />
+            </Grid>
+          )
+          }
 
-          <Grid item xs={12}>
-            <TextField
-              label="Description"
-              fullWidth
-              multiline
-              rows={3}
-              {...register("description")}
-              error={!!errors.description}
-              helperText={errors.description?.message}
-            />
-          </Grid>
 
-          <Grid item xs={12} md={6}>
-            <TextField
-              select
-              label="Consultation Type"
-              fullWidth
-              {...register("consultation_type")}
-              error={!!errors.consultation_type}
-              helperText={errors.consultation_type?.message}
-            >
-              <MenuItem value="Free">Free</MenuItem>
-              <MenuItem value="Paid">Paid</MenuItem>
-            </TextField>
-          </Grid>
+          {/* FULL FORM */}
+          {showFullForm && (
+            <>
+              <Grid item xs={12}>
+                <Controller
+                  name={"title"}
+                  control={control}
+                  render={({ field }) => (
+                    <TextField label={t("Title")} fullWidth {...field} />
+                  )}
+                />
+              </Grid>
 
-          <Grid item xs={12} md={6}>
-            <TextField
-              select
-              label="Status"
-              fullWidth
-              {...register("status")}
-              error={!!errors.status}
-              helperText={errors.status?.message}
-            >
-              <MenuItem value="Pending">Pending</MenuItem>
-              <MenuItem value="Completed">Completed</MenuItem>
-              <MenuItem value="Rejected">Rejected</MenuItem>
-            </TextField>
-          </Grid>
-
-          <Grid item xs={12}>
-            <TextField
-              type="datetime-local"
-              label="Scheduled Time"
-              InputLabelProps={{ shrink: true }}
-              fullWidth
-              {...register("scheduled_time")}
-              error={!!errors.scheduled_time}
-              helperText={errors.scheduled_time?.message}
-            />
-          </Grid>
+              <Grid item xs={12}>
+                <Controller
+                  name={"description"}
+                  control={control}
+                  render={({ field }) => (
+                    <TextField
+                      label={t("Description")}
+                      fullWidth
+                      multiline
+                      rows={3}
+                      {...field}
+                    />
+                  )}
+                />
+              </Grid>
+            </>
+          )}
         </Grid>
       </DialogContent>
 
       <DialogActions>
-        <Button onClick={onClose}>Cancel</Button>
-        <Button variant="contained" onClick={handleSubmit(handleSubmitForm)}>
-          Submit
+        <Button onClick={onClose}>{t("Cancel")}</Button>
+        <Button
+          variant="contained"
+          disabled={isLoading}
+          onClick={handleSubmit(onSubmit)}
+        >
+          {isLoading ? t("Updating...") : t("Update")}
         </Button>
       </DialogActions>
     </Dialog>

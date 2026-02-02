@@ -34,6 +34,7 @@ function Sidebar() {
   const { sidebarToggle, toggleSidebar } = useContext(SidebarContext);
   const closeSidebar = () => toggleSidebar();
   const theme = useTheme();
+ const lang = sessionStorage.getItem('appLanguage') || 'en'
 
   return (
     <>
@@ -55,16 +56,6 @@ function Sidebar() {
         }}
       >
         <Scrollbar>
-          <Box mt={3}>
-            <Box
-              mx={2}
-              sx={{
-                width: 52
-              }}
-            >
-              <Logo />
-            </Box>
-          </Box>
           <Divider
             sx={{
               mt: theme.spacing(3),
@@ -79,25 +70,12 @@ function Sidebar() {
             background: theme.colors.alpha.trueWhite[10]
           }}
         />
-        {/* <Box p={2}>
-          <Button
-            href="https://bloomui.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="contained"
-            color="warning"
-            size="small"
-            fullWidth
-          >
-            Upgrade to PRO
-          </Button>
-        </Box> */}
       </SidebarWrapper>
       <Drawer
         sx={{
           boxShadow: `${theme.sidebar.boxShadow}`
         }}
-        anchor={theme.direction === 'rtl' ? 'right' : 'left'}
+         anchor={lang === 'ar' ? 'right' : 'left'}
         open={sidebarToggle}
         onClose={closeSidebar}
         variant="temporary"
@@ -123,6 +101,7 @@ function Sidebar() {
               </Box>
             </Box>
             <Divider
+            
               sx={{
                 mt: theme.spacing(3),
                 mx: theme.spacing(2),
