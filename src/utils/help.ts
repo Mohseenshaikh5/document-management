@@ -119,3 +119,28 @@ export const consultationStatusColorMap: Record<string, string> = {
       return "#9e9e9e"; // gray fallback
   }
 };
+
+
+
+
+export const getSingleCaseStatusColor = (status: string): string => {
+  switch (status.toLowerCase()) {
+    case "ongoing":
+      return "#f59e0b"; // yellow
+
+    case "closed":
+      return "#16a34a"; // green
+
+    case "rejected":
+      return "#dc2626"; // red
+
+    case "draft":
+      return "#3b82f6"; // blue
+
+    case "approved":
+      return "#f4e006ff"; // yellow (approved)
+
+    default:
+      return "#6b7280"; // gray fallback
+  }
+};

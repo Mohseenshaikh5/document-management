@@ -280,7 +280,7 @@ function SidebarMenu() {
           component="div"
           subheader={
             <ListSubheader component="div" disableSticky>
-              Dashboards
+              {t("Dashboards")}
             </ListSubheader>
           }
         >
@@ -334,6 +334,8 @@ function SidebarMenu() {
                   {t("Consultations")}
                 </Button>
               </ListItem>
+              </List>
+              <List>
               <ListItem component="div">
                 <Button
                   disableRipple
@@ -344,6 +346,8 @@ function SidebarMenu() {
                   {t("Cases")}
                 </Button>
               </ListItem>
+              </List>
+              <List>
               <ListItem component="div">
                 <Button
                   disableRipple
@@ -355,6 +359,8 @@ function SidebarMenu() {
 
                 </Button>
               </ListItem>
+              </List>
+              <List>
               <ListItem component="div">
                 <Button
                   disableRipple
@@ -365,6 +371,8 @@ function SidebarMenu() {
                   {t("Banners")}
                 </Button>
               </ListItem>
+              </List>
+              <List>
               <ListItem component="div">
                 <Button
                   disableRipple

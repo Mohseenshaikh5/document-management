@@ -66,9 +66,9 @@ const SignUpAuth = () => {
     const schema = Yup.object({
         first_name: Yup.string().required(t("firstName_required")),
         last_name: Yup.string().required(t("lastName_required")),
-        mobile: Yup.string().required(t("mobileNo_required")),
+        mobile: Yup.string().required(t("mobile_number_is_required")),
         email: Yup.string().email(t("invalid_Email")).required(t("email_required")),
-        gender: Yup.string().required(t("gender required")),
+        gender: Yup.string().required(t("gender_required")),
         password: Yup.string().required(t("password_required")),
     }).required();
 
@@ -246,7 +246,7 @@ const SignUpAuth = () => {
                             <Controller
                                 name="gender"
                                 control={control}
-                                rules={{ required: "Gender is required" }}
+                                rules={{ required: t("Gender is required") }}
                                 render={({ field }) => (
                                     <RadioGroup {...field} row>
                                         <FormControlLabel

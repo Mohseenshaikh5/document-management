@@ -63,7 +63,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
                 fullWidth
                 control={control}
                 label={t("englishName")}
-                rules={{ required: "Name is Required" }}
+                rules={{ required: t("Name is Required") }}
               />
             </Grid>
 
@@ -72,7 +72,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
               name="name_ar"
                 fullWidth
                 label={t("arbicName")}
-                rules={{ required: "Required" }}
+                rules={{ required: t("This Field is Required") }}
                               control={control}
 
               />
@@ -85,7 +85,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
                 multiline
                 rows={3}
                 label={t("descriptionEnglish")}
-                rules={{ required: "Description is Required" }}
+                rules={{ required: t("Description is Required") }}
                 control={control}
               />
             </Grid>
@@ -97,7 +97,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
                 multiline
                 rows={3}
                 label={t("descriptionArbic")}
-                rules={{ required: "Description is Required" }}
+                rules={{ required: t("Description is Required") }}
                 control={control}
               />
             </Grid>

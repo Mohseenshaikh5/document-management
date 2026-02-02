@@ -295,16 +295,61 @@
   "Court name is required": "Court name is required",
   "Status is required": "Status is required",
   "Update Case": "Update Case",
-  "Case ID Label": "رقم القضية: {{id}}",
-  "Consultation ID Label": "رقم الاستشارة: {{id}}",
+  "Case ID Label": "Case ID : {{id}}",
+  "Consultation ID Label": "Consultation ID : {{id}}",
   "My Profile": "My Profile",
   "Sign out": "Sign out",
   "lawyer_Profile":"Update Lawyer Profile",
-  "lawyer_status_alert":"Change Lawyer Status?"
+  "lawyer_status_alert":"Change Lawyer Status?",
+  "editFaq":"Edit FAQ",
+  "Name is Required": "Name is required",
+  "This Field is Required": "This field is required",
+  "Description is Required": "Description is required",
+  "Gender is required": "Gender is required",
+  "Title (EN) is required": "English title is required",
+  "Title (AR) is required": "Arabic title is required",
+  "description_ar is required": "Arabic description is required",
+  "case": "case",
+  "lawyer": "lawyer",
+  "specialization": "specialization",
+  "Staff": "Staff",
+  "License Number":"icense Number",
+  "License Number is required": "License Number is required",
+  "Experience (Years)": "xperience (Years)",
+  "Experience (Years) is required": "Experience (Years) is required",
+  "Specializations": "specializations",
+  "Please select at least one specialization": "Please select at least one specialization",
+  "Bio is required": "Bio is required",
+  "First name required": "First name is required",
+  "Last name required": "Last name is required",
+  "email is required": "Email is required",
+  "Mobile is required": "Mobile number is required",
+  "Address is required": "Address is required",
+  "City is required": "City is required",
+  "Active" : "Active",
+  "Inactive" : "Inactive",
+  "mobile_number_is_required": "Mobile number is required",
+  "gender_required": "Gender is required",
+  "Updated_SucessFully":"Updated SucessFully",
+  "No_Data_Found":"No Data Found",
+  "No_specializations_found":"No specializations found."
+  
+}
+
+
+
+
+  
 
 
  
-}
+
+
+
+
+
+ 
+
 
   
 

@@ -1,12 +1,18 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
 import SentimentDissatisfiedIcon from "@mui/icons-material/SentimentDissatisfied";
+import { useTranslation } from "react-i18next";
 
 interface NoDataProps {
   message?: string;
 }
 
-const NoDataFound: React.FC<NoDataProps> = ({ message = "No Data Found" }) => {
+const NoDataFound: React.FC<NoDataProps> = ({ message  }) => {
+
+  const {t} = useTranslation();
+  
+  message = t("No_Data_Found")
+
   return (
     <Box
       sx={{

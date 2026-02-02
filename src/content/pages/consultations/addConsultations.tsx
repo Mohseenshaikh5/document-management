@@ -42,7 +42,7 @@ const AddConsultationDialog: FC<Props> = ({
   data,
   isStatus = false,
 }) => {
-    const {t}= useTranslation();
+  const { t } = useTranslation();
   const { handleSubmit, reset, control } = useForm({ defaultValues });
   const { data: lawyerList } = useGetLawyerListQuery();
   const { data: specializationList } = useGetSpecializationListQuery();
@@ -67,7 +67,10 @@ const AddConsultationDialog: FC<Props> = ({
         id: data?.id,
         data: values,
       }).unwrap();
-      showToast("success", "Updated SucessFully")
+
+      const updateMsg = t("Updated_SucessFully")
+
+      showToast("success", updateMsg)
       reset();
       onClose();
     } catch (error) {
@@ -79,9 +82,9 @@ const AddConsultationDialog: FC<Props> = ({
    * UI LOGIC FLAGS
    ========================== */
   const showLawyerOnly = isLawyer;
-  const showSpecializationOnly = isSpecialization ;
-  const showFullForm = !isLawyer && !isSpecialization && !isStatus ;
-  const ShowStatus = isStatus ;
+  const showSpecializationOnly = isSpecialization;
+  const showFullForm = !isLawyer && !isSpecialization && !isStatus;
+  const ShowStatus = isStatus;
 
   const dialogTitle = isLawyer
     ? t("Update Lawyer")
@@ -137,29 +140,29 @@ const AddConsultationDialog: FC<Props> = ({
             </Grid>
           )}
           {ShowStatus && (
-                   <Grid item xs={12}>
-                <Controller
-                  name={"status"}
-                  control={control}
-                  render={({ field }) => (
-                    <TextField select label={t("Status")} fullWidth {...field}>
-                      {[
-                        "Approved",
-                        "Pending",
-                        "Completed",
-                        "In Progress",
-                        "Cancelled",
-                      ].map((status) => (
-                        <MenuItem key={status} value={status}>
-                          {status}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  )}
-                />
-              </Grid>
-            )
-}
+            <Grid item xs={12}>
+              <Controller
+                name={"status"}
+                control={control}
+                render={({ field }) => (
+                  <TextField select label={t("Status")} fullWidth {...field}>
+                    {[
+                      "Approved",
+                      "Pending",
+                      "Completed",
+                      "In Progress",
+                      "Cancelled",
+                    ].map((status) => (
+                      <MenuItem key={status} value={status}>
+                        {status}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                )}
+              />
+            </Grid>
+          )
+          }
 
 
           {/* FULL FORM */}
