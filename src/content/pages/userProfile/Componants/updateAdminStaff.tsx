@@ -102,7 +102,7 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
                         <Grid item xs={12}>
                             <FormInput
                                 label={t("Employee ID")}
-                                name="employee_id"
+                                name="Employee id"
                                 control={control}
                                 rules={{ required: t("Employee ID is required") }}
                             />

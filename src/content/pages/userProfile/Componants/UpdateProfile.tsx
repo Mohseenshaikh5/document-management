@@ -118,7 +118,7 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
 
                     <FormInput
                         label={t("First Name")}
-                        name="first_name"
+                        name="First name"
                         control={control}
                         rules={{ required: t("First name required") }}
                     />
@@ -126,34 +126,34 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
 
                     <FormInput
                         label={t("Last Name")}
-                        name="last_name"
+                        name="Last name"
                         rules={{ required: t("Last name required") }}
                         control={control}
                     />
 
                     <FormInput
                         label={t("Email")}
-                        name="email"
+                        name="Email"
                         rules={{ required: t("email is required") }}
                         control={control}
                     />
 
                     <FormInput
                         label={t("Mobile")}
-                        name="mobile"
+                        name="Mobile"
                         rules={{ required: t("Mobile is required") }}
                         control={control}
                     />
 
                     <FormInput
                         label={t("Address")}
-                        name="address"
+                        name="Address"
                         rules={{ required: t("Address is required") }}
                         control={control}
                     />
                     <FormInput
                         label={t("City")}
-                        name="city"
+                        name="City"
                         rules={{ required: t("City is required") }}
                         control={control}
 
