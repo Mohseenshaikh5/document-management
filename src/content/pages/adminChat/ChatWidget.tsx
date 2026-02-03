@@ -18,6 +18,7 @@ import { useTranslation } from "react-i18next";
 /* ---------------- TYPES ---------------- */
 
 interface ChatMessage {
+  groups: any;
   id: number;
   text: string;
   senderId: number;
@@ -26,6 +27,7 @@ interface ChatMessage {
   gender: "M" | "F";
   createdAt: string;
   receiverId: number;
+
 }
 
 interface Props {
@@ -35,7 +37,6 @@ interface Props {
   caseId: number;
 }
 
-const LOGGED_IN_USER_ID = 40;
 
 /* ---------------- AVATAR ---------------- */
 
@@ -57,7 +58,7 @@ const AdminChatDrawer = ({
   open,
   onClose,
   consultationId,
-  caseId=null,
+  caseId = null,
 }: Props) => {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [page, setPage] = useState(1);
@@ -70,7 +71,7 @@ const AdminChatDrawer = ({
   const loadingRef = useRef(false);
 
 
-  const [getChatHistory ] = useLazyGetChatHistoryQuery();
+  const [getChatHistory] = useLazyGetChatHistoryQuery();
 
   const themeMode = sessionStorage.getItem("themeMode") || "en";
 
@@ -100,9 +101,9 @@ const AdminChatDrawer = ({
       const container = chatRef.current;
       const prevHeight = container?.scrollHeight || 0;
 
-  const res = await getChatHistory({ case_id: caseId, consultation_id: consultationId, page: pageNumber }).unwrap();
+      const res = await getChatHistory({ case_id: caseId, consultation_id: consultationId, page: pageNumber }).unwrap();
 
-  const apiMessages = res?.results?.messages ?? [];
+      const apiMessages = res?.results?.messages ?? [];
 
       const formatted: ChatMessage[] = apiMessages.map((msg: any) => ({
         id: msg.id,
@@ -112,7 +113,8 @@ const AdminChatDrawer = ({
         senderPic: msg.sender.pic,
         gender: msg.sender.gender,
         createdAt: msg.timestamp,
-        receiverId: msg.receiver.id,
+        receiverId: msg?.receiver?.id,
+        groups: msg.sender.groups
       }));
 
       setMessages(prev =>
@@ -168,23 +170,23 @@ const AdminChatDrawer = ({
           }}
         >
           <Box>
-          <Typography fontWeight={600}>{t("Chat History")}</Typography>
-         <Typography fontWeight={600} mt={2}>
-  {caseId
-    ? t("Case ID Label", { id: caseId })
-    : t("Consultation ID Label", { id: consultationId })}
-</Typography>
+            <Typography fontWeight={600}>{t("Chat History")}</Typography>
+            <Typography fontWeight={600} mt={2}>
+              {caseId
+                ? t("Case ID Label", { id: caseId })
+                : t("Consultation ID Label", { id: consultationId })}
+            </Typography>
 
 
-          <Divider/>
+            <Divider />
           </Box>
 
           <IconButton onClick={onClose}>
             <CloseIcon />
           </IconButton>
-          
+
         </Box>
-        
+
 
         {/* BODY */}
         <Box
@@ -194,7 +196,6 @@ const AdminChatDrawer = ({
             flex: 1,
             overflowY: "auto",
             p: 2,
-            // bgcolor: "#f5f5f5",
           }}
         >
           {hasMore && messages.length > 0 && (
@@ -207,16 +208,17 @@ const AdminChatDrawer = ({
             </Typography>
           )}
 
-          {error || messages.length === 0 && <Alert severity="error">{messages.length === 0  ? "No Chat History available" : error}</Alert>}
+          {error || messages.length === 0 && <Alert severity="error">{messages.length === 0 ? "No Chat History available" : error}</Alert>}
 
           {messages.map((msg, index) => {
-            const isMe = msg.senderId === LOGGED_IN_USER_ID;
+            const isSenderRight = msg.groups.includes("Lawyer");
 
+            console.log("reciever Id>>>", msg.receiverId)
             const prev = messages[index - 1];
             const showDate =
               !prev ||
               formatChatDate(prev.createdAt) !==
-                formatChatDate(msg.createdAt);
+              formatChatDate(msg.createdAt);
 
             return (
               <Box key={msg.id}>
@@ -227,7 +229,6 @@ const AdminChatDrawer = ({
                       sx={{
                         px: 2,
                         py: 0.5,
-                        // bgcolor: "#e0e0e0",
                         borderRadius: 2,
                         display: "inline-block",
                       }}
@@ -240,7 +241,7 @@ const AdminChatDrawer = ({
                 <Box
                   sx={{
                     display: "flex",
-                    flexDirection: isMe ? "row-reverse" : "row",
+                    flexDirection: isSenderRight ? "row-reverse" : "row",
                     alignItems: "flex-end",
                     mb: 1.5,
                   }}
@@ -252,7 +253,7 @@ const AdminChatDrawer = ({
                       fontSize={11}
                       fontWeight={600}
                       sx={{
-                        textAlign: isMe ? "right" : "left",
+                        textAlign: isSenderRight ? "right" : "left",
                         mb: 0.3,
                       }}
                     >
@@ -263,13 +264,11 @@ const AdminChatDrawer = ({
                       sx={{
                         px: 1.5,
                         py: 1,
-                        bgcolor: isMe
-                          ? "primary.main"
-                          : "#ffffff",
-                        color: isMe ? (themeMode === "dark" ? "#000" : "#ffff") : "#000",
+                        bgcolor: isSenderRight ? (themeMode === "dark" ? "#ffd0d0" : "primary.main")  : "#ffffff",
+                        color: isSenderRight ? (themeMode === "dark" ? "#000" : "#ffff") : "#000",
+
                         borderRadius: 2,
-                        boxShadow:
-                          "0 1px 1px rgba(0,0,0,0.15)",
+                        boxShadow: "0 1px 1px rgba(0,0,0,0.15)",
                       }}
                     >
                       <Typography fontSize={14}>
