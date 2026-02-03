@@ -6,8 +6,6 @@ interface GetChatHistoryParams {
   consultation_id?: number;
   page: number;
 }
- const ACCESS_TOKEN =
-    "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcxMzg5MTkyLCJpYXQiOjE3Njg3OTcxOTIsImp0aSI6IjI2YmQwMzBhNGI1ZjQyMzBhMWRjMTg3MDA3MzA0ZmRhIiwidXNlcl9pZCI6NDB9.faJoJHEpoegJ_neAbenhLO0uIDSLhpKPrj1n0i2nN9s";
 
 
 export const ChatHistroyApiFetching = createApi({
@@ -19,7 +17,7 @@ export const ChatHistroyApiFetching = createApi({
 
       headers.set("Content-Type", "application/json");
       if (token) {
-        headers.set("Authorization", `${ACCESS_TOKEN}`);
+        headers.set("Authorization", `Bearer ${token}`);
       }
 
       return headers;

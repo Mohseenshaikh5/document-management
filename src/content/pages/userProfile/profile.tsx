@@ -324,7 +324,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                                     { !lawyerProfile?.specializations && (
                                         <Box sx={{textAlign:"center"}}>
                                         <PageTypography mt={5} variant="h5" color="text.disabled">
-                                            No specializations found.
+                                            {t("No_specializations_found")}
                                         </PageTypography>
                                         </Box>
                                     )}

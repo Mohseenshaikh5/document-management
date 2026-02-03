@@ -281,6 +281,8 @@
   "Status is required": "الحالة مطلوبة",
   "Update case": "تحديث القضية",
   "Consultation ID": "رقم الاستشارة: {{id}}",
+  "Consultation ID Label": "رقم الاستشارة: {{id}}",
+  "Case ID Label": "رقم القضية: {{id}}",
   "Chat History": "سجل المحادثات",
   "My Profile": "ملفي الشخصي",
   "Sign out": "تسجيل الخروج",
@@ -309,7 +311,14 @@
   "email is required": "البريد الإلكتروني مطلوب",
   "Mobile is required": "رقم الجوال مطلوب",
   "Address is required": "العنوان مطلوب",
-  "City is required": "المدينة مطلوبة"
+  "City is required": "المدينة مطلوبة",
+  "Active":"نشيط",
+  "Inactive":"غير نشط",
+  "mobile_number_is_required":"رقم الجوال مطلوب",
+  "gender_required":"الجنس مطلوب",
+  "Updated_SucessFully":"تم التحديث بنجاح",
+  "No_Data_Found":"لم يتم العثور على بيانات",
+  "No_specializations_found":"لم يتم العثور على أي تخصصات"
  
 }
 

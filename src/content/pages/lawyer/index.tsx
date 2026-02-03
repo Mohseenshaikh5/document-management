@@ -207,7 +207,7 @@ const LawyerPage = () => {
       render: (row: any) => (
         <PageButton variant="text" onClick={() => handleStatusClick(row)}>
           <AppChip
-            label={row.status ? 'Active' : 'Inactive'}
+            label={row.status ? t('Active') : t('Inactive')}
             variantType={row.status ? 'success' : 'error'}
           />
         </PageButton>
