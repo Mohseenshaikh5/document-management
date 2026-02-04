@@ -319,15 +319,30 @@
   "Mobile is required": "Mobile number is required",
   "Address is required": "Address is required",
   "City is required": "City is required",
-  "Active" : "Active",
-  "Inactive" : "Inactive",
   "mobile_number_is_required": "Mobile number is required",
   "gender_required": "Gender is required",
   "Updated_SucessFully":"Updated SucessFully",
   "No_Data_Found":"No Data Found",
-  "No_specializations_found":"No specializations found."
-  
+  "No_specializations_found":"No specializations found.",
+  "Admin Staff": "Admin Staff",
+  "Add Staff": "Add Staff",
+  "Delete Staff?": "Delete Staff?",
+  "Email": "Email",
+  "Mobile": "Mobile",
+  "ID Type": "ID Type",
+  "First Name": "First Name",
+  "Last Name": "Last Name",
+  "DOB": "DOB",
+  "Male": "Male",
+  "Female": "Female",
+  "Iqama": "Iqama",
+  "National ID": "National ID",
+  "ID Number": "ID Number",
+  "Search Staff": "Search Staff"
 }
+
+  
+
 
 
 

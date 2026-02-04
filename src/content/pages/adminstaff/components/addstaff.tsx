@@ -17,6 +17,8 @@ import FormInput from '../../../../components/FormFields/FormFields';
 import PageButton from '../../../../components/PageButton';
 import { Rule } from '@mui/icons-material';
 import { Controller } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+
 export interface StaffFormValues {
   id?: number;
   firstName: string;
@@ -53,6 +55,7 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
   const { control, handleSubmit, reset } = useForm<StaffFormValues>({
     defaultValues
   });
+  const { t } = useTranslation();   
 
   useEffect(() => {
     if (!open) return;
@@ -68,76 +71,76 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
 
   return (
     <Dialog open={open} onClose={onCancel} maxWidth="sm" fullWidth>
-      <DialogTitle>{updateData ? 'Edit Staff' : 'Add Staff'}</DialogTitle>
+      <DialogTitle>{updateData ? t('Edit Staff') : t('Add Staff')}</DialogTitle>
       <DialogContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Grid container spacing={2} mt={1}>
             <Grid item xs={6}>
               <FormInput
                 name="firstName"
-                label="First Name"
+                label={t("First Name")}
                 control={control}
-                rules={{ required: 'Required' }}
+                rules={{ required: t('This Field is Required') }}
               />
             </Grid>
             <Grid item xs={6}>
               <FormInput
                 name="lastName"
-                label="Last Name"
+                label={t("Last Name")}
                 control={control}
-                rules={{ required: 'Required' }}
+                rules={{ required:  t('This Field is Required') }}
               />
             </Grid>
             <Grid item xs={12}>
               <FormInput
                 name="email"
-                label="Email"
+                label={t("Email")}
                 control={control}
-                rules={{ required: 'Required' }}
+                rules={{ required:  t('This Field is Required') }}
               />
             </Grid>
             <Grid item xs={12}>
               <FormInput
                 name="mobile"
-                label="Mobile"
+                label={t("Mobile")}
                 control={control}
-                rules={{ required: 'Required' }}
+                rules={{ required:  t('This Field is Required') }}
               />
             </Grid>
             <Grid item xs={12}>
               <FormInput
                 name="dob"
-                label="DOB"
+                label={t("dob")}
                 type="date"
                 control={control}
                 InputLabelProps={{ shrink: true }}
-                rules={{}}
+                rules={{ required:  t('This Field is Required') }}
               />
             </Grid>
             <Grid item xs={12}>
               <FormInput
                 name="idType"
-                label="ID Type"
+                label={t("ID Type")}
                 select
                 control={control}
                 options={[
-                  { value: 'Iqama', label: 'Iqama' },
-                  { value: 'National ID', label: 'National ID' }
+                  { value: 'Iqama', label: t('Iqama') },
+                  { value: 'National ID', label: t('National ID') }
                 ]}
-                rules={{}}
+                rules={{ required: t('This Field is Required') }}
               />
             </Grid>
             <Grid item xs={12}>
               <FormInput
                 name="idNumber"
-                label="ID Number"
+                label={t("ID Number")}
                 control={control}
-                rules={{}}
+                rules={{required:  t('This Field is Required')}}
               />
             </Grid>
             <Grid item xs={12}>
               <FormControl>
-                <FormLabel>Gender</FormLabel>
+                <FormLabel>{t("Gender")}</FormLabel>
 
                 <Controller
                   name="gender"
@@ -147,15 +150,16 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
                       <FormControlLabel
                         value="Male"
                         control={<Radio />}
-                        label="Male"
+                        label={t("Male")}
                       />
                       <FormControlLabel
                         value="Female"
                         control={<Radio />}
-                        label="Female"
+                        label={t("Female")}
                       />
                     </RadioGroup>
                   )}
+                  rules={{ required: t('This Field is Required') }}
                 />
               </FormControl>
             </Grid>
@@ -163,10 +167,10 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
             <Grid item xs={12}>
               <DialogActions sx={{ px: 0 }}>
                 <PageButton variant="outlined" onClick={onCancel}>
-                  Cancel
+                  {t("Cancel")}
                 </PageButton>
                 <PageButton type="submit" variant="contained">
-                  Save
+                  {t("Save")  }
                 </PageButton>
               </DialogActions>
             </Grid>

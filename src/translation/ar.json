@@ -302,12 +302,12 @@
   "Experience (Years) is required": "سنوات الخبرة مطلوبة",
  
   "Please select at least one specialization": "يرجى اختيار تخصص واحد على الأقل",
-  
+
   "Bio is required": "النبذة مطلوبة",
   "First name required": "الاسم الأول مطلوب",
   "Last name required": "اسم العائلة مطلوب",
   "email is required": "البريد الإلكتروني مطلوب",
-  "Mobile is required": "رقم الجوال مطلوب",
+  "Mobile number is required": "رقم الجوال مطلوب",
   "Address is required": "العنوان مطلوب",
   "City is required": "المدينة مطلوبة",
   "Active":"نشيط",
@@ -317,9 +317,20 @@
   "Updated_SucessFully":"تم التحديث بنجاح",
   "No_Data_Found":"لم يتم العثور على بيانات",
   "No_specializations_found":"لم يتم العثور على أي تخصصات",
-  "No_Documents_Found":"لم يتم العثور على مستندات"
- 
+  "No_Documents_Found":"لم يتم العثور على مستندات",
+   "Admin Staff": "الموظفون الإداريون",
+    "Add Staff": "إضافة موظف",
+  "Delete Staff?": "هل تريد حذف الموظف؟",
+  "ID Type": "نوع الهوية",
+  "dob": "تاريخ الميلاد",
+  "National ID": "الهوية الوطنية",
+  "ID Number": "رقم الهوية",
+  "Search Staff": "البحث عن موظف",
+   "Iqama": "إقامة"
 }
+
+ 
+
 
 
 
