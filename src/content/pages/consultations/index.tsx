@@ -9,14 +9,12 @@ import {
   TextField,
   Tooltip,
 } from "@mui/material";
-import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useNavigate } from "react-router-dom";
 import Tables from "../../../components/Tables";
 import PageTitleWrapper from "../../../components/PageTitleWrapper";
 import PageHeader from "../../../components/pageHeader";
 import Loader from "../../../components/Loader";
-import Footer from "../../../components/Footer";
 import NoDataFound from "../../../components/NoDataFound";
 import CommonDialog from "../../../utils/commenModel";
 import {
@@ -63,10 +61,11 @@ const Consultations = () => {
   const [statusValue, setStatusValue] = useState("");
   const [typeValue, setTypeValue] = useState("");
   const [specializations, setSpecializations] = useState("")
+  const [loading,setLoading] = useState(false)
 
   const debouncedSearch = useDebounce(search, 500);
   // API
-  const { data, isLoading, isError ,refetch} = useGetConsultationsListQuery({
+  const { data, isLoading ,refetch} = useGetConsultationsListQuery({
     search: debouncedSearch,
     specialization_id: specializations,
     status: statusValue,
@@ -76,7 +75,6 @@ const Consultations = () => {
   });
   const [deleteConsultation] = useDeleteConsultationsMutation();
   const { data: Specialization } = useGetSpecializationListQuery()
-  const actions = t("Actions")
 
   /* -------------------- FORMAT DATA -------------------- */
 
@@ -111,12 +109,7 @@ const totalCount = data?.count || 0;
     }));
   }, [Specialization]);
 
-  console?.log("result>>>>>", data?.results)
 
-  const consultations = useMemo(
-    () => consultationsData.slice(page * limit, page * limit + limit),
-    [consultationsData, page, limit]
-  );
 
   /* -------------------- HANDLERS -------------------- */
   const handleEdit = (row: any) => {
@@ -129,12 +122,16 @@ const totalCount = data?.count || 0;
   };
 
   const confirmDelete = async () => {
+    setLoading(true)
     try {
       await deleteConsultation(selectedRow.id).unwrap();
       showToast("success", "Consultation deleted successfully");
-      // refetch();
+    setLoading(false)
+
     } catch (error: any) {
       showToast("error", error?.data?.msg || "Delete failed");
+    setLoading(false)
+
     } finally {
       setOpenDelete(false);
     }
@@ -253,14 +250,12 @@ const totalCount = data?.count || 0;
                 <FormInputPage
                   label={t("Types")}
                   select
-
                   value={typeValue}
                   onChange={setTypeValue}
                   options={Types}
                 />
               </Stack>
             </Grid>
-
           </Grid>
         </Container>
       </PageTitleWrapper>
@@ -301,6 +296,7 @@ const totalCount = data?.count || 0;
         onConfirm={confirmDelete}
         confirmText={t("Confirm")}
         cancelText={t("Cancel")}
+        loading={loading}
       />
     </>
   );

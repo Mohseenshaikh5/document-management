@@ -332,7 +332,8 @@
   "gender_required": "Gender is required",
   "Updated_SucessFully":"Updated SucessFully",
   "No_Data_Found":"No Data Found",
-  "No_specializations_found":"No specializations found."
+  "No_specializations_found":"No specializations found.",
+  "No_Documents_Found" : "No Documents Found"
   
 }
 

@@ -86,6 +86,14 @@ const AdminChatDrawer = ({
     fetchChatHistory(1, true);
   }, [open]);
 
+
+//   useEffect(() => {
+//   if (!chatRef.current) return;
+
+//   chatRef.current.scrollTop = chatRef.current.scrollHeight;
+// }, [messages]);
+
+
   /* -------- FETCH CHAT -------- */
 
   const fetchChatHistory = async (
@@ -105,17 +113,24 @@ const AdminChatDrawer = ({
 
       const apiMessages = res?.results?.messages ?? [];
 
-      const formatted: ChatMessage[] = apiMessages.map((msg: any) => ({
-        id: msg.id,
-        text: msg.message_text,
-        senderId: msg.sender.id,
-        senderName: `${msg.sender.first_name} ${msg.sender.last_name}`,
-        senderPic: msg.sender.pic,
-        gender: msg.sender.gender,
-        createdAt: msg.timestamp,
-        receiverId: msg?.receiver?.id,
-        groups: msg.sender.groups
-      }));
+const formatted: ChatMessage[] = apiMessages
+  .map((msg: any) => ({
+    id: msg.id,
+    text: msg.message_text,
+    senderId: msg.sender.id,
+    senderName: `${msg.sender.first_name} ${msg.sender.last_name}`,
+    senderPic: msg.sender.pic,
+    gender: msg.sender.gender,
+    createdAt: msg.timestamp,
+    receiverId: msg?.receiver?.id,
+    groups: msg.sender.groups,
+  }))
+  .sort(
+  (a, b) =>
+    new Date(b.createdAt).getTime() -
+    new Date(a.createdAt).getTime()
+);
+
 
       setMessages(prev =>
         isInitial ? formatted : [...formatted, ...prev]

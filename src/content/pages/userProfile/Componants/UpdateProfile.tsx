@@ -18,7 +18,6 @@ import { useTranslation } from "react-i18next";
 
 const UpdateProfileDialog = ({ open, onClose, userData }) => {
     const { t } = useTranslation();
-    const ImgUrl = apiUrl?.imgUrl
     const [updateProfileData] = useUpdateProfileMutation()
     const [isLoading,setIsLoading] = useState(false)
     const {
@@ -54,7 +53,6 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
             });
         }
     }, [userData, open, reset]);
-    console.log("Update Profile Data>>>>", userData)
     const photo = watch("photo");
 
     const onSubmit = async (data) => {

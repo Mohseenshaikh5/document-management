@@ -172,7 +172,6 @@ const SignUpAuth = () => {
                             type="text"
                             variant="outlined"
                             rules={{ required: "last_name is Required" }}
-
                             control={control}
                             sx={{
                                 mb: 3,
@@ -308,7 +307,6 @@ const SignUpAuth = () => {
                         </Grid>
                     </Grid>
                 </Card>
-            
         </Box >
             
         </>

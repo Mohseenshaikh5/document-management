@@ -129,42 +129,25 @@ const LoginAuth = () => {
 
 
           <form onSubmit={handleSubmit(onSubmit)}>
-
-            {/* <FormInput
+            <FormInput
               name="username"
+              label={t("email_address")}
               type="email"
-              variant="outlined"
-              rules={{ ...register("username") }}
-              error={Boolean(errors.username)}
-              helperText={errors.username?.message}
               control={control}
+              rules={{ required: "email is Required" }}
               sx={{
                 mb: 3,
                 "& .MuiInputBase-root": {
                   backgroundColor: theme.palette.background.default
                 }
               }}
-            /> */}
-
-                           <FormInput
-                                name="username"
-                                label={t("email_address")}
-                                type="email"
-                                control={control}
-                                rules={{ required: "email is Required" }}
-                                  sx={{
-                mb: 3,
-                "& .MuiInputBase-root": {
-                  backgroundColor: theme.palette.background.default
-                }
-              }}
-                            />
+            />
 
             <FormInput
               name={"password"}
               label={t("passWord")}
               type={showPassword ? "text" : "password"}
-               rules={{ required: "password is Required" }}
+              rules={{ required: "password is Required" }}
               control={control}
               sx={{
                 mb: 2,

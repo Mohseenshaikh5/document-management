@@ -16,7 +16,6 @@ import Tables from '../../../components/Tables';
 import PageTitleWrapper from '../../../components/PageTitleWrapper';
 import PageHeader from '../../../components/pageHeader';
 import Loader from '../../../components/Loader';
-import Footer from '../../../components/Footer';
 import NoDataFound from '../../../components/NoDataFound';
 import PageButton from '../../../components/PageButton';
 import AppChip from '../../../components/pageStatusLable/AppChip';
@@ -50,6 +49,7 @@ const LawyerPage = () => {
   const [openAddModal, setOpenAddModal] = useState(false);
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const [openStatusDialog, setOpenStatusDialog] = useState(false);
+  const [loading,setLoading] = useState(false)
 
   // Data State
   const [selectedLawyer, setSelectedLawyer] = useState<any>(null);
@@ -134,11 +134,15 @@ const LawyerPage = () => {
 
   const confirmDelete = async () => {
     try {
+      setLoading(true)
       await deleteLawyer(selectedLawyer.id).unwrap();
       showToast('success', 'Lawyer deleted successfully');
       refetch();
+      setLoading(false)
     } catch (error: any) {
       showToast('error', error?.data?.msg || 'Delete failed');
+      setLoading(false)
+
     } finally {
       setOpenDeleteDialog(false);
     }
@@ -151,16 +155,19 @@ const LawyerPage = () => {
 
   const confirmStatusChange = async () => {
     try {
+      setLoading(true)
+
       const action = statusLawyerRef.current.status ? 'deactivate' : 'activate';
       await toggleLawyerStatus({
         id: statusLawyerRef.current.id,
         action
       }).unwrap();
-
       showToast('success', `Lawyer ${action}d successfully`);
       refetch();
+      setLoading(false)
     } catch {
       showToast('error', 'Failed to update lawyer status');
+      setLoading(false)
     } finally {
       setOpenStatusDialog(false);
     }
@@ -322,6 +329,7 @@ const LawyerPage = () => {
         onConfirm={confirmDelete}
         confirmText={t('Confirm')}
         cancelText={t('Cancel')}
+        loading={loading}
       />
 
       {/* Status Dialog */}
@@ -332,6 +340,8 @@ const LawyerPage = () => {
         content={statusLawyerRef.current?.full_name}
         onConfirm={confirmStatusChange}
         confirmText={t("Confirm")}
+        loading={loading}
+
       />
     </>
   );

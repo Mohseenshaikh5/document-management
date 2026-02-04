@@ -23,7 +23,7 @@ interface formValues {
   description_en: string;
   name_ar: string;
   description_ar: string;
-  
+
 }
 
 const defaultFaqValues: formValues = {
@@ -34,7 +34,7 @@ const defaultFaqValues: formValues = {
   description_ar: "",
 };
 
-const ITEMS_PER_PAGE = 10; 
+const ITEMS_PER_PAGE = 10;
 
 const Specializations = () => {
   const { t } = useTranslation();
@@ -44,7 +44,8 @@ const Specializations = () => {
 
   const [deleteTarget, setDeleteTarget] = useState<any>(null);
   const [openAlert, setOpenAlert] = useState(false);
-const [page, setPage] = useState(1); 
+  const [loading, setLoading] = useState(false)
+  const [page, setPage] = useState(1);
   const { data, isLoading, refetch } = useGetSpecializationListQuery();
   const [addSpecializations] = usePostSpecializationMutation();
   const [updateSpecializations] = useUpdateSpecializationMutation();
@@ -76,7 +77,7 @@ const [page, setPage] = useState(1);
 
   const resetForm = () => setSpecializationsForm(defaultFaqValues);
 
-    // ✅ PAGINATED DATA
+  // ✅ PAGINATED DATA
   const paginatedSpecializations = useMemo(() => {
     return SpecializationsList.slice(
       (page - 1) * ITEMS_PER_PAGE,
@@ -100,16 +101,19 @@ const [page, setPage] = useState(1);
   const handleModalClose = () => {
     resetForm();
     setOpenModel(false);
+    setLoading(false)
+
   };
 
-   const handleOpenModel = () => {
-  setSpecializationsForm(defaultFaqValues);   
-  setOpenModel(true);
-};
+  const handleOpenModel = () => {
+    setSpecializationsForm(defaultFaqValues);
+    setOpenModel(true);
+  };
 
 
-   const handleSubmit = async (form: formValues) => {
+  const handleSubmit = async (form: formValues) => {
     try {
+      setLoading(true)
       if (specializationsForm.id) {
         const res = await updateSpecializations({
           id: specializationsForm.id,
@@ -131,7 +135,7 @@ const [page, setPage] = useState(1);
     }
   };
   const handleDeleteClick = (item: any) => {
-    console.log("Delete Values>>>>>",item)
+    console.log("Delete Values>>>>>", item)
     setDeleteTarget({
       id: item.id,
       name_en: item.title,
@@ -144,14 +148,18 @@ const [page, setPage] = useState(1);
 
   const confirmDelete = async () => {
     if (!deleteTarget?.id) return;
-
+    setLoading(true)
     try {
       const res = await deleteSpecializations(deleteTarget.id).unwrap();
       showToast("success", res.message);
       refetch();
+      setLoading(false)
+
     } catch (err) {
       console.error(err);
       showToast("error", "Failed to delete Specializations");
+      setLoading(false)
+
     }
 
     setOpenAlert(false);
@@ -165,7 +173,7 @@ const [page, setPage] = useState(1);
           title={t("Specialization")}
           buttonLabel={t("addNew")}
           onButtonClick={handleOpenModel}
-          startIcon={<PageIcons.Add/>}
+          startIcon={<PageIcons.Add />}
         />
       </PageTitleWrapper>
 
@@ -181,31 +189,32 @@ const [page, setPage] = useState(1);
             <Loader size={60} />
           ) : (
             <>
-            <Card sx={{ minHeight: "500px" }}>
-              <Accordions
-                items={paginatedSpecializations}
-                onEdit={handleEdit}
-                onDelete={handleDeleteClick}
-              />
-            </Card>
-                <Paginations
+              <Card sx={{ minHeight: "500px" }}>
+                <Accordions
+                  items={paginatedSpecializations}
+                  onEdit={handleEdit}
+                  onDelete={handleDeleteClick}
+                />
+              </Card>
+              <Paginations
                 page={page}
                 totalItems={SpecializationsList.length}
                 itemsPerPage={ITEMS_PER_PAGE}
                 onChange={setPage}
               />
-              </>
+            </>
           )}
         </Container>
       </Box>
 
       <AddSpecializationsForm
-      key={`${openModel}-${specializationsForm.id ?? 'new'}`}
+        key={`${openModel}-${specializationsForm.id ?? 'new'}`}
         open={openModel}
         title={specializationsForm.id ? t("editeSpecialization") : t("addNew")}
         onClose={handleModalClose}
         onSubmit={handleSubmit}
         initialValues={specializationsForm}
+        loading={loading}
       />
 
       <CommonDialog
@@ -216,6 +225,7 @@ const [page, setPage] = useState(1);
         onConfirm={confirmDelete}
         confirmText={t("Confirm")}
         cancelText={t("Cancel")}
+        loading={loading}
       />
     </>
   );

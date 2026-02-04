@@ -16,6 +16,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import AppChip from "src/components/pageStatusLable/AppChip";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import PageTypography from "src/components/PageTypography/PageTypography";
 
 interface BannerCardProps {
   image: string;
@@ -85,7 +86,7 @@ const BannerCard = ({
 
       {/* CONTENT */}
       <CardContent>
-        <Typography fontWeight={700}>{title}</Typography>
+        <PageTypography fontWeight={700}>{title}</PageTypography>
 
         {/* ACTIONS */}
         <Grid container justifyContent="flex-end" spacing={1} sx={{ mt: 1 }}>

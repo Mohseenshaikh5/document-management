@@ -1,19 +1,16 @@
 import {
-  Grid,
   Card,
-  CardMedia,
   CardContent,
-  Typography,
   Box,
 } from "@mui/material";
 
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import DownloadIcon from "@mui/icons-material/Download";
 import IconButton from "@mui/material/IconButton";
-import Tooltip from "@mui/material/Tooltip";
 import { formatDate } from "src/utils/help";
 import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
 import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
+import PageTypography from "src/components/PageTypography/PageTypography";
 
 const DocumentsSection = ({ doc }: { doc: any }) => {
   const isImage = doc.file_type?.startsWith("image/");
@@ -95,12 +92,12 @@ const DocumentsSection = ({ doc }: { doc: any }) => {
       </Box>
 
       <CardContent>
-        <Typography fontWeight={600} noWrap>
+        <PageTypography fontWeight={600} noWrap>
           {doc.file_name}
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
+        </PageTypography>
+        <PageTypography variant="body2" color="text.secondary">
           Uploaded: {formatDate(doc.uploaded_at)}
-        </Typography>
+        </PageTypography>
       </CardContent>
     </Card>
   );

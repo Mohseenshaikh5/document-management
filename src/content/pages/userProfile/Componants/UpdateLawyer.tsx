@@ -50,7 +50,6 @@ const UpdateLawyerDialog = ({
     }
   });
 
-  console.log('lawyer Data>>>', userData);
 
   const specializationOptions =
     specializations?.data?.map((item) => ({
@@ -74,27 +73,30 @@ const UpdateLawyerDialog = ({
   }, [open, reset]);
 
   const onSubmit = async (data: any) => {
-    console.log('Updated Lawyer Data:', data);
-
+    setLoading(true)
     try {
       const response = await UpdateLawyerData(data).unwrap();
 
-    
+
       showToast(
         'success',
         response?.msg || 'Lawyer profile updated successfully'
       );
 
       onClose();
+      setLoading(false)
+
     } catch (error: any) {
       console.error('Lawyer Update Error:', error);
 
-      
+
       const errorMessage =
         error?.data?.msg || error?.error || 'Lawyer profile update failed';
 
       showToast('error', errorMessage);
       onClose();
+      setLoading(false)
+
     }
   };
 
@@ -152,7 +154,7 @@ const UpdateLawyerDialog = ({
 
           <DialogActions sx={{ px: 0, pt: 3 }}>
             <PageButton onClick={onClose}>{t('Cancel')}</PageButton>
-            <PageButton type="submit" variant="contained">
+            <PageButton type="submit" loading={loading} variant="contained">
               {t('Update')}
             </PageButton>
           </DialogActions>
