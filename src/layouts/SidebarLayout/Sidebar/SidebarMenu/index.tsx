@@ -273,6 +273,9 @@ function SidebarMenu() {
   const { closeSidebar } = useContext(SidebarContext);
   const { t } = useTranslation();
 
+const roles: string[] = JSON.parse(
+  sessionStorage.getItem("groups") || "[]"
+);
   return (
     <>
       <MenuWrapper>
@@ -384,7 +387,10 @@ function SidebarMenu() {
                 </Button>
               </ListItem>
             </List>
-            <List>
+            {
+              roles.includes("Admin") && (
+                  <List>
+              
               <ListItem component="div">
                 <Button
                   disableRipple
@@ -396,6 +402,9 @@ function SidebarMenu() {
                 </Button>
               </ListItem>
             </List>
+              )
+            }
+          
           </SubMenuWrapper>
         </List>
         
