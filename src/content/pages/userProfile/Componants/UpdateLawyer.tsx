@@ -109,7 +109,7 @@ const UpdateLawyerDialog = ({
           <Grid container spacing={2}>
             <Grid item xs={12}>
               <FormInput
-                name='license_number'
+                name='License number'
                 label={t("License Number")}
                 control={control}
                 rules={{ required: t('License Number is required') }}
@@ -118,7 +118,7 @@ const UpdateLawyerDialog = ({
 
             <Grid item xs={12}>
               <FormInput
-                name='experience_years'
+                name='Experience years'
                 label={t("Experience (Years)")}
                 type="number"
                 control={control}
@@ -128,7 +128,7 @@ const UpdateLawyerDialog = ({
 
             <Grid item xs={12}>
               <MultipleSelector
-                name='specializations'
+                name='Specializations'
                 label={t("Specializations")}
                 control={control}
                 select
@@ -142,7 +142,7 @@ const UpdateLawyerDialog = ({
 
             <Grid item xs={12}>
               <FormInput
-                name='bio'
+                name='Bio'
                 label={t("Bio")}
                 multiline
                 rows={4}
