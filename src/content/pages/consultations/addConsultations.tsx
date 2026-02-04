@@ -4,7 +4,6 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-  Button,
   Grid,
   TextField,
   MenuItem,
@@ -15,7 +14,7 @@ import { useGetLawyerListQuery } from "src/reduxServer/services/lawyer";
 import { useUpdateConsultationsMutation } from "src/reduxServer/services/consultations";
 import { useGetSpecializationListQuery } from "src/reduxServer/services/specializations";
 import { showToast } from "src/utils/toastfy";
-import { is } from "date-fns/locale";
+import PageButton from "src/components/PageButton";
 
 interface Props {
   open: boolean;
@@ -199,14 +198,15 @@ const AddConsultationDialog: FC<Props> = ({
       </DialogContent>
 
       <DialogActions>
-        <Button onClick={onClose}>{t("Cancel")}</Button>
-        <Button
+        <PageButton variant="outlined" onClick={onClose}>{t("Cancel")}</PageButton>
+        <PageButton
           variant="contained"
           disabled={isLoading}
           onClick={handleSubmit(onSubmit)}
+          loading={isLoading}
         >
           {isLoading ? t("Updating...") : t("Update")}
-        </Button>
+        </PageButton>
       </DialogActions>
     </Dialog>
   );

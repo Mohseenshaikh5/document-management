@@ -8,6 +8,8 @@ import {
   Typography
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import PageTypography from "src/components/PageTypography/PageTypography";
+import PageButton from "src/components/PageButton";
 
 interface CommonDialogProps {
   open: boolean;
@@ -18,6 +20,7 @@ interface CommonDialogProps {
   confirmText?: string;
   cancelText?: string;
   hideActions?: boolean;
+  loading?:boolean
 }
 
 const CommonDialog: React.FC<CommonDialogProps> = ({
@@ -28,7 +31,8 @@ const CommonDialog: React.FC<CommonDialogProps> = ({
   onConfirm,
   confirmText ,
   cancelText ,
-  hideActions = false
+  hideActions = false,
+  loading = false
 }) => {
 
   
@@ -44,7 +48,7 @@ const CommonDialog: React.FC<CommonDialogProps> = ({
 
       <DialogContent>
         {typeof content === "string" ? (
-          <Typography>{content}</Typography>
+          <PageTypography>{content}</PageTypography>
         ) : (
           content
         )}
@@ -52,11 +56,11 @@ const CommonDialog: React.FC<CommonDialogProps> = ({
 
       {!hideActions && (
         <DialogActions>
-          <Button onClick={onClose}>{resolvedCancelText}</Button>
+          <PageButton variant="outlined" sx={{marginLeft:"8px"}} onClick={onClose}>{resolvedCancelText}</PageButton>
           {onConfirm && (
-            <Button variant="contained" onClick={onConfirm}>
+            <PageButton loading={loading} variant="contained" onClick={onConfirm}>
               {resolvedConfirmText}
-            </Button>
+            </PageButton>
           )}
         </DialogActions>
       )}

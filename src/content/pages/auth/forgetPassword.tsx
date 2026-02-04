@@ -104,11 +104,8 @@ const ForgotPassword = () => {
             fullWidth
             variant="contained"
             type="submit"
-            // disabled={isLoading}
-  
           >
             {
-            // isLoading ? "Sending..." :
              t("reset_PassWord")}
           </PageButton>
         </form>

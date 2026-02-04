@@ -3,12 +3,9 @@ import {
     DialogTitle,
     DialogContent,
     DialogActions,
-    TextField,
-    Button,
     Box,
     Switch,
     FormControlLabel,
-    Typography,
 } from "@mui/material";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -20,9 +17,11 @@ import {
     useUpdateBannerMutation,
 } from "src/reduxServer/services/banner";
 import { showToast } from "src/utils/toastfy";
-import { baseUrl } from "src/utils/apis";
 import Loader from "src/components/Loader";
 import { useTranslation } from "react-i18next";
+import PageTypography from "src/components/PageTypography/PageTypography";
+import FormInput from "src/components/FormFields/FormFields";
+import PageButton from "src/components/PageButton";
 
 
 interface AddBannerDialogProps {
@@ -58,20 +57,21 @@ const AddBannerDialog = ({ open, onClose, EditeData }: AddBannerDialogProps) => 
         skip: !isEditMode,
     });
 
+    const [loading, setLoading] = useState(false)
     const [createBanner] = useCreateBannerMutation();
     const [updateBanner] = useUpdateBannerMutation();
 
-const {
-    register,
-    handleSubmit,
-    reset,
-    control,
-    setValue,
-    formState: { errors },
-} = useForm<BannerFormValues>({
-    resolver: yupResolver(bannerSchema) as any,
-    defaultValues,
-});
+    const {
+        register,
+        handleSubmit,
+        reset,
+        control,
+        setValue,
+        formState: { errors },
+    } = useForm<BannerFormValues>({
+        resolver: yupResolver(bannerSchema) as any,
+        defaultValues,
+    });
 
     const formatDate = (date?: string) => date?.split("T")[0] || "";
 
@@ -108,8 +108,8 @@ const {
        Submit
     ======================= */
     const onSubmit = async (form: BannerFormValues) => {
+        setLoading(true)
         const formData = new FormData();
-
         Object.entries(form).forEach(([key, value]) => {
             if (key === "image" && !value) return;
             if (key === "is_active") {
@@ -129,12 +129,14 @@ const {
                 showToast("success", res?.data?.message || "Banner updated");
             } else {
                 const res = await createBanner(formData).unwrap();
-                showToast("success", res?.data?.message ||  "Banner created");
+                showToast("success", res?.data?.message || "Banner created");
             }
-
+            setLoading(false)
             handleClose();
         } catch (err: any) {
             showToast("error", err?.data?.message || "Something went wrong");
+            setLoading(false)
+
         }
     };
 
@@ -173,9 +175,9 @@ const {
                                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
                             />
                         ) : (
-                            <Typography color="text.secondary">
-                              {t("Click to upload banner image")}
-                            </Typography>
+                            <PageTypography color="text.secondary">
+                                {t("Click to upload banner image")}
+                            </PageTypography>
                         )}
                         <input
                             hidden
@@ -187,36 +189,34 @@ const {
                         />
                     </Box>
 
-                    <TextField
+                    <FormInput
+                        name="title"
                         label={t("Title")}
-                        {...register("title")}
-                        error={!!errors.title}
-                        helperText={errors.title?.message}
+                        control={control}
+                        rules={{ required: "title" }}
                     />
 
-                    <TextField
+
+                    <FormInput
+                        name="start_date"
                         label={t("Start Date")}
                         type="date"
-                        {...register("start_date")}
-                        InputLabelProps={{ shrink: true }}
-                        error={!!errors.start_date}
-                        helperText={errors.start_date?.message}
+                        control={control}
+                        rules={{ required: "start_date" }}
                     />
 
-                    <TextField
+                    <FormInput
+                        name="end_date"
                         label={t("End Date")}
                         type="date"
-                        {...register("end_date")}
-                        InputLabelProps={{ shrink: true }}
-                        error={!!errors.end_date}
-                        helperText={errors.end_date?.message}
+                        control={control}
+                        rules={{ required: "end_date jjj" }}
                     />
-
-                    <TextField
+                    <FormInput
+                        name="link"
                         label={t("Link")}
-                        {...register("link")}
-                        error={!!errors.link}
-                        helperText={errors.link?.message}
+                        control={control}
+                        rules={{ required: "link" }}
                     />
 
                     <Controller
@@ -233,10 +233,10 @@ const {
             </DialogContent>
 
             <DialogActions>
-                <Button onClick={handleClose}>{t("Cancel")}</Button>
-                <Button variant="contained" onClick={handleSubmit(onSubmit)}>
-                     {isEditMode ? t("Update") : t("Add")}
-                </Button>
+                <PageButton variant="text" onClick={handleClose}>{t("Cancel")}</PageButton>
+                <PageButton variant="contained" loading={loading} onClick={handleSubmit(onSubmit)}>
+                    {isEditMode ? t("Update") : t("Add")}
+                </PageButton>
             </DialogActions>
         </Dialog>
     );

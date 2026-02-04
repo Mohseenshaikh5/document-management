@@ -6,7 +6,7 @@ import {
 } from '@mui/material';
 import {
     Star as StarIcon, EmailOutlined, PinDrop, Phone,
-    Web, AccountCircle, 
+    Web, AccountCircle,
 } from '@mui/icons-material';
 import EditIcon from "@mui/icons-material/Edit";
 import PageButton from '../../../components/PageButton';
@@ -15,7 +15,6 @@ import { apiUrl } from '../../../utils/apis';
 import Loader from '../../../components/Loader/index';
 import { useTranslation } from 'react-i18next';
 
-// The component receives the data object
 const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
     const { t } = useTranslation();
     // Destructure necessary data
@@ -25,7 +24,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
 
     // State for the active tab
     const [activeTab, setActiveTab] = useState(0);
-    
+
 
     if (!account) {
         return <Loader size={60} />;
@@ -61,7 +60,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                         <Avatar
                             alt={fullName}
                             src={account.pic || 'https://via.placeholder.com/150'}
-                            sx={{ width: 120, height: 120, margin: '0 auto' }} 
+                            sx={{ width: 120, height: 120, margin: '0 auto' }}
                             variant="rounded"
                         />
                     </Grid>
@@ -71,7 +70,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                             {fullName}
                         </PageTypography>
 
-                        
+
                         <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                             <PageTypography variant="subtitle1" color="text.secondary" mr={1}>
                                 {primaryRole}
@@ -96,7 +95,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                             />
                         </Box>
 
-                        
+
                         <Box sx={{ display: 'flex', gap: 1, mb: 3 }}>
                             <PageButton
                                 variant="contained"
@@ -108,7 +107,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
 
                     </Grid>
 
-                    
+
 
                 </Grid>
 
@@ -117,7 +116,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                     <Tabs value={activeTab} onChange={handleTabChange} aria-label="profile tabs">
                         <Tab label={
                             <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                               {t('About Profile')}
+                                {t('About Profile')}
                             </Box>
                         } value={0} />
                         <Tab label={
@@ -137,7 +136,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                                 <Grid item xs={12} md={6}>
                                     <Box mb={3}>
                                         <PageTypography variant="overline" color="text.secondary" gutterBottom>
-                                          {t('PROFESSIONAL INFO')}
+                                            {t('PROFESSIONAL INFO')}
                                         </PageTypography>
                                         <Divider sx={{ mb: 1 }} />
                                         <Box mb={2}>
@@ -161,7 +160,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                                             </Box>
 
                                             <PageTypography variant="body2" color="text.secondary">
-                                             {t('License:')} <strong>{lawyerProfile?.license_number || "N/A"}</strong>
+                                                {t('License:')} <strong>{lawyerProfile?.license_number || "N/A"}</strong>
                                             </PageTypography>
 
                                             <PageTypography variant="body2" color="text.secondary">
@@ -180,7 +179,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                                         </Box>
                                     </Box>
 
-                                  
+
                                     <Box>
                                         <PageTypography variant="overline" color="text.secondary" gutterBottom>
                                             {t('SPECIALIZATIONS')}
@@ -194,7 +193,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                                     </Box>
                                 </Grid>
 
-                                
+
                                 <Grid item xs={12} md={6}>
 
                                     {/* Contact Information */}
@@ -225,7 +224,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                                         </Box>
                                     </Box>
 
-                                 
+
                                     <Box>
                                         <PageTypography variant="overline" color="text.secondary" gutterBottom>
                                             {t('BASIC INFORMATION')}
@@ -274,7 +273,7 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                                         </Box>
                                         <Box sx={{ mt: 1 }}>
                                             <Chip
-                                                label={adminStaffProfile.is_active_staff ?  t("Staff Active") : t("Staff Inactive")}
+                                                label={adminStaffProfile.is_active_staff ? t("Staff Active") : t("Staff Inactive")}
                                                 color={adminStaffProfile.is_active_staff ? "success" : "error"}
                                                 size="small"
                                             />
@@ -321,11 +320,11 @@ const Profile = ({ data, onhandle, handleEditProfile, handleStaffProfile }) => {
                                         </Card>
                                     ))}
 
-                                    { !lawyerProfile?.specializations && (
-                                        <Box sx={{textAlign:"center"}}>
-                                        <PageTypography mt={5} variant="h5" color="text.disabled">
-                                            {t("No_specializations_found")}
-                                        </PageTypography>
+                                    {!lawyerProfile?.specializations && (
+                                        <Box sx={{ textAlign: "center" }}>
+                                            <PageTypography mt={5} variant="h5" color="text.disabled">
+                                                {t("No_specializations_found")}
+                                            </PageTypography>
                                         </Box>
                                     )}
                                 </Grid>

@@ -12,6 +12,7 @@ import PageButton from "src/components/PageButton";
 import FormInput from "src/components/FormFields/FormFields";
 import { showToast } from "src/utils/toastfy";
 import { useTranslation } from "react-i18next";
+import PageTypography from "src/components/PageTypography/PageTypography";
 
 interface NotificationFormValues {
   title_en: string;
@@ -53,7 +54,7 @@ const NewNotificationDialog = ({ openDialog, setOpenDialog }: Props) => {
         is_read: false,
         type: "system"
       }).unwrap();
-showToast("success", result.message || "Notification created successfully");
+      showToast("success", result.message || "Notification created successfully");
       handleCloseDialog();
     } catch (error) {
       console.error("Create notification failed", error);
@@ -69,7 +70,7 @@ showToast("success", result.message || "Notification created successfully");
       PaperProps={{ sx: { borderRadius: 1 } }}
     >
       <DialogTitle>
-        <Typography fontWeight={700}>{t("New Notification")}</Typography>
+        <PageTypography fontWeight={700}>{t("New Notification")}</PageTypography>
       </DialogTitle>
 
       <DialogContent dividers>
@@ -105,7 +106,7 @@ showToast("success", result.message || "Notification created successfully");
 
           <Grid item xs={12}>
             <FormInput
-                          name="description_ar"
+              name="description_ar"
               label={t("description_ar")}
               control={control}
               rules={{ required: t("description_ar is required") }}

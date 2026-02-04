@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
     Box,
     Grid,
@@ -39,6 +39,7 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
      
     const [UpdateAdminStaff] = useUpdateStaffProfileMutation()
     const { t } = useTranslation();
+    const [loading,setLoading] = useState(false)
     const {
         handleSubmit,
         control,
@@ -65,22 +66,23 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
     }, [initialData, open, reset]);
 
     const onSubmit = async (data: any) => {
-        console.log ("Updated Admin Staff:", data);
+        setLoading(true)
         try {
             const res = await UpdateAdminStaff(data)
-            console.log("Update admin Staff", res)
             if (res?.data?.code === 200) {
                 showToast("success", res?.data?.msg)
                 onClose();
             } else {
                 showToast("error", "Staff profile Not updated ")
             }
+        setLoading(false)
 
         } catch (err) {
             showToast(
                 "error",
                 err?.data?.msg || "Something went wrong"
             );
+        setLoading(false)
 
         }
 
@@ -149,6 +151,7 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
                         type="submit"
                         variant="contained"
                         onClick={handleSubmit(onSubmit)}
+                        loading={loading}
                     >
                         {t('Update')}
                     </PageButton>

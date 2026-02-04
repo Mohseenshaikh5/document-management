@@ -4,9 +4,7 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-  Button,
   Grid,
-  TextField
 } from "@mui/material";
 import { useForm } from "react-hook-form";
 import FormInput from "../../../components/FormFields/FormFields";
@@ -19,6 +17,7 @@ interface SpecializationsFormProps {
   initialValues?: any;
   onClose: () => void;
   onSubmit: (data: any) => void;
+  loading:boolean
 }
 
 const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
@@ -27,12 +26,12 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
   initialValues,
   onClose,
   onSubmit,
-  
+  loading=false
+
 }) => {
 
-  const {t} = useTranslation()
+  const { t } = useTranslation()
   const {
-    register,
     handleSubmit,
     reset,
     control,
@@ -59,7 +58,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
           <Grid container spacing={2}>
             <Grid item xs={12}>
               <FormInput
-              name="name_en"
+                name="name_en"
                 fullWidth
                 control={control}
                 label={t("englishName")}
@@ -69,18 +68,18 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
 
             <Grid item xs={12}>
               <FormInput
-              name="name_ar"
+                name="name_ar"
                 fullWidth
                 label={t("arbicName")}
                 rules={{ required: t("This Field is Required") }}
-                              control={control}
+                control={control}
 
               />
             </Grid>
 
             <Grid item xs={12}>
               <FormInput
-              name="description_en"
+                name="description_en"
                 fullWidth
                 multiline
                 rows={3}
@@ -92,7 +91,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
 
             <Grid item xs={12}>
               <FormInput
-              name="description_ar"
+                name="description_ar"
                 fullWidth
                 multiline
                 rows={3}
@@ -108,7 +107,7 @@ const AddSpecializationsForm: React.FC<SpecializationsFormProps> = ({
           <PageButton onClick={onClose} variant="outlined">
             {t("Cancel")}
           </PageButton>
-          <PageButton type="submit" variant="contained" color="primary">
+          <PageButton loading={loading} type="submit" variant="contained" color="primary">
             {t("Save")}
           </PageButton>
         </DialogActions>

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
     Dialog,
     DialogTitle,
@@ -10,10 +10,10 @@ import {
     Radio,
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import FormInput from "../../../../components/FormFields/FormFields";
-import PageButton from "../../../../components/PageButton/index";
-import { useCreateLawyerMutation, useUpdateLawyerMutation, } from "../../../../reduxServer/services/lawyer/index";
-import { showToast } from "../../../../utils/toastfy";
+import FormInput from "src/components/FormFields/FormFields";
+import PageButton from "src/components/PageButton/index";
+import { useCreateLawyerMutation, useUpdateLawyerMutation, } from "src/reduxServer/services/lawyer/index";
+import { showToast } from "src/utils/toastfy";
 import { useTranslation } from "react-i18next";
 
 interface AddLawyerDialogProps {
@@ -40,7 +40,8 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
     onCancel,
     UpdateData,
 }) => {
-    const {t} = useTranslation()
+    const { t } = useTranslation()
+    const [loading, setLoading] = useState(false)
     const [createLawyer] = useCreateLawyerMutation();
     const [updateLawyer] = useUpdateLawyerMutation();
     const { handleSubmit, control, reset } = useForm({
@@ -48,7 +49,6 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
     });
 
     useEffect(() => {
-        // 🟢 When dialog opens
         if (open) {
             if (UpdateData?.id) {
                 // EDIT MODE → fill form
@@ -77,6 +77,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
     const onSubmit = async (data: any) => {
         console.log("Form Data Submitted:", data);
         try {
+            setLoading(true)
             const payload = {
                 first_name: data?.first_name,
                 last_name: data?.last_name,
@@ -103,10 +104,14 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
             }
             reset(defaultValues);
             onCancel();
+            setLoading(false)
+
         } catch (error) {
             console.error("Error creating lawyer:", error);
             showToast("error", "Failed to create lawyer");
             onCancel();
+            setLoading(false)
+
         }
     };
 
@@ -176,7 +181,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                 name="lawyerprofile.license_number"
                                 label={t("license_number")}
                                 control={control}
-                                rules={{ required:t("This Field is Required") }}
+                                rules={{ required: t("This Field is Required") }}
                             />
                         </Grid>
 
@@ -231,7 +236,7 @@ const AddLawyer: React.FC<AddLawyerDialogProps> = ({
                                 }}>
                                     {t("Cancel")}
                                 </PageButton>
-                                <PageButton type="submit" variant="contained">
+                                <PageButton type="submit" loading={loading  } variant="contained">
                                     {UpdateData?.id ? t("Update") : t("Save")}
                                 </PageButton>
                             </DialogActions>

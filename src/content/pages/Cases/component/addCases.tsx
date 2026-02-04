@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Dialog,
   DialogTitle,
@@ -45,6 +45,7 @@ const defaultValues: CaseFormValues = {
 
 const AddCases = ({ open, onCancel, UpdateData }: AddCasesProps) => {
   const { t } = useTranslation();
+  const [loading,setLoading] = useState(false)
 
   const { control, handleSubmit, reset } = useForm<CaseFormValues>({
     defaultValues
@@ -100,6 +101,7 @@ useEffect(() => {
        lawyer: Number(data.lawyer_id)
     };
     try {
+      setLoading(true)
       if (UpdateData?.id) {
         await updateCase({
           id: UpdateData.id,
@@ -113,12 +115,13 @@ useEffect(() => {
 
       reset(defaultValues);
       onCancel();
+      setLoading(false)
+
     } catch (error: any) {
       console.error('Save case error:', error);
-
+      setLoading(false)
       const message =
         error?.data?.detail || error?.data?.message || 'Failed to save case';
-
       showToast('error', message);
     }
   };
@@ -217,6 +220,7 @@ useEffect(() => {
                   type="submit"
                   variant="contained"
                   disabled={creating || updating}
+                  loading={loading}
                 >
                   {UpdateData?.id ? t('Update') : t('Save')}
                 </PageButton>

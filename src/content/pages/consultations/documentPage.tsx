@@ -25,7 +25,7 @@ const DocumentPage = () => {
             <Container maxWidth="xl" sx={{ marginTop: "20px" }}>
                 {consultation.length === 0 ? (
                     <PageTypography variant='h3' sx={{ textAlign: "center",marginTop:20 }}>
-                        No Documents Found
+                        {t("No_Documents_Found")}
                     </PageTypography>
                 ) : (
                     <Grid container spacing={2}>
@@ -36,17 +36,6 @@ const DocumentPage = () => {
                         ))}
                     </Grid>
                 )}
-                {/* <Grid container spacing={2}>
-                 
-                {consultation.map((item)=>(
-                    <Grid item xs={12} sm={6} md={4} key={item.id}>
-                    <DocumentsSection  doc={item} />
-                    </Grid>
-                    
-                ))
-
-                }
-                </Grid> */}
             </Container>
         </>
     )

@@ -318,7 +318,14 @@
   "email is required": "Email is required",
   "Mobile is required": "Mobile number is required",
   "Address is required": "Address is required",
-  "City is required": "City is required"
+  "City is required": "City is required",
+  "Active" : "Active",
+  "Inactive" : "Inactive",
+  "mobile_number_is_required": "Mobile number is required",
+  "gender_required": "Gender is required",
+  "Updated_SucessFully":"Updated SucessFully",
+  "No_Data_Found":"No Data Found",
+  "No_specializations_found":"No specializations found."
   
 }
 

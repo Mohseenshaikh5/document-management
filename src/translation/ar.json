@@ -316,7 +316,8 @@
   "gender_required":"الجنس مطلوب",
   "Updated_SucessFully":"تم التحديث بنجاح",
   "No_Data_Found":"لم يتم العثور على بيانات",
-  "No_specializations_found":"لم يتم العثور على أي تخصصات"
+  "No_specializations_found":"لم يتم العثور على أي تخصصات",
+  "No_Documents_Found":"لم يتم العثور على مستندات"
  
 }
 

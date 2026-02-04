@@ -18,17 +18,15 @@ import EditIcon from "@mui/icons-material/Edit";
 import { IconButton } from "@mui/material";
 import StarIcon from "@mui/icons-material/Star";
 import { useParams } from "react-router-dom";
-import { Translation, useTranslation } from "react-i18next";
+import {useTranslation } from "react-i18next";
 import { useGetDetailsConsultationsQuery } from "../../../reduxServer/services/consultations";
 import { getConsultationStatusColor, formatDate, statusColorMap } from "../../../utils/help";
 import Loader from "../../../components/Loader";
 import NoDataFound from "../../../components/NoDataFound";
 import PageTypography from "src/components/PageTypography/PageTypography";
 import AddConsultationDialog from "./addConsultations";
-import DocumentsSection from "./documentData";
 import PageTitleWrapper from "src/components/PageTitleWrapper";
 import PageHeader from "src/components/pageHeader";
-import { InputOutlined } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import ChatLauncher from "../adminChat/ChatFloatingButton";
 import AdminChatDrawer from "../adminChat/ChatWidget";
@@ -62,9 +60,9 @@ const SectionCard = ({
           {/* Left: Icon + Title */}
           <Box display="flex" alignItems="center">
             {icon}
-            <Typography variant="h5" fontWeight={700}>
+            <PageTypography variant="h5" fontWeight={700}>
               {title}
-            </Typography>
+            </PageTypography>
           </Box>
 
           {/* Right: Action (Edit icon) */}
@@ -84,10 +82,10 @@ const DataRow = ({
   value?: React.ReactNode;
 }) => (
   <Box display="flex" mb={1.5}>
-    <Typography fontWeight={600} mr={1}>
+    <PageTypography fontWeight={600} mr={1}>
       {label}:
-    </Typography>
-    <Typography color="text.secondary">{value || '-'}</Typography>
+    </PageTypography>
+    <PageTypography color="text.secondary">{value || '-'}</PageTypography>
   </Box>
 );
 
@@ -355,12 +353,12 @@ const ConsultationDetails = () => {
                       />
 
                       <Box mt={3} pt={3} borderTop={`1px solid ${theme.palette.divider}`}>
-                        <Typography fontWeight={600} mb={1}>
+                        <PageTypography fontWeight={600} mb={1}>
                          {t("Bio")}
-                        </Typography>
-                        <Typography color="text.secondary">
+                        </PageTypography>
+                        <PageTypography color="text.secondary">
                           {lawyer?.bio || "-"}
-                        </Typography>
+                        </PageTypography>
                       </Box>
                     </>
                   )}
