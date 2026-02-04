@@ -19,6 +19,9 @@ import CommonDialog from '../../../utils/commenModel';
 import { PageIcons } from 'src/assets/icons';
 import AddStaff, { StaffFormValues } from './components/addstaff';
 import { useTranslation } from 'react-i18next';
+import { render } from 'react-dom';
+import PageButton from 'src/components/PageButton';
+import AppChip from 'src/components/pageStatusLable/AppChip';
 
 const AdminStaff = () => {
   const [page, setPage] = useState(0);
@@ -64,7 +67,18 @@ const AdminStaff = () => {
     },
     { key: 'email', label: t('Email') },
     { key: 'mobile', label: t('Mobile') },
-    { key: 'status', label: t('Status') },
+    { key: 'status', label: t('Status'),
+      render:(row: any)=>(
+             <PageButton variant="text" 
+            //  onClick={() => handleStatusClick(row)}
+             >
+                  <AppChip
+                    label={row.status ? t('Active') : t('Inactive')}
+                    variantType={row.status ? 'success' : 'error'}
+                  />
+                </PageButton>
+      )
+     },
     {
       key: 'idType',
       label: t('ID Type'),
