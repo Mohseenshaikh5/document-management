@@ -20,6 +20,7 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
     const { t } = useTranslation();
     const [updateProfileData] = useUpdateProfileMutation()
     const [isLoading,setIsLoading] = useState(false)
+    console.log("Update ProfileData>>>>",userData)
     const {
         register,
         handleSubmit,
@@ -77,7 +78,7 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
                 showToast("error", "Update Account Failed");
                 setIsLoading(false)
             }
-
+setIsLoading(false)
             onClose();
         } catch (err) {
             console.error("Update user Account >>>>", err);
@@ -116,7 +117,7 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
 
                     <FormInput
                         label={t("First Name")}
-                        name="First name"
+                        name="first_name"
                         control={control}
                         rules={{ required: t("First name required") }}
                     />
@@ -124,34 +125,34 @@ const UpdateProfileDialog = ({ open, onClose, userData }) => {
 
                     <FormInput
                         label={t("Last Name")}
-                        name="Last name"
+                        name="last_name"
                         rules={{ required: t("Last name required") }}
                         control={control}
                     />
 
                     <FormInput
                         label={t("Email")}
-                        name="Email"
+                        name="email"
                         rules={{ required: t("email is required") }}
                         control={control}
                     />
 
                     <FormInput
                         label={t("Mobile")}
-                        name="Mobile"
+                        name="mobile"
                         rules={{ required: t("Mobile is required") }}
                         control={control}
                     />
 
                     <FormInput
                         label={t("Address")}
-                        name="Address"
+                        name="address"
                         rules={{ required: t("Address is required") }}
                         control={control}
                     />
                     <FormInput
                         label={t("City")}
-                        name="City"
+                        name="city"
                         rules={{ required: t("City is required") }}
                         control={control}
 
