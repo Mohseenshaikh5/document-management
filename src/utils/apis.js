@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // const baseUrl = "http://localhost:8000/";
-const baseUrl = 'https://legal-api.faimsoft.com/';
+const baseUrl = 'https://api.oonksa.com/';
 
 const apiUrl = {
   baseUrl: `${baseUrl}`,
