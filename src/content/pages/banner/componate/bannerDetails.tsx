@@ -2,18 +2,13 @@ import {
     Box,
     Card,
     CardMedia,
-    Typography,
     Chip,
     Grid,
     Divider,
-    Button,
     Stack,
     Container
 } from '@mui/material';
 
-import EditIcon from '@mui/icons-material/Edit';
-import PauseIcon from '@mui/icons-material/Pause';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { useGetBannerByIdQuery } from 'src/reduxServer/services/banner';
 
 import { baseUrl } from 'src/utils/apis';
@@ -21,6 +16,7 @@ import Loader from 'src/components/Loader';
 import { useParams } from 'react-router-dom';
 import NoDataFound from 'src/components/NoDataFound';
 import { useTranslation } from "react-i18next";
+import PageTypography from 'src/components/PageTypography/PageTypography';
 
 
 const AdDetailsPage = () => {
@@ -65,19 +61,20 @@ const AdDetailsPage = () => {
 
                     {/* Details */}
                     <Grid item xs={12} md={6}>
-                        <Typography variant="h5" fontWeight={700}>
+                        <PageTypography variant="h5" fontWeight={700}>
                             {t("Ad Details")}
-                        </Typography>
+                        </PageTypography>
 
-                        <Typography variant="h4" fontWeight={800} mt={1}>
+                        <PageTypography variant="h4" fontWeight={800} mt={1}>
                             {bannerDetails?.title}
-                        </Typography>
+                        </PageTypography>
 
                         {/* Status Chips */}
                         <Stack direction="row" spacing={1} mt={1}>
                             <Chip
                                 label={bannerDetails?.is_active ? t("Active") : t("Inactive")}
                                  color={bannerDetails?.is_active === true ? 'success' : 'default'}
+                                 sx={{marginLeft:"10px"}}
                             />
                             <Chip
                                 label={`${t("Priority")}: ${
@@ -94,48 +91,48 @@ const AdDetailsPage = () => {
                         <Grid container spacing={2}>
 
                             <Grid item xs={6}>
-                                <Typography color="text.secondary">{t("Click Count")}</Typography>
-                                <Typography fontWeight={600}>{bannerDetails?.click_count}</Typography>
+                                <PageTypography color="text.secondary">{t("Click Count")}</PageTypography>
+                                <PageTypography fontWeight={600}>{bannerDetails?.click_count}</PageTypography>
                             </Grid>
 
                             <Grid item xs={12}>
-                                <Typography color="text.secondary">{t("Link")}</Typography>
-                                <Typography
+                                <PageTypography color="text.secondary">{t("Link")}</PageTypography>
+                                <PageTypography
                                     component="a"
                                     href={bannerDetails?.link}
                                     target="_blank"
                                     sx={{ color: 'primary.main', fontWeight: 600 }}
                                 >
                                     {bannerDetails?.link}
-                                </Typography>
+                                </PageTypography>
                             </Grid>
 
                             <Grid item xs={6}>
-                                <Typography color="text.secondary">{t("Start Date")}</Typography>
-                                <Typography fontWeight={600}>
+                                <PageTypography color="text.secondary">{t("Start Date")}</PageTypography>
+                                <PageTypography fontWeight={600}>
                                     {formatDate(bannerDetails?.start_date)}
-                                </Typography>
+                                </PageTypography>
                             </Grid>
 
                             <Grid item xs={6}>
-                                <Typography color="text.secondary">{t("End Date")}</Typography>
-                                <Typography fontWeight={600}>
+                                <PageTypography color="text.secondary">{t("End Date")}</PageTypography>
+                                <PageTypography fontWeight={600}>
                                     {formatDate(bannerDetails?.end_date)}
-                                </Typography>
+                                </PageTypography>
                             </Grid>
 
                             <Grid item xs={6}>
-                                <Typography color="text.secondary">{t("Created At")}</Typography>
-                                <Typography fontWeight={600}>
+                                <PageTypography color="text.secondary">{t("Created At")}</PageTypography>
+                                <PageTypography fontWeight={600}>
                                     {formatDate(bannerDetails?.created_at)}
-                                </Typography>
+                                </PageTypography>
                             </Grid>
 
                             <Grid item xs={6}>
-                                <Typography color="text.secondary">{t("Updated At")}</Typography>
-                                <Typography fontWeight={600}>
+                                <PageTypography color="text.secondary">{t("Updated At")}</PageTypography>
+                                <PageTypography fontWeight={600}>
                                     {formatDate(bannerDetails?.updated_at)}
-                                </Typography>
+                                </PageTypography>
                             </Grid>
                         </Grid>
 

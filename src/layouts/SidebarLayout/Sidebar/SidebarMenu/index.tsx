@@ -273,17 +273,13 @@ function SidebarMenu() {
   const { closeSidebar } = useContext(SidebarContext);
   const { t } = useTranslation();
 
+const roles: string[] = JSON.parse(
+  sessionStorage.getItem("groups") || "[]"
+);
   return (
     <>
       <MenuWrapper>
-        <List
-          component="div"
-          subheader={
-            <ListSubheader component="div" disableSticky>
-              {t("Dashboards")}
-            </ListSubheader>
-          }
-        >
+   
           <SubMenuWrapper>
             <List component="div">
               <ListItem component="div">
@@ -384,8 +380,26 @@ function SidebarMenu() {
                 </Button>
               </ListItem>
             </List>
+            {
+              roles.includes("Admin") && (
+                  <List>
+              
+              <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/Page/admin-staff"
+                >
+                  {t("Admin Staff")}
+                </Button>
+              </ListItem>
+            </List>
+              )
+            }
+          
           </SubMenuWrapper>
-        </List>
+        
 
       </MenuWrapper>
     </>

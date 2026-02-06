@@ -37,8 +37,8 @@ const UserProfile = () => {
         <>
             <Profile data={data?.data} onhandle={handleOpen} handleEditProfile={handleOpenlawyeModel} handleStaffProfile={handleOpenStaff} />
             <UpdateProfileDialog open={openModel} onClose={handleClose} userData={userData}  />
-                <UpdateLawyerDialog open={openLawyerModel} onClose={handleCloseModel} userData={lawyerProfileData}/>
-                <UpdateAdminStaffDialog open={openStaff} onClose={handleCloseStaff} initialData={staffProfileData}/>
+            <UpdateLawyerDialog open={openLawyerModel} onClose={handleCloseModel} userData={lawyerProfileData}/>
+            <UpdateAdminStaffDialog open={openStaff} onClose={handleCloseStaff} initialData={staffProfileData}/>
         </>
     )
 }

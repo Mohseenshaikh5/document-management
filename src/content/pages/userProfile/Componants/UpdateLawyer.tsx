@@ -50,8 +50,6 @@ const UpdateLawyerDialog = ({
     }
   });
 
-  console.log('lawyer Data>>>', userData);
-
   const specializationOptions =
     specializations?.data?.map((item) => ({
       value: item?.id,
@@ -74,27 +72,26 @@ const UpdateLawyerDialog = ({
   }, [open, reset]);
 
   const onSubmit = async (data: any) => {
-    console.log('Updated Lawyer Data:', data);
-
+    setLoading(true);
     try {
       const response = await UpdateLawyerData(data).unwrap();
 
-    
       showToast(
         'success',
         response?.msg || 'Lawyer profile updated successfully'
       );
 
       onClose();
+      setLoading(false);
     } catch (error: any) {
       console.error('Lawyer Update Error:', error);
 
-      
       const errorMessage =
         error?.data?.msg || error?.error || 'Lawyer profile update failed';
 
       showToast('error', errorMessage);
       onClose();
+      setLoading(false);
     }
   };
 
@@ -107,8 +104,8 @@ const UpdateLawyerDialog = ({
           <Grid container spacing={2}>
             <Grid item xs={12}>
               <FormInput
-                name='license_number'
-                label={t("License Number")}
+                name="License number"
+                label={t('License Number')}
                 control={control}
                 rules={{ required: t('License Number is required') }}
               />
@@ -116,8 +113,8 @@ const UpdateLawyerDialog = ({
 
             <Grid item xs={12}>
               <FormInput
-                name='experience_years'
-                label={t("Experience (Years)")}
+                name="Experience years"
+                label={t('Experience (Years)')}
                 type="number"
                 control={control}
                 rules={{ required: t('Experience (Years) is required') }}
@@ -126,8 +123,8 @@ const UpdateLawyerDialog = ({
 
             <Grid item xs={12}>
               <MultipleSelector
-                name='specializations'
-                label={t("Specializations")}
+                name="Specializations"
+                label={t('Specializations')}
                 control={control}
                 select
                 multiple
@@ -140,8 +137,8 @@ const UpdateLawyerDialog = ({
 
             <Grid item xs={12}>
               <FormInput
-                name='bio'
-                label={t("Bio")}
+                name="Bio"
+                label={t('Bio')}
                 multiline
                 rows={4}
                 control={control}
@@ -150,9 +147,13 @@ const UpdateLawyerDialog = ({
             </Grid>
           </Grid>
 
-          <DialogActions sx={{ px: 0, pt: 3 }}>
-            <PageButton onClick={onClose}>{t('Cancel')}</PageButton>
-            <PageButton type="submit" variant="contained">
+          <DialogActions
+            sx={{ px: 0, pt: 3, display: 'flex', justifyContent: 'flex-end' }}
+          >
+            <PageButton onClick={onClose} sx={{ marginInlineEnd: 1 }}>
+              {t('Cancel')}
+            </PageButton>
+            <PageButton type="submit" loading={loading} variant="contained">
               {t('Update')}
             </PageButton>
           </DialogActions>

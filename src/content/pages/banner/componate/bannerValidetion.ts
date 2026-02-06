@@ -12,14 +12,6 @@ export interface BannerFormValues {
 export const bannerSchema: Yup.ObjectSchema<BannerFormValues> = Yup.object({
   title: Yup.string().required("Title is required"),
 
-//   image: Yup.mixed<File>()
-//     .required("Image is required")
-//     .test(
-//       "fileType",
-//       "Only image files are allowed",
-//       (value) => !!value && value.type.startsWith("image/")
-//     ),
-
   start_date: Yup.string().required("Start date is required"),
 
   end_date: Yup.string()

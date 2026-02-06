@@ -12,7 +12,7 @@ import { bannerApi } from "./services/banner";
 import { ChatHistroyApiFetching } from "./services/chatHistroy";
 import { casesApi } from "./services/Cases";
 import { notificationApi } from "./services/notifications";
-
+import {adminStaffApi} from "./services/adminStaff"
 export const store = configureStore({
 
   reducer: {
@@ -29,6 +29,8 @@ export const store = configureStore({
      [ChatHistroyApiFetching.reducerPath]: ChatHistroyApiFetching.reducer,
      [casesApi.reducerPath]: casesApi.reducer,
       [notificationApi.reducerPath]: notificationApi.reducer,
+      [adminStaffApi.reducerPath]: adminStaffApi.reducer,
+
 
 
 
@@ -46,7 +48,9 @@ export const store = configureStore({
       bannerApi.middleware,
       ChatHistroyApiFetching.middleware,
       casesApi.middleware,
-      notificationApi.middleware
+      notificationApi.middleware,
+      adminStaffApi.middleware
+
 
     ),
 });

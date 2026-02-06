@@ -4,9 +4,7 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-  Button,
   Grid,
-  TextField
 } from "@mui/material";
 import { useForm } from "react-hook-form";
 import FormInput from "../../../components/FormFields/FormFields";
@@ -19,6 +17,7 @@ interface DialogFormProps {
   initialValues?: any;
   onClose: () => void;
   onSubmit: (data: any) => void;
+  loadingData:boolean
 }
 
 const DialogForm: React.FC<DialogFormProps> = ({
@@ -27,6 +26,7 @@ const DialogForm: React.FC<DialogFormProps> = ({
   initialValues,
   onClose,
   onSubmit,
+  loadingData
 
 }) => {
 
@@ -120,7 +120,7 @@ useEffect(() => {
           <PageButton onClick={handleClose} variant="outlined">
            { t("Cancel")}
           </PageButton>
-          <PageButton type="submit" variant="contained" color="primary">
+          <PageButton type="submit" loading={loadingData} variant="contained" color="primary" sx={{marginRight:"10px"}}>
             {t("Save")}
           </PageButton>
         </DialogActions>

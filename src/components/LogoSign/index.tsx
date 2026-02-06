@@ -1,3 +1,4 @@
+import PageTypography from 'src/components/PageTypography/PageTypography';
 import {
   Box,
   Tooltip,
@@ -5,9 +6,12 @@ import {
   TooltipProps,
   tooltipClasses,
   styled,
-  useTheme
+  useTheme,
+  Avatar
 } from '@mui/material';
 import { Link } from 'react-router-dom';
+import AligalLogo from "src/assets/img/appLogo.jpg.jpeg"
+import { useTranslation } from 'react-i18next';
 
 const LogoWrapper = styled(Link)(
   ({ theme }) => `
@@ -96,33 +100,56 @@ const TooltipWrapper = styled(({ className, ...props }: TooltipProps) => (
 
 function Logo() {
   const theme = useTheme();
+  const {t} = useTranslation()
 
   return (
-    <TooltipWrapper
-      title="Tokyo Free White React Typescript Admin Dashboard"
-      arrow
-    >
-      <LogoWrapper to="/overview">
-        <Badge
-          sx={{
-            '.MuiBadge-badge': {
-              fontSize: theme.typography.pxToRem(11),
-              right: -2,
-              top: 8
-            }
-          }}
-          overlap="circular"
-          color="success"
-          badgeContent="2.0"
-        >
-          <LogoSignWrapper>
-            <LogoSign>
-              <LogoSignInner />
-            </LogoSign>
-          </LogoSignWrapper>
-        </Badge>
-      </LogoWrapper>
-    </TooltipWrapper>
+   
+ <LogoWrapper to="/overview">
+  <Badge
+    sx={{
+      '.MuiBadge-badge': {
+        fontSize: theme.typography.pxToRem(11),
+        right: -2,
+        top: 8
+      }
+    }}
+
+  >
+
+
+<Box
+  sx={{
+    display: "flex",
+    alignItems: "center",
+    gap: 1.5,
+    // marginLeft:"20px"
+  }}
+>
+  {/* Logo */}
+  <Avatar
+    src={AligalLogo}
+    alt="App Logo"
+    sx={{
+      width: 40,
+      height: 40,
+
+    }}
+  />
+
+  {/* Heading */}
+  <PageTypography
+    variant="h6"
+    fontWeight={700}
+    sx={{ whiteSpace: "nowrap",color:"#ffff" }}
+  >
+   
+   {t("logo_heading")}
+  </PageTypography>
+</Box>
+
+  </Badge>
+</LogoWrapper>
+
   );
 }
 

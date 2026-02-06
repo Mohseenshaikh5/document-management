@@ -1,26 +1,8 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { apiUrl, baseUrl } from "../../../utils/apis";
+import { FaqResponse, SpecializationsApiItem, SpecializationsPayload } from "./types";
 
-// FAQ Item Type
-export interface SpecializationsApiItem {
-    id: number | string;
-    name_en: string;
-    name_ar: string;
-    description_en: string;
-    description_ar: string;
-    message:string
-}
 
-export interface FaqResponse {
-    success: boolean;
-    data: SpecializationsApiItem[];
-}
-export interface SpecializationsPayload {
-    name_en: string;
-    name_ar: string;
-    description_en: string;
-    description_ar: string;
-}
 
 export const specializationsApiFetching = createApi({
     reducerPath: "specializationsApi",

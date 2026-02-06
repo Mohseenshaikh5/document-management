@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Box, Card, Container } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-
 import { PageIcons } from '../../../assets/icons';
 import Accordions from '../../../components/Accordion';
 import PageTitleWrapper from '../../../components/PageTitleWrapper';
@@ -19,23 +18,9 @@ import {
 } from '../../../reduxServer/services/faqs';
 import NoDataFound from '../../../components/NoDataFound';
 import Paginations from 'src/components/Pagination/Pagination';
+import { DeleteTarget, FaqFormValues, } from './types';
 
-/* ===================== TYPES ===================== */
 
-interface FaqFormValues {
-  id?: number | string;
-  question_en: string;
-  question_ar: string;
-  answer_en: string;
-  answer_ar: string;
-}
-
-interface DeleteTarget {
-  id: number;
-  question: string;
-}
-
-/* ===================== CONSTANTS ===================== */
 
 const DEFAULT_FAQ_VALUES: FaqFormValues = {
   id: '',
@@ -57,6 +42,7 @@ const FaqsPage: React.FC = () => {
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
   const [openAlert, setOpenAlert] = useState(false);
   const [page, setPage] = useState(1);
+  const [loading,setLoading] = useState(false)
 
   const { data, isLoading, refetch } = useGetFaqListQuery();
   const [addFaq] = usePostFaqMutation();
@@ -114,10 +100,13 @@ const FaqsPage: React.FC = () => {
 
   const handleModalClose = () => {
     setOpenModal(false);
+      setLoading(false)
+
   };
 
   const handleSubmit = async (form: FaqFormValues) => {
     try {
+      setLoading(true)
       const action = faqForm.id
         ? updateFaq({ id: faqForm.id, data: form })
         : addFaq(form);
@@ -129,9 +118,9 @@ const FaqsPage: React.FC = () => {
       setFaqForm(DEFAULT_FAQ_VALUES)
       handleModalClose();
     } catch (err: any) {
-      console.error('FAQ Submit Error:', err);
       showToast('error', err?.data?.message || t('somethingWentWrong'));
       handleModalClose();
+
     }
   };
 
@@ -147,14 +136,19 @@ const FaqsPage: React.FC = () => {
     if (!deleteTarget) return;
 
     try {
+      setLoading(true)
       const res = await deleteFaq(deleteTarget.id).unwrap();
       showToast('success', res.message);
       refetch();
+      setLoading(false)
     } catch {
       showToast('error', t('deleteFailed'));
+      setLoading(false)
     } finally {
       setOpenAlert(false);
       setDeleteTarget(null);
+      setLoading(false)
+
     }
   };
   if (isLoading) {
@@ -212,6 +206,7 @@ const FaqsPage: React.FC = () => {
         onClose={handleModalClose}
         onSubmit={handleSubmit}
         initialValues={faqForm}
+        loadingData={loading}
       />
 
       <CommonDialog
@@ -222,6 +217,7 @@ const FaqsPage: React.FC = () => {
         onConfirm={confirmDelete}
         confirmText={t('Confirm')}
         cancelText={t('Cancel')}
+        loading={loading}
       />
     </>
   );

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
     Box,
     Grid,
@@ -39,6 +39,7 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
      
     const [UpdateAdminStaff] = useUpdateStaffProfileMutation()
     const { t } = useTranslation();
+    const [loading,setLoading] = useState(false)
     const {
         handleSubmit,
         control,
@@ -65,22 +66,23 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
     }, [initialData, open, reset]);
 
     const onSubmit = async (data: any) => {
-        console.log ("Updated Admin Staff:", data);
+        setLoading(true)
         try {
             const res = await UpdateAdminStaff(data)
-            console.log("Update admin Staff", res)
             if (res?.data?.code === 200) {
                 showToast("success", res?.data?.msg)
                 onClose();
             } else {
                 showToast("error", "Staff profile Not updated ")
             }
+        setLoading(false)
 
         } catch (err) {
             showToast(
                 "error",
                 err?.data?.msg || "Something went wrong"
             );
+        setLoading(false)
 
         }
 
@@ -102,7 +104,7 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
                         <Grid item xs={12}>
                             <FormInput
                                 label={t("Employee ID")}
-                                name="employee_id"
+                                name="Employee id"
                                 control={control}
                                 rules={{ required: t("Employee ID is required") }}
                             />
@@ -139,16 +141,17 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
                         </Grid>
                     </Grid>
                 </Box>
-                <DialogActions sx={{ px: 0, pt: 3 }}>
+                <DialogActions sx={{ px: 0, pt: 3}}>
 
 
-                    <PageButton variant="outlined" onClick={onClose}>
+                    <PageButton variant="outlined" onClick={onClose} >
                         {t('Cancel')}
                     </PageButton>
                     <PageButton
                         type="submit"
                         variant="contained"
                         onClick={handleSubmit(onSubmit)}
+                        loading={loading}
                     >
                         {t('Update')}
                     </PageButton>

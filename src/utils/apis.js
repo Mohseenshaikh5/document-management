@@ -37,6 +37,9 @@ cahtHistoryApi:`${baseUrl}messaging/chat/history/`,
 
   // notifications
   notificationsApi:`${baseUrl}core/notifications/`,
+
+  // adminStaff
+  adminStaffApi : `${baseUrl}manage/staff/`
 };
 
 const role = sessionStorage.getItem('role');

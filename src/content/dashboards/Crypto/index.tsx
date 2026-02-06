@@ -14,14 +14,13 @@ import { useTranslation } from 'react-i18next';
 
 function DashboardCrypto() {
 
-const { t } = useTranslation();
-    const { data,isLoading } = useLawyersDeshBoardQuery({});
-  console.log("admin DashBoard Data>>>>>",data);
-    const caseData = data?.counts?.cases || {};
-    const consultationData = data?.counts?.consultations || {};
-    const overallData = data?.overall || {};
-    const casesList = data?.recent?.cases || [];
-    const consultationsList = data?.recent?.consultations || [];
+  const { t } = useTranslation();
+  const { data, isLoading } = useLawyersDeshBoardQuery({});
+  const caseData = data?.counts?.cases || {};
+  const consultationData = data?.counts?.consultations || {};
+  const overallData = data?.overall || {};
+  const casesList = data?.recent?.cases || [];
+  const consultationsList = data?.recent?.consultations || [];
 
   const caseStatCards = [
     {
@@ -68,7 +67,7 @@ const { t } = useTranslation();
       value: consultationData?.by_status?.in_progress ?? 0,
       color: "#1976d2",
     },
-        {
+    {
       label: t("Approved"),
       value: consultationData?.by_status?.approved ?? 0,
       color: "#d2c619",
@@ -85,17 +84,17 @@ const { t } = useTranslation();
     },
   ];
 
-    if (isLoading) {
+  if (isLoading) {
     return (
       <Box p={5} display="flex" justifyContent="center">
         <Loader />
       </Box>
     );
   }
-  if(caseData.length===0 && consultationData.length===0 && overallData.length===0){
+  if (caseData.length === 0 && consultationData.length === 0 && overallData.length === 0) {
     return (
       <Box p={5} display="flex" justifyContent="center">
-        <NoDataFound/>
+        <NoDataFound />
       </Box>
     );
   }
@@ -105,10 +104,7 @@ const { t } = useTranslation();
       <Helmet>
         <title>{t("Dashboard")}</title>
       </Helmet>
-      {/* <PageTitleWrapper>
-        <PageHeader />
-      </PageTitleWrapper> */}
-      <Container maxWidth="xl">
+      <Container maxWidth="xl" >
         <Grid
           container
           direction="row"
@@ -116,14 +112,14 @@ const { t } = useTranslation();
           alignItems="stretch"
           spacing={4}
         >
-          <Grid item  xs={12}>
+          <Grid item xs={12}>
             <Wallets data={overallData} />
           </Grid>
           <Grid item xs={12}>
             <AccountBalance caseData={caseStatCards} consultationData={consoltationStatCards} />
           </Grid>
 
-          <Grid item  xs={12}>
+          <Grid item xs={12}>
             <AccountSecurity />
           </Grid>
         </Grid>

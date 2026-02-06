@@ -6,7 +6,8 @@ import {
   Box,
   Stack,
   Tabs,
-  Tab
+  Tab,
+  Chip
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -17,10 +18,12 @@ import Loader from 'src/components/Loader';
 import NoDataFound from 'src/components/NoDataFound';
 
 import {
+  consultationStatusColorMap,
   formatDMY,
   getAvatar,
   getCaseStatusColor,
-  getStatusColor
+  getStatusColor,
+  statusColorMap
 } from 'src/utils/help';
 
 /* -------------------- Helpers -------------------- */
@@ -107,7 +110,16 @@ function CaseApprovals() {
       key: 'status',
       label: t('Status'),
       render: (row: any) => (
-        <span style={{ color: row.status_color }}>{row.status}</span>
+        // <span style={{ color: row.status_color }}>{row.status}</span>
+           <Chip
+                  label={t(row.status)}
+                  size="small"
+                  sx={{
+                    bgcolor: statusColorMap[row.status?.toLowerCase()] || "#e5e7eb",
+                    color: "#fff",
+                    fontWeight: 500,
+                  }}
+                />
       )
     }
   ];
@@ -144,7 +156,15 @@ function CaseApprovals() {
       key: 'status',
       label: t('Status'),
       render: (row: any) => (
-        <span style={{ color: row.status_color }}>{row.status}</span>
+           <Chip
+                  label={t(row.status)}
+                  size="small"
+                  sx={{
+                    bgcolor: consultationStatusColorMap[row.status?.toLowerCase()] || "#e5e7eb",
+                    color: "#fff",
+                    fontWeight: 500,
+                  }}
+                />
       )
     },
     { key: 'scheduled_time', label: t('ScheduledTime') }
