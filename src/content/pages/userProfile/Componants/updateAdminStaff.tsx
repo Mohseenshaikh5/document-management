@@ -141,10 +141,10 @@ const UpdateAdminStaffDialog: React.FC<UpdateAdminStaffDialogProps> = ({
                         </Grid>
                     </Grid>
                 </Box>
-                <DialogActions sx={{ px: 0, pt: 3 }}>
+                <DialogActions sx={{ px: 0, pt: 3}}>
 
 
-                    <PageButton variant="outlined" onClick={onClose}>
+                    <PageButton variant="outlined" onClick={onClose} >
                         {t('Cancel')}
                     </PageButton>
                     <PageButton

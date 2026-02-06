@@ -207,7 +207,7 @@ const LawyerPageDeshboard = () => {
                 <Box mt={4}>
                   <ChartGraph
                     title=""
-                    totalLabel={activeTab === 0 ? "Total Cases" : "Total Consultations"}
+                    totalLabel={activeTab === 0 ? t("Total Cases") : t("Total Consultations")}
                     items={chartData || []}
                   />
                 </Box>

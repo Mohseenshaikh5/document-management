@@ -81,13 +81,24 @@ const DataRow = ({
   label: string;
   value?: React.ReactNode;
 }) => (
-  <Box display="flex" mb={1.5}>
-    <PageTypography fontWeight={600} mr={1}>
+  <Box
+    sx={{
+      display: "flex",
+      alignItems: "center",
+      mb: 1.5,
+      columnGap: 1  
+    }}
+  >
+    <PageTypography fontWeight={600} component="span">
       {label}:
     </PageTypography>
-    <PageTypography color="text.secondary">{value || '-'}</PageTypography>
+
+    <PageTypography color="text.secondary" component="span">
+      {value || "-"}
+    </PageTypography>
   </Box>
 );
+
 
 
 

@@ -78,7 +78,7 @@ const ResetPassword = () => {
   return (
     <>
       <Helmet>
-        <title>Reset Password</title>
+        <title>{t('Reset Password')}</title>
       </Helmet>
 
       <Box
