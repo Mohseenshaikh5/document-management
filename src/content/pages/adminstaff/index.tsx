@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useRef } from 'react';
 import {
   Box,
   Card,
@@ -22,6 +22,9 @@ import { useTranslation } from 'react-i18next';
 import { render } from 'react-dom';
 import PageButton from 'src/components/PageButton';
 import AppChip from 'src/components/pageStatusLable/AppChip';
+import { useDeleteAdminStaffMutation, useGetAdminStaffListQuery, useUpdateAdminStaffStatusMutation } from 'src/reduxServer/services/adminStaff';
+import Loader from 'src/components/Loader';
+import { showToast } from 'src/utils/toastfy';
 
 const AdminStaff = () => {
   const [page, setPage] = useState(0);
@@ -30,19 +33,49 @@ const AdminStaff = () => {
   const [openDelete, setOpenDelete] = useState(false);
   const [openAdd, setOpenAdd] = useState(false);
   const [selectedRow, setSelectedRow] = useState<StaffFormValues | null>(null);
+  const [loading, setLoading] = useState(false);
   const { t } = useTranslation();
   const [staffList, setStaffList] = useState<StaffFormValues[]>([]);
+  const statusLawyerRef = useRef<any>(null);
+  const [openStatusDialog, setOpenStatusDialog] = useState(false);
+  const [statusOpen,setStatusOpen] = useState(false)
 
+  const { data: staffListData, isLoading } = useGetAdminStaffListQuery()
+  const [deleteStaffData] = useDeleteAdminStaffMutation()
+  const [updateStatus] = useUpdateAdminStaffStatusMutation();
+
+
+  console.log("AdminStaffData>>>", staffListData?.data)
   /* -------------------- FILTER -------------------- */
   const filteredData = useMemo(() => {
     return staffList.filter(
       (item) =>
-        `${item.firstName} ${item.lastName}`
+        `${item.first_name} ${item.last_name}`
           .toLowerCase()
           .includes(search.toLowerCase()) ||
         item.email.toLowerCase().includes(search.toLowerCase())
     );
   }, [search, staffList]);
+
+
+  const consultationsData = useMemo(() => {
+    if (!staffListData?.data) return [];
+
+    return staffListData.data.map((item) => ({
+      id: item.id,
+      first_name: item.first_name,
+      last_name: item.last_name,
+      full_name: `${item.first_name} ${item.last_name}`,
+      email: item.email,
+      mobile: item.mobile,
+      gender: item.gender,
+      ID_type: item.ID_type,
+      ID_num:item?.ID_num,
+      is_active: item.is_active,
+      dob:item?.dob
+
+    }));
+  }, [staffListData?.data]);
 
   /* -------------------- HANDLERS -------------------- */
   const handleDeleteConfirm = () => {
@@ -50,47 +83,83 @@ const AdminStaff = () => {
     setOpenDelete(false);
   };
 
-  const handleSave = (data: StaffFormValues) => {
-    if (data.id) {
-      setStaffList((prev) => prev.map((s) => (s.id === data.id ? data : s)));
-    } else {
-      setStaffList((prev) => [...prev, { ...data, id: Date.now() }]);
-    }
-  };
 
+
+    const confirmDelete = async () => {
+      setLoading(true);
+      try {
+        await deleteStaffData(selectedRow.id).unwrap();
+        showToast("success", "Consultation deleted successfully");
+        setLoading(false);
+  
+      } catch (error: any) {
+        showToast("error", error?.data?.msg || "Delete failed");
+        setLoading(false);
+  
+      } finally {
+        setOpenDelete(false);
+      }
+    };
+
+
+const handleStatusClick = async (row: any) => {
+  statusLawyerRef.current = row
+  setStatusOpen(true)
+ 
+};
+
+const onUpdateStatus =async()=>{
+  setLoading(true)
+ try {
+    await updateStatus({
+      id: statusLawyerRef.current.id,
+      is_active: !statusLawyerRef.current.is_active
+
+    }).unwrap();
+    
+          showToast('success', ` Status Updated successfully`);
+          setStatusOpen(false)
+  setLoading(false)
+
+
+  } catch (error) {
+    console.error("Failed to update status", error);
+  }
+}
+    
   /* -------------------- TABLE COLUMNS -------------------- */
   const columns = [
     {
-      key: 'name',
+      key: 'full_name',
       label: t('Name'),
-      render: (row: StaffFormValues) => `${row.firstName} ${row.lastName}`
+      render: (row: any) => row.full_name
     },
-    { key: 'email', label: t('Email') },
-    { key: 'mobile', label: t('Mobile') },
-    { key: 'status', label: t('Status'),
-      render:(row: any)=>(
-             <PageButton variant="text" 
-            //  onClick={() => handleStatusClick(row)}
-             >
-                  <AppChip
-                    label={row.status ? t('Active') : t('Inactive')}
-                    variantType={row.status ? 'success' : 'error'}
-                  />
-                </PageButton>
-      )
-     },
     {
-      key: 'idType',
-      label: t('ID Type'),
-      render: (row: any) => (row.idType === 'Iqama' ? 'Iqama' : 'National ID')
+      key: 'email',
+      label: t('Email')
     },
-
+    {
+      key: 'mobile',
+      label: t('Mobile')
+    },
+    {
+      key: 'is_active',
+      label: t('Status'),
+      render: (row: any) => (
+        <PageButton variant="text" onClick={()=>handleStatusClick(row)} >
+          <AppChip
+            label={row.is_active ? t('Active') : t('Inactive')}
+            variantType={row.is_active ? 'success' : 'error'}
+          />
+        </PageButton>
+      )
+    },
     {
       key: 'action',
       label: t('Actions'),
-      render: (row: StaffFormValues) => (
+      render: (row: any) => (
         <>
-          <Tooltip title="Edit">
+          <Tooltip title={t('Edit')}>
             <IconButton
               onClick={() => {
                 setSelectedRow(row);
@@ -100,7 +169,8 @@ const AdminStaff = () => {
               <EditIcon />
             </IconButton>
           </Tooltip>
-          <Tooltip title="Delete">
+
+          <Tooltip title={t('Delete')}>
             <IconButton
               color="error"
               onClick={() => {
@@ -115,6 +185,10 @@ const AdminStaff = () => {
       )
     }
   ];
+
+  if(isLoading){
+    return <Loader/>
+  }
 
   return (
     <>
@@ -148,15 +222,15 @@ const AdminStaff = () => {
 
       <Container maxWidth="xl">
         <Card sx={{ minHeight: 500 }}>
-          {filteredData.length === 0 ? (
+          {consultationsData.length === 0 ? (
             <Box display="flex" justifyContent="center" p={5}>
               <NoDataFound />
             </Box>
           ) : (
             <Tables
               columns={columns}
-              data={filteredData}
-              total={filteredData.length}
+              data={consultationsData}
+              total={consultationsData?.length}
               page={page}
               limit={limit}
               onPageChange={(_, newPage) => setPage(newPage)}
@@ -165,6 +239,7 @@ const AdminStaff = () => {
                 setPage(0);
               }}
             />
+
           )}
         </Card>
       </Container>
@@ -173,11 +248,23 @@ const AdminStaff = () => {
       <CommonDialog
         open={openDelete}
         onClose={() => setOpenDelete(false)}
-        title={t('Delete Staff?')}
-        content={`${selectedRow?.firstName} ${selectedRow?.lastName}`}
-        onConfirm={handleDeleteConfirm}
+        title={t('deleteConform')}
+        content={`${selectedRow?.first_name} ${selectedRow?.last_name}`}
+        onConfirm={confirmDelete}
         confirmText={t('Confirm')}
         cancelText={t('Cancel')}
+        loading={loading}
+      />
+
+            <CommonDialog
+        open={statusOpen}
+        onClose={() => setStatusOpen(false)}
+        title={t('Want to Update Status')}
+        content={""}
+        onConfirm={onUpdateStatus}
+        confirmText={t('Confirm')}
+        cancelText={t('Cancel')}
+        loading={loading}
       />
 
       {/* ADD / EDIT DIALOG */}
@@ -185,7 +272,6 @@ const AdminStaff = () => {
         open={openAdd}
         onCancel={() => setOpenAdd(false)}
         updateData={selectedRow}
-        onSave={handleSave}
       />
     </>
   );

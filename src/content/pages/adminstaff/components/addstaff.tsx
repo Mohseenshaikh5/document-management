@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Dialog,
   DialogTitle,
@@ -10,52 +10,67 @@ import {
   FormLabel,
   RadioGroup,
   FormControlLabel,
-  Radio
+  Radio,
+  InputAdornment,
+  IconButton
 } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import FormInput from '../../../../components/FormFields/FormFields';
 import PageButton from '../../../../components/PageButton';
-import { Rule } from '@mui/icons-material';
+import { Rule, Visibility, VisibilityOff } from '@mui/icons-material';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { useCreateAdminStaffMutation, useUpdateAdminStaffMutation } from 'src/reduxServer/services/adminStaff';
+import { showToast } from 'src/utils/toastfy';
+import { use } from 'i18next';
+import { useTheme } from "@mui/material";
+
 
 export interface StaffFormValues {
+  first_name: string;
+  last_name: string;
   id?: number;
-  firstName: string;
-  lastName: string;
   email: string;
   mobile: string;
   dob: string;
   gender: string;
-  idType: string;
-  idNumber: string;
+  ID_type: string;
+  ID_num: string;
   status: string;
+  password: string
 }
 
 interface Props {
   open: boolean;
   onCancel: () => void;
-  onSave: (data: StaffFormValues) => void;
   updateData?: StaffFormValues | null;
 }
 
 const defaultValues: StaffFormValues = {
-  firstName: '',
-  lastName: '',
+  first_name: '',
+  last_name: '',
   email: '',
   mobile: '',
   dob: '',
   gender: '',
-  idType: '',
-  idNumber: '',
-  status: 'Active'
+  ID_type: '',
+  ID_num: '',
+  status: 'Active',
+  password: ""
 };
 
-const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
+const AddStaff = ({ open, onCancel, updateData }: Props) => {
   const { control, handleSubmit, reset } = useForm<StaffFormValues>({
     defaultValues
   });
-  const { t } = useTranslation();   
+    const theme = useTheme();
+  
+  const { t } = useTranslation();
+  const [loading, setLoading] = useState(false)
+    const [showPassword, setShowPassword] = useState(false);
+  
+  const [addStafaApi] = useCreateAdminStaffMutation()
+  const [updateStaff] = useUpdateAdminStaffMutation()
 
   useEffect(() => {
     if (!open) return;
@@ -63,8 +78,31 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
     else reset(defaultValues);
   }, [open, updateData, reset]);
 
-  const onSubmit = (data: StaffFormValues) => {
-    onSave(data);
+    const handleTogglePassword = () => {
+    setShowPassword((prev) => !prev);
+  };
+
+  console.log("Staff Id>>", updateData)
+
+  const onSubmit = async (data: StaffFormValues) => {
+    console.log("Add Staff Data>>>", data)
+    setLoading(true)
+    try {
+
+      if (!updateData?.id) {
+        await addStafaApi(data)
+        showToast("success", "Staff Created SuccessFully")
+        setLoading(false)
+
+      } else {
+        await updateStaff({ id: updateData.id, data: data })
+        showToast("success", "Staff Updated SuccessFully")
+        setLoading(false)
+
+      }
+    } catch (err) {
+      showToast("error", err)
+    }
     reset(defaultValues);
     onCancel();
   };
@@ -77,7 +115,7 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
           <Grid container spacing={2} mt={1}>
             <Grid item xs={6}>
               <FormInput
-                name="firstName"
+                name="first_name"
                 label={t("First Name")}
                 control={control}
                 rules={{ required: t('This Field is Required') }}
@@ -85,10 +123,10 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
             </Grid>
             <Grid item xs={6}>
               <FormInput
-                name="lastName"
+                name="last_name"
                 label={t("Last Name")}
                 control={control}
-                rules={{ required:  t('This Field is Required') }}
+                rules={{ required: t('This Field is Required') }}
               />
             </Grid>
             <Grid item xs={12}>
@@ -96,7 +134,7 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
                 name="email"
                 label={t("Email")}
                 control={control}
-                rules={{ required:  t('This Field is Required') }}
+                rules={{ required: t('This Field is Required') }}
               />
             </Grid>
             <Grid item xs={12}>
@@ -104,7 +142,7 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
                 name="mobile"
                 label={t("Mobile")}
                 control={control}
-                rules={{ required:  t('This Field is Required') }}
+                rules={{ required: t('This Field is Required') }}
               />
             </Grid>
             <Grid item xs={12}>
@@ -114,30 +152,66 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
                 type="date"
                 control={control}
                 InputLabelProps={{ shrink: true }}
-                rules={{ required:  t('This Field is Required') }}
+                rules={{ required: t('This Field is Required') }}
               />
             </Grid>
             <Grid item xs={12}>
               <FormInput
-                name="idType"
+                name="ID_type"
                 label={t("ID Type")}
                 select
                 control={control}
                 options={[
-                  { value: 'Iqama', label: t('Iqama') },
-                  { value: 'National ID', label: t('National ID') }
+                  { value: 'I', label: t('Iqama') },
+                  { value: 'N', label: t('National ID') }
                 ]}
                 rules={{ required: t('This Field is Required') }}
               />
             </Grid>
             <Grid item xs={12}>
               <FormInput
-                name="idNumber"
+                name="ID_num"
                 label={t("ID Number")}
                 control={control}
-                rules={{required:  t('This Field is Required')}}
+                rules={{ required: t('This Field is Required') }}
               />
             </Grid>
+            {
+              !updateData?.id && (
+                <Grid item xs={12}>
+                  {/* <FormInput
+                    name="password"
+                    label={t("password")}
+                    control={control}
+                    rules={{ required: t('This Field is Required') }}
+                  /> */}
+                  
+                              <FormInput
+                                name={"password"}
+                                label={t("passWord")}
+                                type={showPassword ? "text" : "password"}
+                                 rules={{ required: t('This Field is Required') }}
+                                control={control}
+                                sx={{
+                                  mb: 2,
+                                  "& .MuiInputBase-root": {
+                                    backgroundColor: theme.palette.background.default
+                                  }
+                                }}
+                                InputProps={{
+                                  endAdornment: (
+                                    <InputAdornment position="end">
+                                      <IconButton onClick={handleTogglePassword} edge="end">
+                                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                                      </IconButton>
+                                    </InputAdornment>
+                                  )
+                                }}
+                              />
+                </Grid>
+              )
+            }
+
             <Grid item xs={12}>
               <FormControl>
                 <FormLabel>{t("Gender")}</FormLabel>
@@ -148,12 +222,12 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
                   render={({ field }) => (
                     <RadioGroup row {...field}>
                       <FormControlLabel
-                        value="Male"
+                        value="M"
                         control={<Radio />}
                         label={t("Male")}
                       />
                       <FormControlLabel
-                        value="Female"
+                        value="F"
                         control={<Radio />}
                         label={t("Female")}
                       />
@@ -169,8 +243,10 @@ const AddStaff = ({ open, onCancel, onSave, updateData }: Props) => {
                 <PageButton variant="outlined" onClick={onCancel}>
                   {t("Cancel")}
                 </PageButton>
-                <PageButton type="submit" variant="contained">
-                  {t("Save")  }
+                <PageButton
+                  loading={loading}
+                  type="submit" variant="contained">
+                  {updateData?.id ? t("Update") : t("Save")}
                 </PageButton>
               </DialogActions>
             </Grid>
