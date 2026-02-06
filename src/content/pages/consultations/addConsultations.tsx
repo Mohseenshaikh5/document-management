@@ -1,4 +1,4 @@
-import { FC, useEffect } from "react";
+import { FC, useEffect } from 'react';
 import {
   Dialog,
   DialogTitle,
@@ -6,15 +6,15 @@ import {
   DialogActions,
   Grid,
   TextField,
-  MenuItem,
-} from "@mui/material";
-import { useForm, Controller } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { useGetLawyerListQuery } from "src/reduxServer/services/lawyer";
-import { useUpdateConsultationsMutation } from "src/reduxServer/services/consultations";
-import { useGetSpecializationListQuery } from "src/reduxServer/services/specializations";
-import { showToast } from "src/utils/toastfy";
-import PageButton from "src/components/PageButton";
+  MenuItem
+} from '@mui/material';
+import { useForm, Controller } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import { useGetLawyerListQuery } from 'src/reduxServer/services/lawyer';
+import { useUpdateConsultationsMutation } from 'src/reduxServer/services/consultations';
+import { useGetSpecializationListQuery } from 'src/reduxServer/services/specializations';
+import { showToast } from 'src/utils/toastfy';
+import PageButton from 'src/components/PageButton';
 
 interface Props {
   open: boolean;
@@ -26,11 +26,11 @@ interface Props {
 }
 
 const defaultValues = {
-  lawyer_id: "",
-  specialization_id: "",
-  title: "",
-  description: "",
-  status: "",
+  lawyer_id: '',
+  specialization_id: '',
+  title: '',
+  description: '',
+  status: ''
 };
 
 const AddConsultationDialog: FC<Props> = ({
@@ -39,7 +39,7 @@ const AddConsultationDialog: FC<Props> = ({
   isLawyer = false,
   isSpecialization = false,
   data,
-  isStatus = false,
+  isStatus = false
 }) => {
   const { t } = useTranslation();
   const { handleSubmit, reset, control } = useForm({ defaultValues });
@@ -52,11 +52,11 @@ const AddConsultationDialog: FC<Props> = ({
     if (!data) return;
 
     reset({
-      lawyer_id: data?.lawyer?.account?.id ?? "",
-      specialization_id: data?.specialization?.id ?? "",
-      title: data?.title ?? "",
-      description: data?.description ?? "",
-      status: data?.status ?? "",
+      lawyer_id: data?.lawyer?.account?.id ?? '',
+      specialization_id: data?.specialization?.id ?? '',
+      title: data?.title ?? '',
+      description: data?.description ?? '',
+      status: data?.status ?? ''
     });
   }, [data, reset]);
 
@@ -64,16 +64,16 @@ const AddConsultationDialog: FC<Props> = ({
     try {
       await updateConsultation({
         id: data?.id,
-        data: values,
+        data: values
       }).unwrap();
 
-      const updateMsg = t("Updated_SucessFully")
+      const updateMsg = t('Updated_SucessFully');
 
-      showToast("success", updateMsg)
+      showToast('success', updateMsg);
       reset();
       onClose();
     } catch (error) {
-      console.error("Update failed:", error);
+      console.error('Update failed:', error);
     }
   };
 
@@ -86,13 +86,12 @@ const AddConsultationDialog: FC<Props> = ({
   const ShowStatus = isStatus;
 
   const dialogTitle = isLawyer
-    ? t("Update Lawyer")
+    ? t('Update Lawyer')
     : isSpecialization
-      ? t("Update Specialization")
-      : isStatus
-        ? t("Update Status")
-        : t("Update Consultation");
-
+    ? t('Update Specialization')
+    : isStatus
+    ? t('Update Status')
+    : t('Update Consultation');
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
@@ -100,15 +99,14 @@ const AddConsultationDialog: FC<Props> = ({
 
       <DialogContent>
         <Grid container spacing={2} mt={1}>
-
           {/* LAWYER ONLY */}
           {showLawyerOnly && (
             <Grid item xs={12}>
               <Controller
-                name={"lawyer_id"}
+                name={'lawyer_id'}
                 control={control}
                 render={({ field }) => (
-                  <TextField select label={t("Lawyer")} fullWidth {...field}>
+                  <TextField select label={t('Lawyer')} fullWidth {...field}>
                     {lawyerList?.data?.map((lawyer) => (
                       <MenuItem key={lawyer.id} value={lawyer.id}>
                         {lawyer.first_name} {lawyer.last_name}
@@ -124,10 +122,15 @@ const AddConsultationDialog: FC<Props> = ({
           {showSpecializationOnly && (
             <Grid item xs={12}>
               <Controller
-                name={"specialization_id"}
+                name={'specialization_id'}
                 control={control}
                 render={({ field }) => (
-                  <TextField select label={t("Specialization")} fullWidth {...field}>
+                  <TextField
+                    select
+                    label={t('Specialization')}
+                    fullWidth
+                    {...field}
+                  >
                     {specializationList?.data?.map((item) => (
                       <MenuItem key={item.id} value={item.id}>
                         {item.name_en} ({item.name_ar})
@@ -141,16 +144,16 @@ const AddConsultationDialog: FC<Props> = ({
           {ShowStatus && (
             <Grid item xs={12}>
               <Controller
-                name={"status"}
+                name={'status'}
                 control={control}
                 render={({ field }) => (
-                  <TextField select label={t("Status")} fullWidth {...field}>
+                  <TextField select label={t('Status')} fullWidth {...field}>
                     {[
-                      "Approved",
-                      "Pending",
-                      "Completed",
-                      "In Progress",
-                      "Cancelled",
+                      'Approved',
+                      'Pending',
+                      'Completed',
+                      'In Progress',
+                      'Cancelled'
                     ].map((status) => (
                       <MenuItem key={status} value={status}>
                         {status}
@@ -160,30 +163,28 @@ const AddConsultationDialog: FC<Props> = ({
                 )}
               />
             </Grid>
-          )
-          }
-
+          )}
 
           {/* FULL FORM */}
           {showFullForm && (
             <>
               <Grid item xs={12}>
                 <Controller
-                  name={"title"}
+                  name={'title'}
                   control={control}
                   render={({ field }) => (
-                    <TextField label={t("Title")} fullWidth {...field} />
+                    <TextField label={t('Title')} fullWidth {...field} />
                   )}
                 />
               </Grid>
 
               <Grid item xs={12}>
                 <Controller
-                  name={"description"}
+                  name={'description'}
                   control={control}
                   render={({ field }) => (
                     <TextField
-                      label={t("Description")}
+                      label={t('Description')}
                       fullWidth
                       multiline
                       rows={3}
@@ -197,15 +198,29 @@ const AddConsultationDialog: FC<Props> = ({
         </Grid>
       </DialogContent>
 
-      <DialogActions>
-        <PageButton variant="outlined" onClick={onClose}>{t("Cancel")}</PageButton>
+      <DialogActions
+        sx={{
+          px: 0,
+          pt: 3,
+          display: 'flex',
+          justifyContent: 'flex-end'
+        }}
+      >
+        <PageButton
+          variant="outlined"
+          onClick={onClose}
+          sx={{ marginInlineEnd: 1 }}
+        >
+          {t('Cancel')}
+        </PageButton>
+
         <PageButton
           variant="contained"
           disabled={isLoading}
           onClick={handleSubmit(onSubmit)}
           loading={isLoading}
         >
-          {isLoading ? t("Updating...") : t("Update")}
+          {isLoading ? t('Updating...') : t('Update')}
         </PageButton>
       </DialogActions>
     </Dialog>
