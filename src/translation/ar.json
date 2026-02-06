@@ -326,7 +326,11 @@
   "National ID": "الهوية الوطنية",
   "ID Number": "رقم الهوية",
   "Search Staff": "البحث عن موظف",
-   "Iqama": "إقامة"
+   "Iqama": "إقامة",
+   "Password_not_match":"كلمة المرور غير متطابقة",
+   "logo_heading":"المشورة القانونية",
+   "case_performance_analytics":"تحليلات أداء الحالة",
+   "consultation_performance_analytics":"تحليلات أداء الاستشارات"
 }
 
  

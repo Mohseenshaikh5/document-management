@@ -115,10 +115,8 @@ const ResetPassword = () => {
               label={t('New password')}
               type={showPassword ? 'text' : 'password'}
               variant="outlined"
-              rules={{ ...register('password') }}
+              rules={{ required: "password" }}
               control={control}
-              error={Boolean(errors.password)}
-              helperText={errors.password?.message}
               sx={{
                 mb: 3,
                 '& .MuiInputBase-root': {
@@ -147,10 +145,8 @@ const ResetPassword = () => {
               label={t('Confirm password')}
               type={showConfirmPassword ? 'text' : 'password'}
               variant="outlined"
-              rules={{ ...register('confirmPassword') }}
+              rules={{ required: "confirmPassword" }}
               control={control}
-              error={Boolean(errors.confirmPassword)}
-              helperText={errors.confirmPassword?.message}
               sx={{
                 mb: 3,
                 '& .MuiInputBase-root': {
@@ -183,7 +179,8 @@ const ResetPassword = () => {
               fullWidth
               variant="contained"
               type="submit"
-              disabled={isLoading}
+              // disabled={isLoading}
+              loading={isLoading}
               sx={{
                 py: 1.3,
                 fontSize: '1rem',

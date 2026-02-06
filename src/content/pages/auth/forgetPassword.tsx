@@ -23,6 +23,7 @@ const ForgotPassword = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
+
   
   const [fetchSendResetEmail, { isLoading }] = useSendResetEmailMutation();
 
@@ -86,10 +87,10 @@ const ForgotPassword = () => {
 
         <form onSubmit={handleSubmit(onSubmit)}>
           <FormInput
-          name="email"
+            name="email"
             fullWidth
             label={t("email_address")}
-            rules={ {...register("email")}}
+            rules={{ required: t("email_required") }}
             type="email"
             control={control}
             sx={{
@@ -104,6 +105,15 @@ const ForgotPassword = () => {
             fullWidth
             variant="contained"
             type="submit"
+            loading={isLoading}
+                 sx={{
+                py: 1.3,
+                fontSize: '1rem',
+                borderRadius: 1,
+                textTransform: 'none',
+                backgroundColor: theme.palette.primary.main,
+                ':hover': { backgroundColor: theme.palette.primary.dark }
+              }}
           >
             {
              t("reset_PassWord")}

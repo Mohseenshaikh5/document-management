@@ -11,7 +11,8 @@ import {
   DialogContent,
   DialogActions,
   Button,
-  Grid
+  Grid,
+  Chip
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -37,7 +38,7 @@ import {
 
 import { showToast } from '../../../utils/toastfy';
 import FormInputPage from 'src/components/FormFields/PageInput';
-import { getCaseStatusColor } from 'src/utils/help';
+import { getCaseStatusColor, statusColorMap } from 'src/utils/help';
 import CommonDialog from 'src/utils/commenModel';
 
 const status = [
@@ -84,7 +85,7 @@ const Cases = () => {
 
   const { data, isLoading, isError, refetch } = useGetCasesListQuery({
     search: filters.search || '',
-       specialization_id: specializations,
+    specialization_id: specializations,
     status: statusValue,
     case_type: typeValue,
     page: page + 1,
@@ -133,7 +134,7 @@ const Cases = () => {
 
   const casesData = useMemo(() => {
     const list = data?.results ?? [];
-    
+
 
     return list
       .filter((item: any) => {
@@ -155,9 +156,9 @@ const Cases = () => {
       .map((item: any) => ({
         id: item.id,
         title: item.title,
-        description:`${ item.description.slice(0, 50)}...` || '-',
+        description: `${item.description.slice(0, 50)}...` || '-',
         status: item.status,
-        status_color:getCaseStatusColor(item.status),
+        status_color: getCaseStatusColor(item.status),
         court_name: item.court_name,
         client: `${item.client.first_name} ${item.client.last_name}`,
         lawyer: item.lawyer
@@ -197,9 +198,18 @@ const Cases = () => {
     {
       key: 'status',
       label: t('Status'),
-    render: (row: any) => (
-        <span style={{ color: row.status_color }}>{row.status}</span>
-      ),    },
+      render: (row: any) => (
+        <Chip
+          label={t(row.status)}
+          size="small"
+          sx={{
+            bgcolor: statusColorMap[row.status?.toLowerCase()] || "#e5e7eb",
+            color: "#fff",
+            fontWeight: 500,
+          }}
+        />
+      ),
+    },
 
     {
       key: 'actions',
@@ -303,71 +313,71 @@ const Cases = () => {
         </PageHeader>
       </PageTitleWrapper> */}
 
-       <PageTitleWrapper>
-              <Container maxWidth="xl">
-                <Grid container alignItems="center" spacing={2}>
-      
-                  {/* LEFT: TITLE */}
-                  <Grid item xs={12} md={2}>
-                     <PageHeader
-          title={t('Cases')}
-        />
-                  </Grid>
-      
-                  {/* RIGHT: FILTERS */}
-                  <Grid item xs={12} md={8}>
-                    <Stack
-                      direction={{ xs: "column", md: "row" }}
-                      spacing={2}
-                      justifyContent="flex-end"
-                    >
-                       <FormInput
-                name="search"
-                control={control}
-                label={t('Search Cases')}
-                rules={{}}
-                sx={{marginLeft:"20px"}}
+      <PageTitleWrapper>
+        <Container maxWidth="xl">
+          <Grid container alignItems="center" spacing={2}>
 
+            {/* LEFT: TITLE */}
+            <Grid item xs={12} md={2}>
+              <PageHeader
+                title={t('Cases')}
               />
-      
-                      <FormInputPage
-                        label={t("Specialization")}
-                        select
-                        value={specializations}
-                        onChange={setSpecializations}
-                        options={specializationOptions}
-                      />
-      
-                      <FormInputPage
-                        label={t("Status")}
-                        select
-                        value={statusValue}
-                        onChange={setStatusValue}
-                        options={status}
-                      />
-      
-                      <FormInputPage
-                        label={t("Types")}
-                        select
-      
-                        value={typeValue}
-                        onChange={setTypeValue}
-                        options={Types}
-                      />
-  
-   
-                    </Stack>
-                  </Grid>
-                  <Grid item xs={12} md={2}>
-                                                   <PageHeader
-                  buttonLabel={t('Add Case')}
-                  startIcon={<PageIcons.Add />}
-                  onButtonClick={handleAddCase} title={''}        />
-                  </Grid>
+            </Grid>
 
-                </Grid>
-              </Container>
-            </PageTitleWrapper>
+            {/* RIGHT: FILTERS */}
+            <Grid item xs={12} md={8}>
+              <Stack
+                direction={{ xs: "column", md: "row" }}
+                spacing={2}
+                justifyContent="flex-end"
+              >
+                <FormInput
+                  name="search"
+                  control={control}
+                  label={t('Search Cases')}
+                  rules={{}}
+                  sx={{ marginLeft: "20px" }}
+
+                />
+
+                <FormInputPage
+                  label={t("Specialization")}
+                  select
+                  value={specializations}
+                  onChange={setSpecializations}
+                  options={specializationOptions}
+                />
+
+                <FormInputPage
+                  label={t("Status")}
+                  select
+                  value={statusValue}
+                  onChange={setStatusValue}
+                  options={status}
+                />
+
+                <FormInputPage
+                  label={t("Types")}
+                  select
+
+                  value={typeValue}
+                  onChange={setTypeValue}
+                  options={Types}
+                />
+
+
+              </Stack>
+            </Grid>
+            <Grid item xs={12} md={2}>
+              <PageHeader
+                buttonLabel={t('Add Case')}
+                startIcon={<PageIcons.Add />}
+                onButtonClick={handleAddCase} title={''} />
+            </Grid>
+
+          </Grid>
+        </Container>
+      </PageTitleWrapper>
 
       <Container maxWidth="xl">
         <Card sx={{ minHeight: 500 }}>
@@ -404,15 +414,15 @@ const Cases = () => {
       />
 
 
-            <CommonDialog
-              open={openDeleteDialog}
-              onClose={() => setOpenDeleteDialog(false)}
-              onConfirm={confirmDelete}
-              confirmText={t("Confirm")}
-              title={t("Are you sure you want to delete")}
-      
-              content={selectedCase?.title}
-            />
+      <CommonDialog
+        open={openDeleteDialog}
+        onClose={() => setOpenDeleteDialog(false)}
+        onConfirm={confirmDelete}
+        confirmText={t("Confirm")}
+        title={t("Are you sure you want to delete")}
+
+        content={selectedCase?.title}
+      />
     </>
   );
 };

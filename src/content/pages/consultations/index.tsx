@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   Box,
   Card,
+  Chip,
   Container,
   Grid,
   IconButton,
@@ -23,7 +24,7 @@ import {
 } from "../../../reduxServer/services/consultations";
 import { useGetSpecializationListQuery } from "../../../reduxServer/services/specializations";
 
-import { formatDMY, getStatusColor, getAvatar } from "../../../utils/help";
+import { formatDMY, getStatusColor, getAvatar, consultationStatusColorMap } from "../../../utils/help";
 import { showToast } from "../../../utils/toastfy";
 import { useDebounce } from "src/utils/debounce";
 import { useTranslation } from "react-i18next";
@@ -36,7 +37,7 @@ const status = [
   { label: "Approved", value: "Approved" },
   { label: "In Progress", value: "In Progress" },
   { label: "Cancelled", value: "Cancelled" },
-  
+
 
 
 ]
@@ -61,11 +62,11 @@ const Consultations = () => {
   const [statusValue, setStatusValue] = useState("");
   const [typeValue, setTypeValue] = useState("");
   const [specializations, setSpecializations] = useState("")
-  const [loading,setLoading] = useState(false)
+  const [loading, setLoading] = useState(false)
 
   const debouncedSearch = useDebounce(search, 500);
   // API
-  const { data, isLoading ,refetch} = useGetConsultationsListQuery({
+  const { data, isLoading, refetch } = useGetConsultationsListQuery({
     search: debouncedSearch,
     specialization_id: specializations,
     status: statusValue,
@@ -79,10 +80,10 @@ const Consultations = () => {
   /* -------------------- FORMAT DATA -------------------- */
 
   useEffect(() => {
-  refetch();
-}, []);
+    refetch();
+  }, []);
 
-const totalCount = data?.count || 0;
+  const totalCount = data?.count || 0;
 
   const consultationsData = useMemo(() => {
     if (!data?.results?.consultations) return [];
@@ -126,11 +127,11 @@ const totalCount = data?.count || 0;
     try {
       await deleteConsultation(selectedRow.id).unwrap();
       showToast("success", "Consultation deleted successfully");
-    setLoading(false)
+      setLoading(false)
 
     } catch (error: any) {
       showToast("error", error?.data?.msg || "Delete failed");
-    setLoading(false)
+      setLoading(false)
 
     } finally {
       setOpenDelete(false);
@@ -176,7 +177,15 @@ const totalCount = data?.count || 0;
       key: "status",
       label: t("Status"),
       render: (row: any) => (
-        <span style={{ color: row.status_color }}>{row.status}</span>
+        <Chip
+          label={t(row.status)}
+          size="small"
+          sx={{
+            bgcolor: consultationStatusColorMap[row.status?.toLowerCase()] || "#e5e7eb",
+            color: "#fff",
+            fontWeight: 500,
+          }}
+        />
       ),
     },
     { key: "scheduled_time", label: t("ScheduledTime") },
@@ -228,7 +237,7 @@ const totalCount = data?.count || 0;
                   fullWidth
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  sx={{marginLeft:"20px"}}
+                  sx={{ marginLeft: "20px" }}
                 />
 
                 <FormInputPage

@@ -338,7 +338,10 @@
   "Iqama": "Iqama",
   "National ID": "National ID",
   "ID Number": "ID Number",
-  "Search Staff": "Search Staff"
+  "Search Staff": "Search Staff",
+  "Password_not_match":"Password not match",
+  "logo_heading":"Legal Advice Dashboards",
+  "Case_Performance_Analytics":"Case Performance Analytics"
 }
 
   

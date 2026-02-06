@@ -23,11 +23,33 @@ import LightModeIcon from "@mui/icons-material/LightMode";
 import { setLanguage } from "../../../reduxServer/slices/languageSlice";
 import i18n from '../../../utils/rtl';
 
+
 import HeaderButtons from './Buttons';
 import HeaderUserbox from './Userbox';
 import HeaderMenu from './Menu';
 
-const HeaderWrapper = styled(Box)(
+
+
+function Header() {
+  const { sidebarToggle, toggleSidebar } = useContext(SidebarContext);
+  const theme = useTheme();
+const lang = useSelector((state:RootState) => state.language.lang);
+
+  const dispatch = useDispatch();
+  const mode = useSelector((state: RootState) => state.theme.mode);
+    
+  
+
+  const handleThemeToggle = () => {
+    dispatch(toggleTheme());
+  };
+
+   const changeLang = (lng) => {
+    dispatch(setLanguage(lng));
+    i18n.changeLanguage(lng);   // update i18next
+  };
+  
+  const HeaderWrapper = styled(Box)(
   ({ theme }) => `
         height: ${theme.header.height};
         color: ${theme.header.textColor};
@@ -40,29 +62,13 @@ const HeaderWrapper = styled(Box)(
         justify-content: space-between;
         width: 100%;
         @media (min-width: ${theme.breakpoints.values.lg}px) {
-            left: ${theme.sidebar.width};
-            width: auto;
-        }
+         ${lang === 'ar'
+        ? `right: ${theme.sidebar.width}; left: 0;`
+        : `left: ${theme.sidebar.width}; right: 0;`}
+      width: auto;
+    }
 `
 );
-
-function Header() {
-  const { sidebarToggle, toggleSidebar } = useContext(SidebarContext);
-  const theme = useTheme();
-
-  const dispatch = useDispatch();
-  const mode = useSelector((state: RootState) => state.theme.mode);
-    
-  const lang = useSelector((state:RootState) => state.language.lang);
-
-  const handleThemeToggle = () => {
-    dispatch(toggleTheme());
-  };
-
-   const changeLang = (lng) => {
-    dispatch(setLanguage(lng));
-    i18n.changeLanguage(lng);   // update i18next
-  };
 
   return (
     <HeaderWrapper

@@ -26,7 +26,7 @@ import PageTypography from 'src/components/PageTypography/PageTypography';
 import { useState } from 'react';
 import { useLawyersDeshBoardQuery } from 'src/reduxServer/services/lawyer';
 import { useParams } from 'react-router-dom';
-import { consultationStatusColorMap, formatDMY, getCaseStatusColor, getStatusColor } from 'src/utils/help';
+import { consultationStatusColorMap, formatDMY, getCaseStatusColor, getStatusColor, statusColorMap } from 'src/utils/help';
 import Loader from 'src/components/Loader';
 import NoDataFound from 'src/components/NoDataFound';
 import ChartGraph from 'src/components/ChartGraph';
@@ -135,18 +135,15 @@ const LawyerPageDeshboard = () => {
       <Container maxWidth="xl">
         <Card sx={{ p: 3, borderRadius: 1, mb: 3 }}>
           <Stack direction="row" spacing={3} alignItems="center">
-            <Avatar
-              src={lawyerData?.avatar || undefined}
-              sx={{ width: 70, height: 70 }}
-            />
+
 
             <Box flex={1}>
               <PageTypography fontWeight={700} fontSize={18}>
-                {lawyerData?.name || "-"}
+                <b>{t("name")}:</b> {lawyerData?.name || "-"}
               </PageTypography>
 
               <PageTypography color="text.secondary" fontSize={14}>
-                {lawyerData?.email || "-"}
+                <b>{t("email")}:</b>  {lawyerData?.email || "-"}
               </PageTypography>
 
               <PageTypography color="text.secondary" fontSize={13}>
@@ -182,7 +179,7 @@ const LawyerPageDeshboard = () => {
               <>
 
                 <PageTypography fontWeight={700} mb={2}>
-                  {activeTab === 0 ? "Case Performance Analytics" : "Consultation Performance Analytics"}
+                  {activeTab === 0 ? t("case_performance_analytics") : t("consultation_performance_analytics")}
                 </PageTypography>
 
 
@@ -258,10 +255,16 @@ const LawyerPageDeshboard = () => {
                               <TableCell>{row.title}</TableCell>
                               <TableCell>{row.court_name}</TableCell>
                               <TableCell>
+                                <Chip
+                                  label={t(row.status)}
+                                  size="small"
+                                  sx={{
+                                    bgcolor: statusColorMap[row.status?.toLowerCase()] || "#e5e7eb",
+                                    color: "#fff",
+                                    fontWeight: 500,
+                                  }}
+                                />
 
-                                <span style={{ color: getCaseStatusColor(row.status) }}>
-                                  {row.status}
-                                </span>
                               </TableCell>
                               <TableCell>{formatDMY(row.created_at)}</TableCell>
                             </TableRow>

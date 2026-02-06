@@ -8,6 +8,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as Yup from "yup";
 import { useRef } from "react";
 import { showToast } from "src/utils/toastfy";
+import PageButton from "src/components/PageButton";
 
 interface OtpForm {
   otp: string;
@@ -22,7 +23,7 @@ const VerifyOtp = () => {
   const email = location.state?.email;
 
   const [fetchSendResetEmail] = useSendResetEmailMutation();
-const [fetchVerifyOtp] = useVerifyOtpMutation();
+const [fetchVerifyOtp,{isLoading}] = useVerifyOtpMutation();
 
 
   
@@ -165,10 +166,11 @@ const [fetchVerifyOtp] = useVerifyOtpMutation();
             </span>
           </Typography>
 
-          <Button
+          <PageButton
             fullWidth
             variant="contained"
             type="submit"
+            loading={isLoading}
             sx={{
               py: 1.3,
               fontSize: "1rem",
@@ -179,7 +181,7 @@ const [fetchVerifyOtp] = useVerifyOtpMutation();
             }}
           >
             {t("Verify OTP")}
-          </Button>
+          </PageButton>
         </form>
       </Card>
     </Box>

@@ -1,15 +1,12 @@
 import {
     Box,
     Card,
-    TextField,
-    Button,
     Link,
     Grid,
     Stack,
     FormControlLabel,
     Radio,
     RadioGroup,
-    Container,
 } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -98,7 +95,6 @@ const SignUpAuth = () => {
             const res: any = await signUpUser(payload).unwrap();
 
             if (res.code === 200) {
-
                 showToast("success", res.msg || "Account created successfully");
                 navigate("/account/login");
             } else {
@@ -201,7 +197,7 @@ const SignUpAuth = () => {
                         <FormInput
                             name={"mobile"}
                             label={t("mobile")}
-                            type="text"
+                            type="number"
                             variant="outlined"
                             rules={{ required: "mobile is Required" }}
                             control={control}
@@ -273,6 +269,7 @@ const SignUpAuth = () => {
                             fullWidth
                             variant="contained"
                             type="submit"
+                            loading={isLoading}
                             sx={{
                                 mt: 1,
                                 py: 1.3,

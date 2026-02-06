@@ -76,14 +76,11 @@ export const getAvatar = (
 };
 
 
- export const statusColorMap: Record<
-  string,
-  "default" | "success" | "error" | "warning" | "info"
-> = {
-  Draft: "info",
-  Ongoing: "warning",
-  Closed: "success",
-  Rejected: "error",
+ export const statusColorMap:Record<string, string>  = {
+  draft: "#3b82f6",
+  ongoing: "#f59e0b",
+  closed: "#16a34a",
+  rejected: "#dc2626",
 };
 
 export const consultationStatusColorMap: Record<string, string> = {

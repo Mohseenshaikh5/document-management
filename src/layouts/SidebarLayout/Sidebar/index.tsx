@@ -34,7 +34,7 @@ function Sidebar() {
   const { sidebarToggle, toggleSidebar } = useContext(SidebarContext);
   const closeSidebar = () => toggleSidebar();
   const theme = useTheme();
- const lang = sessionStorage.getItem('appLanguage') || 'en'
+  const lang = sessionStorage.getItem('appLanguage') || 'en'
 
   return (
     <>
@@ -45,7 +45,8 @@ function Sidebar() {
             lg: 'inline-block'
           },
           position: 'fixed',
-          left: 0,
+          left: lang === 'ar' ? 'auto' : 0,
+          right: lang === 'ar' ? 0 : 'auto',
           top: 0,
           background:
             theme.palette.mode === 'dark'
@@ -55,12 +56,23 @@ function Sidebar() {
             theme.palette.mode === 'dark' ? theme.sidebar.boxShadow : 'none'
         }}
       >
+        <Box mt={3}>
+          <Box
+            mx={2}
+            sx={{
+              width: 52
+            }}
+          >
+            <Logo />
+          </Box>
+        </Box>
         <Scrollbar>
+
           <Divider
             sx={{
               mt: theme.spacing(3),
               mx: theme.spacing(2),
-              background: theme.colors.alpha.trueWhite[10]
+              background: "#fff"
             }}
           />
           <SidebarMenu />
@@ -75,7 +87,7 @@ function Sidebar() {
         sx={{
           boxShadow: `${theme.sidebar.boxShadow}`
         }}
-         anchor={lang === 'ar' ? 'right' : 'left'}
+        anchor={lang === 'ar' ? 'right' : 'left'}
         open={sidebarToggle}
         onClose={closeSidebar}
         variant="temporary"
@@ -101,7 +113,7 @@ function Sidebar() {
               </Box>
             </Box>
             <Divider
-            
+
               sx={{
                 mt: theme.spacing(3),
                 mx: theme.spacing(2),

@@ -279,14 +279,7 @@ const roles: string[] = JSON.parse(
   return (
     <>
       <MenuWrapper>
-        <List
-          component="div"
-          subheader={
-            <ListSubheader component="div" disableSticky>
-              {t("Dashboards")}
-            </ListSubheader>
-          }
-        >
+   
           <SubMenuWrapper>
             <List component="div">
               <ListItem component="div">
@@ -406,7 +399,6 @@ const roles: string[] = JSON.parse(
             }
           
           </SubMenuWrapper>
-        </List>
         
 
       </MenuWrapper>

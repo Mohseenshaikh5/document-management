@@ -104,7 +104,7 @@ function DashboardCrypto() {
       <Helmet>
         <title>{t("Dashboard")}</title>
       </Helmet>
-      <Container maxWidth="xl">
+      <Container maxWidth="xl" >
         <Grid
           container
           direction="row"
