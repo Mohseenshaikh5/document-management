@@ -25,6 +25,7 @@ import AppChip from 'src/components/pageStatusLable/AppChip';
 import { useDeleteAdminStaffMutation, useGetAdminStaffListQuery, useUpdateAdminStaffStatusMutation } from 'src/reduxServer/services/adminStaff';
 import Loader from 'src/components/Loader';
 import { showToast } from 'src/utils/toastfy';
+import { useNavigate } from 'react-router-dom';
 
 const AdminStaff = () => {
   const [page, setPage] = useState(0);
@@ -39,6 +40,7 @@ const AdminStaff = () => {
   const statusLawyerRef = useRef<any>(null);
   const [openStatusDialog, setOpenStatusDialog] = useState(false);
   const [statusOpen,setStatusOpen] = useState(false)
+  const navigate = useNavigate()
 
   const { data: staffListData, isLoading } = useGetAdminStaffListQuery()
   const [deleteStaffData] = useDeleteAdminStaffMutation()
@@ -83,7 +85,9 @@ const AdminStaff = () => {
     setOpenDelete(false);
   };
 
-
+  const handleNaviget = (row: any) => {
+    navigate(`/Page/staff-datail/${row.id}`);
+  };
 
     const confirmDelete = async () => {
       setLoading(true);
@@ -132,7 +136,17 @@ const onUpdateStatus =async()=>{
     {
       key: 'full_name',
       label: t('Name'),
-      render: (row: any) => row.full_name
+      render: (row: any) => (
+           <span
+          onClick={() => handleNaviget(row)}
+          style={{
+            color: "#1976d2",
+            cursor: "pointer",
+          }}
+        >
+          {row.full_name}
+        </span>
+      )
     },
     {
       key: 'email',

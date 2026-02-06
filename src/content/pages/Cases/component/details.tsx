@@ -30,8 +30,14 @@ import { useForm, Controller } from 'react-hook-form';
 
 import PageTitleWrapper from 'src/components/PageTitleWrapper';
 import PageHeader from 'src/components/pageHeader';
+import PageButton from 'src/components/PageButton';
 
-import { formatDate, getCaseStatusColor, getConsultationStatusColor, getSingleCaseStatusColor,  } from '../../../../utils/help';
+import {
+  formatDate,
+  getCaseStatusColor,
+  getConsultationStatusColor,
+  getSingleCaseStatusColor
+} from '../../../../utils/help';
 import Loader from '../../../../components/Loader';
 import NoDataFound from '../../../../components/NoDataFound';
 import { showToast } from 'src/utils/toastfy';
@@ -91,13 +97,24 @@ const SectionCard = ({
 };
 
 const DataRow = ({ label, value }: { label: string; value?: any }) => (
-  <Box display="flex" mb={1}>
-    <Typography fontWeight={600} mr={1}>
+  <Box
+    sx={{
+      display: 'flex',
+      alignItems: 'center',
+      mb: 1,
+      columnGap: 1   
+    }}
+  >
+    <Typography fontWeight={600} component="span">
       {label}:
     </Typography>
-    <Typography color="text.secondary">{value || '-'}</Typography>
+
+    <Typography color="text.secondary" component="span">
+      {value || '-'}
+    </Typography>
   </Box>
 );
+
 
 const defaultValues = {
   title: '',
@@ -107,7 +124,6 @@ const defaultValues = {
   lawyer_id: '',
   specialization_id: ''
 };
-
 
 const UpdateCaseDialog: FC<{
   open: boolean;
@@ -136,24 +152,24 @@ const UpdateCaseDialog: FC<{
       lawyer_id: data?.lawyer?.account?.id ?? '',
       specialization_id: data?.specialization?.id ?? ''
     });
-  }, [data, reset]);;
+  }, [data, reset]);
 
   const showLawyerOnly = mode === 'lawyer';
   const showSpecializationOnly = mode === 'specialization';
-  const showFullForm = mode !== 'lawyer' && mode !== 'specialization' && mode !== 'status';
+  const showFullForm =
+    mode !== 'lawyer' && mode !== 'specialization' && mode !== 'status';
   const ShowStatus = mode === 'status';
 
   const onSubmit = async (values: any) => {
     try {
       let payload: any = {
         id: data?.id,
-        data: values,
+        data: values
       };
 
-
       await updateCase(payload).unwrap();
-      const updateMsg = t("Updated_SucessFully")
-      showToast("success", updateMsg)
+      const updateMsg = t('Updated_SucessFully');
+      showToast('success', updateMsg);
       reset(defaultValues);
       onClose();
     } catch {
@@ -164,18 +180,18 @@ const UpdateCaseDialog: FC<{
   if (!open) return null; // 🔥 Prevent hidden dialog state issues
 
   const dialogTitle = showLawyerOnly
-    ? t("Update Lawyer")
+    ? t('Update Lawyer')
     : showSpecializationOnly
-      ? t("Update Specialization")
-      : ShowStatus
-        ? t("Update Status")
-        : showFullForm ? t("Update case") : t("Update Case");
+    ? t('Update Specialization')
+    : ShowStatus
+    ? t('Update Status')
+    : showFullForm
+    ? t('Update case')
+    : t('Update Case');
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>
-        {dialogTitle}
-      </DialogTitle>
+      <DialogTitle>{dialogTitle}</DialogTitle>
 
       <DialogContent>
         <Grid container spacing={2} mt={1}>
@@ -216,29 +232,25 @@ const UpdateCaseDialog: FC<{
                   )}
                 />
               </Grid>
-
-
             </>
           )}
 
-          {
-            mode === 'status' && (
-              <Grid item xs={12}>
-                <Controller
-                  name="status"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField select label={t('Status')} fullWidth {...field}>
-                      <MenuItem value="Draft">Draft</MenuItem>
-                      <MenuItem value="Ongoing">Ongoing</MenuItem>
-                      <MenuItem value="Closed">Closed</MenuItem>
-                      <MenuItem value="Rejected">Rejected</MenuItem>
-                    </TextField>
-                  )}
-                />
-              </Grid>
-            )
-          }
+          {mode === 'status' && (
+            <Grid item xs={12}>
+              <Controller
+                name="status"
+                control={control}
+                render={({ field }) => (
+                  <TextField select label={t('Status')} fullWidth {...field}>
+                    <MenuItem value="Draft">Draft</MenuItem>
+                    <MenuItem value="Ongoing">Ongoing</MenuItem>
+                    <MenuItem value="Closed">Closed</MenuItem>
+                    <MenuItem value="Rejected">Rejected</MenuItem>
+                  </TextField>
+                )}
+              />
+            </Grid>
+          )}
           {mode === 'lawyer' && (
             <Grid item xs={12}>
               <Controller
@@ -271,8 +283,7 @@ const UpdateCaseDialog: FC<{
                   >
                     {specializationList?.data?.map((s: any) => (
                       <MenuItem key={s.id} value={s.id}>
-                                                {s.name_en} ({s.name_ar})
-
+                        {s.name_en} ({s.name_ar})
                       </MenuItem>
                     ))}
                   </TextField>
@@ -283,20 +294,33 @@ const UpdateCaseDialog: FC<{
         </Grid>
       </DialogContent>
 
-      <DialogActions>
-        <Button onClick={onClose}>{t("Cancel")}</Button>
-        <Button
+      <DialogActions
+        sx={{
+          px: 0,
+          pt: 3,
+          display: 'flex',
+          justifyContent: 'flex-end'
+        }}
+      >
+        <PageButton
+          variant="outlined"
+          onClick={onClose}
+          sx={{ marginInlineEnd: 1 }}
+        >
+          {t('Cancel')}
+        </PageButton>
+
+        <PageButton
           variant="contained"
-          disabled={isLoading}
+          loading={isLoading}
           onClick={handleSubmit(onSubmit)}
         >
           {t('Update')}
-        </Button>
+        </PageButton>
       </DialogActions>
     </Dialog>
   );
 };
-
 
 const CaseDetails = () => {
   const { id } = useParams();
@@ -304,9 +328,9 @@ const CaseDetails = () => {
   const { t } = useTranslation();
 
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<'case' | 'lawyer' | 'specialization' | 'status'>(
-    'case'
-  );
+  const [mode, setMode] = useState<
+    'case' | 'lawyer' | 'specialization' | 'status'
+  >('case');
   const [userDrawerOpen, setUserDrawerOpen] = useState(false);
 
   const [getCaseDetails, { data, isLoading }] = useGetCaseDetailsMutation();
@@ -361,16 +385,16 @@ const CaseDetails = () => {
               <Grid item xs={12} md={6}>
                 <Stack direction="row" alignItems="center" spacing={1}>
                   <DataRow
-                    label={t("Status")}
+                    label={t('Status')}
                     value={
                       <Chip
                         label={caseDetails.status}
                         size="small"
                         sx={{
-                         bgcolor: getSingleCaseStatusColor(caseDetails.status),
-                          color: "#fff",
+                          bgcolor: getSingleCaseStatusColor(caseDetails.status),
+                          color: '#fff',
                           fontWeight: 500,
-                          textTransform: "capitalize",
+                          textTransform: 'capitalize'
                         }}
                       />
                     }

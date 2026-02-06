@@ -290,8 +290,8 @@
   "Court name is required": "Court name is required",
   "Status is required": "Status is required",
   "Update Case": "Update Case",
-  "Case ID Label": "رقم القضية: {{id}}",
-  "Consultation ID Label": "رقم الاستشارة: {{id}}",
+  "Case ID Label": "Case ID:{{id}}",
+  "Consultation ID Label":"Consultation ID:{{id}}",
   "My Profile": "My Profile",
   "Sign out": "Sign out",
   "lawyer_Profile": "Update Lawyer Profile",
@@ -341,8 +341,52 @@
   "Search Staff": "Search Staff",
   "Password_not_match":"Password not match",
   "logo_heading":"Legal Advice Dashboards",
-  "Case_Performance_Analytics":"Case Performance Analytics"
+  "Case_Performance_Analytics":"Case Performance Analytics",
+  "Verify OTP": "Verify OTP",
+  "Enter the 6-digit code sent to your Email": "Enter the 6-digit code sent to your email",
+  "Didnt receive code?": "Didn't receive the code?",
+  "Resend OTP": "Resend OTP",
+  "OTP must be 6 digits": "OTP must be 6 digits",
+  "Enter OTP": "Enter OTP",
+  "OTP verified successfully!": "OTP verified successfully!",
+  "Invalid OTP": "Invalid OTP",
+  "OTP resent to your email!": "OTP resent to your email!",
+  "Failed to resend OTP": "Failed to resend OTP",
+  "Reset Password": "Reset Password",
+  "Enter new password": "Enter your new password",
+  "New password": "New password",
+  "Confirm password": "Confirm password",
+  "Password min": "Password must be at least 6 characters",
+  "Password required": "Password is required",
+  "Confirm password required": "Please confirm your password",
+  "Password updated successfully": "Password updated successfully",
+  "Updating...": "Updating...",
+    "staffDetails": "Staff Details",
+  "active": "Active",
+  "inactive": "Inactive",
+
+  "firstName": "First Name",
+  "lastName": "Last Name",
+  "email": "Email",
+  "mobile": "Mobile",
+  "dateOfBirth": "Date of Birth",
+  "gender": "Gender",
+  "idType": "ID Type",
+  "idNumber": "ID Number",
+
+  "male": "Male",
+  "female": "Female",
+  "nationalId": "National ID",
+  "iqama": "Iqama",
+
+  "loading": "Loading...",
+  "failedToLoadStaff": "Failed to load staff details",
+  "Edit_Staff":"Edit Staff"
 }
+
+
+
+
 
   
 

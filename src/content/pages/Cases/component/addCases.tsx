@@ -18,7 +18,6 @@ import { showToast } from '../../../../utils/toastfy';
 import { useGetLawyerListQuery } from '../../../../reduxServer/services/lawyer';
 import { useGetConsultationsListQuery } from '../../../../reduxServer/services/consultations';
 
-
 interface AddCasesProps {
   open: boolean;
   onCancel: () => void;
@@ -45,7 +44,7 @@ const defaultValues: CaseFormValues = {
 
 const AddCases = ({ open, onCancel, UpdateData }: AddCasesProps) => {
   const { t } = useTranslation();
-  const [loading,setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
 
   const { control, handleSubmit, reset } = useForm<CaseFormValues>({
     defaultValues
@@ -64,17 +63,15 @@ const AddCases = ({ open, onCancel, UpdateData }: AddCasesProps) => {
     })) ?? [];
 
   const { data: consultationsResponse, isLoading: clientsLoading } =
-  useGetConsultationsListQuery({ search: '', page: 1, limit: 100 });
+    useGetConsultationsListQuery({ search: '', page: 1, limit: 100 });
 
+  const clientOptions =
+    consultationsResponse?.results?.consultations?.map((item) => ({
+      value: String(item.client.id),
+      label: `${item.client.first_name} ${item.client.last_name}`
+    })) ?? [];
 
- const clientOptions =
-  consultationsResponse?.results?.consultations?.map((item) => ({
-    value: String (item.client.id),
-    label: `${item.client.first_name} ${item.client.last_name}`
-  })) ?? [];
-
-
-useEffect(() => {
+  useEffect(() => {
     if (!open) return;
 
     if (UpdateData?.id) {
@@ -98,10 +95,10 @@ useEffect(() => {
       court_name: data.court_name,
       status: data.status,
       client_id: Number(data.client_id),
-       lawyer: Number(data.lawyer_id)
+      lawyer: Number(data.lawyer_id)
     };
     try {
-      setLoading(true)
+      setLoading(true);
       if (UpdateData?.id) {
         await updateCase({
           id: UpdateData.id,
@@ -115,11 +112,10 @@ useEffect(() => {
 
       reset(defaultValues);
       onCancel();
-      setLoading(false)
-
+      setLoading(false);
     } catch (error: any) {
       console.error('Save case error:', error);
-      setLoading(false)
+      setLoading(false);
       const message =
         error?.data?.detail || error?.data?.message || 'Failed to save case';
       showToast('error', message);
@@ -205,24 +201,29 @@ useEffect(() => {
             </Grid>
 
             <Grid item xs={12}>
-              <DialogActions sx={{ px: 0 }}>
+              <DialogActions
+                sx={{
+                  px: 0,
+                  pt: 3,
+                  display: 'flex',
+                  justifyContent: 'flex-end'
+                }}
+              >
                 <PageButton
                   variant="outlined"
-                  onClick={() => {
-                    reset(defaultValues);
-                    onCancel();
-                  }}
+                  onClick={onCancel}
+                  sx={{ marginInlineEnd: 1 }}
                 >
                   {t('Cancel')}
                 </PageButton>
 
                 <PageButton
-                  type="submit"
                   variant="contained"
-                  disabled={creating || updating}
+                  disabled={loading}
+                  onClick={handleSubmit(onSubmit)}
                   loading={loading}
                 >
-                  {UpdateData?.id ? t('Update') : t('Save')}
+                  {loading ? t('Updating...') : t('Update')}
                 </PageButton>
               </DialogActions>
             </Grid>

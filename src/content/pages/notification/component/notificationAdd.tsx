@@ -5,14 +5,14 @@ import {
   DialogActions,
   Grid,
   Typography
-} from "@mui/material";
-import { useForm } from "react-hook-form";
-import { useCreateNotificationMutation } from "src/reduxServer/services/notifications/index";
-import PageButton from "src/components/PageButton";
-import FormInput from "src/components/FormFields/FormFields";
-import { showToast } from "src/utils/toastfy";
-import { useTranslation } from "react-i18next";
-import PageTypography from "src/components/PageTypography/PageTypography";
+} from '@mui/material';
+import { useForm } from 'react-hook-form';
+import { useCreateNotificationMutation } from 'src/reduxServer/services/notifications/index';
+import PageButton from 'src/components/PageButton';
+import FormInput from 'src/components/FormFields/FormFields';
+import { showToast } from 'src/utils/toastfy';
+import { useTranslation } from 'react-i18next';
+import PageTypography from 'src/components/PageTypography/PageTypography';
 
 interface NotificationFormValues {
   title_en: string;
@@ -28,18 +28,16 @@ interface Props {
 
 const NewNotificationDialog = ({ openDialog, setOpenDialog }: Props) => {
   const { t } = useTranslation();
-  const { control, handleSubmit, reset } =
-    useForm<NotificationFormValues>({
-      defaultValues: {
-        title_en: "",
-        title_ar: "",
-        description_en: "",
-        action_link: ""
-      }
-    });
+  const { control, handleSubmit, reset } = useForm<NotificationFormValues>({
+    defaultValues: {
+      title_en: '',
+      title_ar: '',
+      description_en: '',
+      action_link: ''
+    }
+  });
 
-  const [createNotification, { isLoading }] =
-    useCreateNotificationMutation();
+  const [createNotification, { isLoading }] = useCreateNotificationMutation();
 
   const handleCloseDialog = () => {
     reset();
@@ -52,12 +50,15 @@ const NewNotificationDialog = ({ openDialog, setOpenDialog }: Props) => {
         ...data,
         description_ar: data.description_en,
         is_read: false,
-        type: "system"
+        type: 'system'
       }).unwrap();
-      showToast("success", result.message || "Notification created successfully");
+      showToast(
+        'success',
+        result.message || 'Notification created successfully'
+      );
       handleCloseDialog();
     } catch (error) {
-      console.error("Create notification failed", error);
+      console.error('Create notification failed', error);
     }
   };
 
@@ -70,7 +71,9 @@ const NewNotificationDialog = ({ openDialog, setOpenDialog }: Props) => {
       PaperProps={{ sx: { borderRadius: 1 } }}
     >
       <DialogTitle>
-        <PageTypography fontWeight={700}>{t("New Notification")}</PageTypography>
+        <PageTypography fontWeight={700}>
+          {t('New Notification')}
+        </PageTypography>
       </DialogTitle>
 
       <DialogContent dividers>
@@ -78,27 +81,27 @@ const NewNotificationDialog = ({ openDialog, setOpenDialog }: Props) => {
           <Grid item xs={12}>
             <FormInput
               name="title_en"
-              label={t("Title (EN)")}
+              label={t('Title (EN)')}
               control={control}
-              rules={{ required: t("Title (EN) is required") }}
+              rules={{ required: t('Title (EN) is required') }}
             />
           </Grid>
 
           <Grid item xs={12}>
             <FormInput
               name="title_ar"
-              label={t("Title (AR)")}
+              label={t('Title (AR)')}
               control={control}
-              rules={{ required: t("Title (AR) is required") }}
+              rules={{ required: t('Title (AR) is required') }}
             />
           </Grid>
 
           <Grid item xs={12}>
             <FormInput
               name="description_en"
-              label={t("Description (EN)")}
+              label={t('Description (EN)')}
               control={control}
-              rules={{ required: t("Description is required") }}
+              rules={{ required: t('Description is required') }}
               multiline
               rows={3}
             />
@@ -107,19 +110,28 @@ const NewNotificationDialog = ({ openDialog, setOpenDialog }: Props) => {
           <Grid item xs={12}>
             <FormInput
               name="description_ar"
-              label={t("description_ar")}
+              label={t('description_ar')}
               control={control}
-              rules={{ required: t("description_ar is required") }}
+              rules={{ required: t('description_ar is required') }}
               multiline
               rows={3}
             />
           </Grid>
         </Grid>
       </DialogContent>
-
-      <DialogActions sx={{ p: 2 }}>
-        <PageButton variant="outlined" onClick={handleCloseDialog}>
-          {t("Cancel")}
+      <DialogActions
+        sx={{
+          p: 2,
+          display: 'flex',
+          justifyContent: 'flex-end'
+        }}
+      >
+        <PageButton
+          variant="outlined"
+          onClick={handleCloseDialog}
+          sx={{ marginInlineEnd: 1 }}
+        >
+          {t('Cancel')}
         </PageButton>
 
         <PageButton
@@ -127,7 +139,7 @@ const NewNotificationDialog = ({ openDialog, setOpenDialog }: Props) => {
           loading={isLoading}
           onClick={handleSubmit(onSubmit)}
         >
-          {t("Add")}
+          {t('Add')}
         </PageButton>
       </DialogActions>
     </Dialog>

@@ -330,8 +330,57 @@
    "Password_not_match":"كلمة المرور غير متطابقة",
    "logo_heading":"المشورة القانونية",
    "case_performance_analytics":"تحليلات أداء الحالة",
-   "consultation_performance_analytics":"تحليلات أداء الاستشارات"
+   "consultation_performance_analytics":"تحليلات أداء الاستشارات",
+   
+  "Verify OTP": "تأكيد رمز التحقق",
+  "Enter the 6-digit code sent to your Email": "أدخل الرمز المكون من 6 أرقام المرسل إلى بريدك الإلكتروني",
+  "Didnt receive code?": "لم تستلم الرمز؟",
+  "Resend OTP": "إعادة إرسال الرمز",
+  "OTP must be 6 digits": "يجب أن يتكون الرمز من 6 أرقام",
+  "Enter OTP": "أدخل رمز التحقق",
+  "OTP verified successfully!": "تم التحقق من الرمز بنجاح",
+  "Invalid OTP": "رمز غير صحيح",
+  "OTP resent to your email!": "تم إعادة إرسال الرمز إلى بريدك الإلكتروني",
+  "Failed to resend OTP": "فشل في إعادة إرسال الرمز",
+  
+  "Reset Password": "إعادة تعيين كلمة المرور",
+  "Enter new password": "أدخل كلمة المرور الجديدة",
+  "New password": "كلمة المرور الجديدة",
+  "Confirm password": "تأكيد كلمة المرور",
+  "Password min": "يجب أن تكون كلمة المرور 6 أحرف على الأقل",
+  "Password required": "كلمة المرور مطلوبة",
+  "Confirm password required": "يرجى تأكيد كلمة المرور",
+  "Password updated successfully": "تم تحديث كلمة المرور بنجاح",
+  "Updating...": "جارٍ التحديث...",
+  
+  "staffDetails": "تفاصيل الموظف",
+  "active": "نشط",
+  "inactive": "غير نشط",
+
+  "firstName": "الاسم الأول",
+  "lastName": "اسم العائلة",
+  "email": "البريد الإلكتروني",
+  "mobile": "رقم الجوال",
+  "dateOfBirth": "تاريخ الميلاد",
+  "gender": "الجنس",
+  "idType": "نوع الهوية",
+  "idNumber": "رقم الهوية",
+
+  "male": "ذكر",
+  "female": "أنثى",
+  "nationalId": "الهوية الوطنية",
+  "iqama": "الإقامة",
+
+  "loading": "جارٍ التحميل...",
+  "failedToLoadStaff": "فشل في تحميل بيانات الموظف",
+  "Edit_Staff":"تحرير الموظفين"
+
+
 }
+
+
+
+
 
  
 

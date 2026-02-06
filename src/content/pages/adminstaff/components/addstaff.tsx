@@ -109,7 +109,7 @@ const AddStaff = ({ open, onCancel, updateData }: Props) => {
 
   return (
     <Dialog open={open} onClose={onCancel} maxWidth="sm" fullWidth>
-      <DialogTitle>{updateData ? t('Edit Staff') : t('Add Staff')}</DialogTitle>
+      <DialogTitle>{updateData ? t('Edit_Staff') : t('Add Staff')}</DialogTitle>
       <DialogContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Grid container spacing={2} mt={1}>
@@ -179,13 +179,6 @@ const AddStaff = ({ open, onCancel, updateData }: Props) => {
             {
               !updateData?.id && (
                 <Grid item xs={12}>
-                  {/* <FormInput
-                    name="password"
-                    label={t("password")}
-                    control={control}
-                    rules={{ required: t('This Field is Required') }}
-                  /> */}
-                  
                               <FormInput
                                 name={"password"}
                                 label={t("passWord")}
@@ -240,7 +233,9 @@ const AddStaff = ({ open, onCancel, updateData }: Props) => {
 
             <Grid item xs={12}>
               <DialogActions sx={{ px: 0 }}>
-                <PageButton variant="outlined" onClick={onCancel}>
+                <PageButton variant="outlined" onClick={onCancel} sx={{
+                  ml:"10px"
+                }}>
                   {t("Cancel")}
                 </PageButton>
                 <PageButton
