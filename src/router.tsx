@@ -15,6 +15,7 @@ import path from 'path';
 import CaseDocuments from
   "src/content/pages/Cases/Documents";
 import AdminStaff from 'src/content/pages/adminstaff';
+import Clients from 'src/content/pages/client';
 
 
 const Loader = (Component) => (props) =>
@@ -255,6 +256,10 @@ const routes: RouteObject[] = [
    {
         path: 'admin-staff',
         element: <AdminStaff />
+},
+{
+        path: 'client',
+        element: <Clients/>
 }
 
 

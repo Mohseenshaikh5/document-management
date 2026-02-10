@@ -351,8 +351,15 @@
   "Password required": "كلمة المرور مطلوبة",
   "Confirm password required": "يرجى تأكيد كلمة المرور",
   "Password updated successfully": "تم تحديث كلمة المرور بنجاح",
-  "Updating...": "جارٍ التحديث..."
+  "Updating...": "جارٍ التحديث...",
+  "MobileNumber": "رقم الجوال",
+  "Deactive": "غير نشط",
+  "DeleteConfirm": "هل أنت متأكد من الحذف؟",
+  "Client": "العملاء"
+  
 }
+
+
 
 
 

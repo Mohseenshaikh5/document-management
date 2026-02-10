@@ -360,8 +360,15 @@
   "Password required": "Password is required",
   "Confirm password required": "Please confirm your password",
   "Password updated successfully": "Password updated successfully",
-  "Updating...": "Updating..."
+  "Updating...": "Updating...",
+  "Clients": "Clients",
+  "MobileNumber": "Mobile Number",
+  "Deactive": "Deactive",
+  "DeleteConfirm": "Are you sure you want to delete?",
+  "Client": "Client"
+ 
 }
+
 
 
 
