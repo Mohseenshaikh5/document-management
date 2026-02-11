@@ -361,6 +361,12 @@
   "Confirm password required": "Please confirm your password",
   "Password updated successfully": "Password updated successfully",
   "Updating...": "Updating...",
+  "Clients": "Clients",
+  "MobileNumber": "Mobile Number",
+  "Deactive": "Deactive",
+  "DeleteConfirm": "Are you sure you want to delete?",
+  "Client": "Client",
+ 
     "staffDetails": "Staff Details",
   "active": "Active",
   "inactive": "Inactive",
@@ -381,8 +387,10 @@
 
   "loading": "Loading...",
   "failedToLoadStaff": "Failed to load staff details",
-  "Edit_Staff":"Edit Staff"
+  "Edit_Staff":"Edit Staff",
+  "client_details":"CLIENT DETAILS"
 }
+
 
 
 

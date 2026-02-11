@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-// const baseUrl = "http://localhost:8000/";
-const baseUrl = 'https://legal-api.faimsoft.com/';
+const baseUrl = "https://api.oonksa.com/";
+// const baseUrl = 'https://legal-api.faimsoft.com/';
 
 const apiUrl = {
   baseUrl: `${baseUrl}`,
@@ -39,7 +39,11 @@ cahtHistoryApi:`${baseUrl}messaging/chat/history/`,
   notificationsApi:`${baseUrl}core/notifications/`,
 
   // adminStaff
-  adminStaffApi : `${baseUrl}manage/staff/`
+  adminStaffApi : `${baseUrl}manage/staff/`,
+
+  // clients
+  clientApi : `${baseUrl}manage/clients/`,
+  delete_account : `${baseUrl}accounts/delete-account/`
 };
 
 const role = sessionStorage.getItem('role');

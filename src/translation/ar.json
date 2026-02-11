@@ -352,6 +352,12 @@
   "Confirm password required": "يرجى تأكيد كلمة المرور",
   "Password updated successfully": "تم تحديث كلمة المرور بنجاح",
   "Updating...": "جارٍ التحديث...",
+  "MobileNumber": "رقم الجوال",
+  "Deactive": "غير نشط",
+  "DeleteConfirm": "هل أنت متأكد من الحذف؟",
+  "Client": "العملاء",
+  "Search": "البحث",
+  
   
   "staffDetails": "تفاصيل الموظف",
   "active": "نشط",
@@ -373,10 +379,14 @@
 
   "loading": "جارٍ التحميل...",
   "failedToLoadStaff": "فشل في تحميل بيانات الموظف",
-  "Edit_Staff":"تحرير الموظفين"
+  "Edit_Staff":"تحرير الموظفين",
+
+  "client_details":"تفاصيل العميل"
 
 
 }
+
+
 
 
 

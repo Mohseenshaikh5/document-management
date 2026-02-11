@@ -25,6 +25,7 @@ import {
   getStatusColor,
   statusColorMap
 } from 'src/utils/help';
+import FormInputPage from 'src/components/FormFields/PageInput';
 
 /* -------------------- Helpers -------------------- */
 
@@ -60,8 +61,8 @@ function CaseApprovals() {
 
   const [activeTab, setActiveTab] = useState(0);
   const [unassignedTab, setUnassignedTab] = useState(0);
-
-  const { data, isLoading } = useLawyersDeshBoardQuery({});
+  const [selectLimit, setSelectLimit] = useState(5)
+  const { data, isLoading } = useLawyersDeshBoardQuery({ limit: selectLimit });
 
   /* -------------------- Data -------------------- */
 
@@ -111,15 +112,15 @@ function CaseApprovals() {
       label: t('Status'),
       render: (row: any) => (
         // <span style={{ color: row.status_color }}>{row.status}</span>
-           <Chip
-                  label={t(row.status)}
-                  size="small"
-                  sx={{
-                    bgcolor: statusColorMap[row.status?.toLowerCase()] || "#e5e7eb",
-                    color: "#fff",
-                    fontWeight: 500,
-                  }}
-                />
+        <Chip
+          label={t(row.status)}
+          size="small"
+          sx={{
+            bgcolor: statusColorMap[row.status?.toLowerCase()] || "#e5e7eb",
+            color: "#fff",
+            fontWeight: 500,
+          }}
+        />
       )
     }
   ];
@@ -144,8 +145,8 @@ function CaseApprovals() {
       render: (row: any) => (
         <span
           style={{ color: '#1976d2', cursor: 'pointer' }}
-           onClick={unassignedTab === 1 ? () => navigate(`/Page/consultations-Details/${row.id}`) : undefined}
-          
+          onClick={unassignedTab === 1 ? () => navigate(`/Page/consultations-Details/${row.id}`) : undefined}
+
         >
           {row.full_name}
         </span>
@@ -156,23 +157,95 @@ function CaseApprovals() {
       key: 'status',
       label: t('Status'),
       render: (row: any) => (
-           <Chip
-                  label={t(row.status)}
-                  size="small"
-                  sx={{
-                    bgcolor: consultationStatusColorMap[row.status?.toLowerCase()] || "#e5e7eb",
-                    color: "#fff",
-                    fontWeight: 500,
-                  }}
-                />
+        <Chip
+          label={t(row.status)}
+          size="small"
+          sx={{
+            bgcolor: consultationStatusColorMap[row.status?.toLowerCase()] || "#e5e7eb",
+            color: "#fff",
+            fontWeight: 500,
+          }}
+        />
       )
     },
     { key: 'scheduled_time', label: t('ScheduledTime') }
   ];
 
-
+  const limit = [
+    {
+      label: "5",
+      value: '5'
+    },
+    {
+      label: "10",
+      value: '10'
+    },
+    {
+      label: "25",
+      value: '25'
+    },
+    {
+      label: "50",
+      value: '50'
+    }
+  ]
   return (
     <>
+
+      {/* Unassigned */}
+      <Card sx={{ mb: 4 }}>
+  <Stack
+  direction="row"
+  justifyContent="space-between"
+  alignItems="center"
+  p={2}
+>
+  {/* LEFT SIDE - Title */}
+  <CardHeader
+    title={
+      unassignedTab === 0
+        ? t("unassigned_cases")
+        : t("unassigned_consultations")
+    }
+  />
+
+  {/* RIGHT SIDE - Limit + Tabs */}
+  <Stack direction="row" alignItems="center" spacing={2}>
+    <FormInputPage
+      select
+      value={selectLimit}
+      onChange={(value) => setSelectLimit(Number(value))}
+      options={limit}
+    />
+
+    <Tabs
+      value={unassignedTab}
+      onChange={(_, v) => setUnassignedTab(v)}
+    >
+      <Tab label={t("cases")} />
+      <Tab label={t("consultations")} />
+    </Tabs>
+  </Stack>
+</Stack>
+    
+        <Divider />
+
+        {(unassignedCases.length === 0 &&
+          unassignedConsultations.length === 0) ? (
+          <Box p={5} display="flex" justifyContent="center">
+            <NoDataFound />
+          </Box>
+        ) : (
+          <Tables
+            columns={unassignedTab === 0 ? caseColumns : consultationColumns}
+            data={unassignedTab === 0
+              ? unassignedCases
+              : unassignedConsultations}
+            isShow={false} page={0} limit={0} total={0} onPageChange={() => { }}
+            onLimitChange={() => { }} />
+        )}
+      </Card>
+
       {/* Recent */}
       <Card>
         <Stack direction="row" justifyContent="space-between" p={2}>
@@ -201,41 +274,7 @@ function CaseApprovals() {
         )}
       </Card>
 
-      {/* Unassigned */}
-      <Card sx={{ mt: 4 }}>
-        <Stack direction="row" justifyContent="space-between" p={2}>
-          <CardHeader
-            title={
-              unassignedTab === 0
-                ? t('unassigned_cases')
-          : t('unassigned_consultations')
-            }
-          />
-          <Tabs
-            value={unassignedTab}
-            onChange={(_, v) => setUnassignedTab(v)}
-          >
-            <Tab label={t('cases')} />
-      <Tab label={t('consultations')} />
-          </Tabs>
-        </Stack>
-        <Divider />
 
-        {(unassignedCases.length === 0 &&
-          unassignedConsultations.length === 0) ? (
-          <Box p={5} display="flex" justifyContent="center">
-            <NoDataFound />
-          </Box>
-        ) : (
-          <Tables
-            columns={unassignedTab === 0 ? caseColumns : consultationColumns}
-            data={unassignedTab === 0
-              ? unassignedCases
-              : unassignedConsultations}
-            isShow={false} page={0} limit={0} total={0} onPageChange={() => { }}
-            onLimitChange={() => { }} />
-        )}
-      </Card>
     </>
   );
 }
