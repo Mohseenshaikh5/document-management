@@ -203,17 +203,6 @@ const LoginAuth = () => {
               {isLoading ? `${t("Sign_in")}...` : t("Sign_in")}
             </PageButton>
           </form>
-          <Box mt={2}
-            textAlign={{ xs: "center", sm: "center" }}
-
-          >
-            <PageTypography variant="h5">
-              {t("creatAccount")}
-              <Link
-                href="/account/signUp" underline="always"
-                sx={{ color: theme.palette.primary.main }}>{t("Sign_up")}</Link>
-            </PageTypography>
-          </Box>
         </Card>
       </Box>
     </>
