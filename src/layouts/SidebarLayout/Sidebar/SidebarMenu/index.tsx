@@ -394,7 +394,18 @@ const roles: string[] = JSON.parse(
                   {t("Admin Staff")}
                 </Button>
               </ListItem>
+              <ListItem component="div">
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/Page/client"
+                >
+                  {t("Client")}
+                </Button>
+              </ListItem>
             </List>
+            
               )
             }
           
