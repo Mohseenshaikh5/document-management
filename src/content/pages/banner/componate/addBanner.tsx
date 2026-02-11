@@ -126,10 +126,10 @@ const AddBannerDialog = ({ open, onClose, EditeData }: AddBannerDialogProps) => 
                     body: formData,
                 }).unwrap();
 
-                showToast("success", res?.data?.message || "Banner updated");
+                showToast("success", res?.message || "Banner updated");
             } else {
                 const res = await createBanner(formData).unwrap();
-                showToast("success", res?.data?.message || "Banner created");
+                showToast("success", res?.message || "Banner created");
             }
             setLoading(false)
             handleClose();

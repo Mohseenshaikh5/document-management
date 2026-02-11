@@ -320,7 +320,7 @@
   "No_Documents_Found":"لم يتم العثور على مستندات",
    "Admin Staff": "الموظفون الإداريون",
     "Add Staff": "إضافة موظف",
-  "Delete Staff?": "هل تريد حذف الموظف؟",
+  "Delete_Staff": "هل تريد حذف الموظف؟",
   "ID Type": "نوع الهوية",
   "dob": "تاريخ الميلاد",
   "National ID": "الهوية الوطنية",
@@ -358,6 +358,30 @@
   "Client": "العملاء",
   "Search": "البحث"
   
+  
+  "staffDetails": "تفاصيل الموظف",
+  "active": "نشط",
+  "inactive": "غير نشط",
+
+  "firstName": "الاسم الأول",
+  "lastName": "اسم العائلة",
+  "email": "البريد الإلكتروني",
+  "mobile": "رقم الجوال",
+  "dateOfBirth": "تاريخ الميلاد",
+  "gender": "الجنس",
+  "idType": "نوع الهوية",
+  "idNumber": "رقم الهوية",
+
+  "male": "ذكر",
+  "female": "أنثى",
+  "nationalId": "الهوية الوطنية",
+  "iqama": "الإقامة",
+
+  "loading": "جارٍ التحميل...",
+  "failedToLoadStaff": "فشل في تحميل بيانات الموظف",
+  "Edit_Staff":"تحرير الموظفين"
+
+
 }
 
 

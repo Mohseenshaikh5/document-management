@@ -16,6 +16,7 @@ import CaseDocuments from
   "src/content/pages/Cases/Documents";
 import AdminStaff from 'src/content/pages/adminstaff';
 import Clients from 'src/content/pages/client';
+import StaffDetailsCard from 'src/content/pages/adminstaff/components/datils';
 
 
 const Loader = (Component) => (props) =>
@@ -260,6 +261,9 @@ const routes: RouteObject[] = [
 {
         path: 'client',
         element: <Clients/>
+  {
+        path: 'staff-datail/:id',
+        element: <StaffDetailsCard/>
 }
 
 

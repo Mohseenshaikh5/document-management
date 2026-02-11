@@ -326,7 +326,7 @@
   "No_specializations_found":"No specializations found.",
   "Admin Staff": "Admin Staff",
   "Add Staff": "Add Staff",
-  "Delete Staff?": "Delete Staff?",
+  "Delete_Staff": "Delete Staff?",
   "Email": "Email",
   "Mobile": "Mobile",
   "ID Type": "ID Type",
@@ -367,6 +367,27 @@
   "DeleteConfirm": "Are you sure you want to delete?",
   "Client": "Client"
  
+    "staffDetails": "Staff Details",
+  "active": "Active",
+  "inactive": "Inactive",
+
+  "firstName": "First Name",
+  "lastName": "Last Name",
+  "email": "Email",
+  "mobile": "Mobile",
+  "dateOfBirth": "Date of Birth",
+  "gender": "Gender",
+  "idType": "ID Type",
+  "idNumber": "ID Number",
+
+  "male": "Male",
+  "female": "Female",
+  "nationalId": "National ID",
+  "iqama": "Iqama",
+
+  "loading": "Loading...",
+  "failedToLoadStaff": "Failed to load staff details",
+  "Edit_Staff":"Edit Staff"
 }
 
 

@@ -1,4 +1,4 @@
-import { Grid, Container } from "@mui/material";
+import { Grid, Container, Box } from "@mui/material";
 import React, { useState, useMemo } from "react";
 import BannerCard from "./componate";
 import PageTitleWrapper from "src/components/PageTitleWrapper";
@@ -42,13 +42,13 @@ const BannerPage = () => {
     );
   }, [banners, page]);
 
-    const hanleEditBanner = (item) => {
+  const hanleEditBanner = (item) => {
     console.log("Edit Banner item", item);
     setEditBanner(item);
     setOpenModel(true);
   }
 
-    const handleOpenModel = (item) => {
+  const handleOpenModel = (item) => {
     console.log("Banner item", item);
     setSelectedBanner(item);
     setOpenDeleteModel(true);
@@ -57,19 +57,16 @@ const BannerPage = () => {
   const handleDelete = async () => {
     try {
       const res = await deleteBanner(selectedBanner.id).unwrap();
-     showToast("success", res?.message || t("Banner deleted successfully"));
+      showToast("success", res?.message || t("Banner deleted successfully"));
       setOpenDeleteModel(false);
       setPage(1); // reset page after delete
     } catch (err: any) {
-     showToast("error", err?.message || t("Delete failed"));
+      showToast("error", err?.message || t("Delete failed"));
     }
   };
 
   if (isLoading) return <Loader />;
 
-  if(banners.length===0){
-return <NoDataFound/>
-  }
 
   return (
     <>
@@ -86,22 +83,28 @@ return <NoDataFound/>
       </PageTitleWrapper>
 
       <Container maxWidth="xl" sx={{ mt: 4, mb: 5 }}>
-        <Grid container spacing={3}>
-          {paginatedBanners.map((banner: any) => (
-            <Grid item xs={12} md={4} key={banner.id}>
-            <BannerCard
-                image={banner.image_url?banner.image_url:addBanner}
-                title={banner.title}
-                status={"ACTIVE"}
-                
-                link={banner?.link}
-                openEditeModel={() => hanleEditBanner(banner)}
-                openModel={() => handleOpenModel(banner)}
-                id={banner.id}
-              />
-            </Grid>
-          ))}
-        </Grid>
+        {paginatedBanners.length === 0 ? (
+          <Box p={5} display="flex" justifyContent="center">
+            <NoDataFound />
+          </Box>
+        ) : (
+          <Grid container spacing={3}>
+            {paginatedBanners.map((banner: any) => (
+              <Grid item xs={12} md={4} key={banner.id}>
+                <BannerCard
+                  image={banner.image_url ? banner.image_url : addBanner}
+                  title={banner.title}
+                  status="ACTIVE"
+                  link={banner?.link}
+                  openEditeModel={() => hanleEditBanner(banner)}
+                  openModel={() => handleOpenModel(banner)}
+                  id={banner.id}
+                />
+              </Grid>
+            ))}
+          </Grid>
+        )}
+
 
         {/* CLIENT-SIDE PAGINATION */}
         <Paginations

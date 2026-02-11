@@ -40,6 +40,7 @@ import { showToast } from '../../../utils/toastfy';
 import FormInputPage from 'src/components/FormFields/PageInput';
 import { getCaseStatusColor, statusColorMap } from 'src/utils/help';
 import CommonDialog from 'src/utils/commenModel';
+import PageButton from '@components/PageButton';
 
 const status = [
   { label: 'Draft', value: 'Draft' },
@@ -364,6 +365,8 @@ const Cases = () => {
                   onChange={setTypeValue}
                   options={Types}
                 />
+
+              
 
 
               </Stack>
