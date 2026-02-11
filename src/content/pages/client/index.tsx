@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Box,
   Card,
@@ -18,9 +18,14 @@ import NoDataFound from '../../../components/NoDataFound';
 import CommonDialog from '../../../utils/commenModel';
 import { useTranslation } from 'react-i18next';
 import FormInputPage from 'src/components/FormFields/PageInput';
+import DeleteAccount from '../auth/deleteAccount';
+import { useGetClientListQuery, } from 'src/reduxServer/services/client';
+import Loader from 'src/components/Loader';
+import { useNavigate } from 'react-router-dom';
 
 const Clients = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate()
 
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
@@ -32,6 +37,12 @@ const Clients = () => {
   const [search, setSearch] = useState('');
   const [searchType, setSearchType] = useState('all');
   const [statusValue, setStatusValue] = useState('');
+
+  const { data, isLoading } = useGetClientListQuery({
+  search: search,
+  search_by: searchType,
+});
+
 
   const [clients, setClients] = useState([
     {
@@ -58,31 +69,25 @@ const Clients = () => {
   ]);
 
   /* 🔍 FILTER LOGIC */
-  const filteredClients = useMemo(() => {
-    const searchValue = search.toLowerCase();
+const filteredClients = useMemo(() => {
+  if (!data?.results) return [];
 
-    return clients.filter((c) => {
-      let matchesSearch = true;
+  return data.results.map((item) => ({
+    id: item.id,
+    name: `${item.first_name} ${item.last_name}`,
+    email: item.email,
+    mobile: item.mobile,
+    gender: item.gender === "M" ? "Male" : "Female",
+    status: item.is_active === true ? "Active" : "Inactive",
+  }));
+ 
+}, [data,searchType]);
 
-      if (searchValue) {
-        if (searchType === 'name') {
-          matchesSearch = c.name.toLowerCase().includes(searchValue);
-        } else if (searchType === 'email') {
-          matchesSearch = c.email.toLowerCase().includes(searchValue);
-        } else if (searchType === 'mobile') {
-          matchesSearch = c.mobile.includes(searchValue);
-        } else {
-          matchesSearch =
-            c.name.toLowerCase().includes(searchValue) ||
-            c.email.toLowerCase().includes(searchValue) ||
-            c.mobile.includes(searchValue);
-        }
-      }
-
-      const matchesStatus = statusValue ? c.status === statusValue : true;
-      return matchesSearch && matchesStatus;
-    });
-  }, [clients, search, searchType, statusValue]);
+useEffect(()=>{
+ if(searchType === 'all'){
+    setSearch('')
+  }
+},[searchType])
 
   const totalCount = filteredClients.length;
 
@@ -98,8 +103,24 @@ const Clients = () => {
     setOpenDelete(false);
   };
 
+ const handleClientDetails = (item) =>{
+navigate(`/Page/client-datail/${item?.id}`)
+ }
+  
   const columns = [
-    { key: 'name', label: t('Name') },
+    { key: 'name', label: t('Name'),
+          render: (row: any) => (
+              <span
+                style={{
+                  color: '#1976d2',
+                  cursor: 'pointer'
+                }}
+                onClick={() => handleClientDetails(row)}
+              >
+                {row.name}
+              </span>
+            )
+     },
     { key: 'email', label: t('Email') },
     { key: 'mobile', label: t('MobileNumber') },
     {
@@ -107,24 +128,35 @@ const Clients = () => {
       label: t('Status'),
       render: (row: any) => (
         <Chip
-          label={row.status === 'active' ? t('Active') : t('Deactive')}
-          color={row.status === 'active' ? 'success' : 'error'}
+          label={row.status === 'Active' ? t('Active') : t('Deactive')}
+          color={row.status === 'Active' ? 'success' : 'error'}
           size="small"
         />
       )
     },
-    {
-      key: 'action',
-      label: t('Actions'),
-      render: (row: any) => (
-        <Tooltip title={t('Delete')}>
-          <IconButton color="error" onClick={() => handleDeleteClick(row)}>
-            <DeleteIcon />
-          </IconButton>
-        </Tooltip>
-      )
-    }
+    // {
+    //   key: 'action',
+    //   label: t('Actions'),
+    //   render: (row: any) => (
+    //     <Tooltip title={t('Delete')}>
+    //       <IconButton color="error" onClick={() => handleDeleteClick(row)}>
+    //         <DeleteIcon />
+    //       </IconButton>
+    //     </Tooltip>
+    //   )
+    // }
   ];
+
+  const selectValues = [
+                      { label: t('All'), value: 'all' },
+                      { label: t('Name'), value: 'name' },
+                      { label: t('Email'), value: 'email' },
+                      { label: t('MobileNumber'), value: 'mobile' }
+                    ]
+
+                    if(!data?.results){
+                      return <Loader/>
+                    }
 
   return (
     <>
@@ -142,12 +174,7 @@ const Clients = () => {
                     select
                     value={searchType}
                     onChange={setSearchType}
-                    options={[
-                      { label: t('All'), value: 'all' },
-                      { label: t('Name'), value: 'name' },
-                      { label: t('Email'), value: 'email' },
-                      { label: t('MobileNumber'), value: 'mobile' }
-                    ]}
+                    options={selectValues}
                   />
                 </Box>
 
@@ -195,6 +222,7 @@ const Clients = () => {
         cancelText={t('Cancel')}
         loading={loading}
       />
+      {/* <DeleteAccount/> */}
     </>
   );
 };

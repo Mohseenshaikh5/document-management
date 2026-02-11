@@ -365,7 +365,7 @@
   "MobileNumber": "Mobile Number",
   "Deactive": "Deactive",
   "DeleteConfirm": "Are you sure you want to delete?",
-  "Client": "Client"
+  "Client": "Client",
  
     "staffDetails": "Staff Details",
   "active": "Active",
@@ -387,7 +387,8 @@
 
   "loading": "Loading...",
   "failedToLoadStaff": "Failed to load staff details",
-  "Edit_Staff":"Edit Staff"
+  "Edit_Staff":"Edit Staff",
+  "client_details":"CLIENT DETAILS"
 }
 
 

@@ -19,15 +19,9 @@ function DashboardCrypto() {
   const caseData = data?.counts?.cases || {};
   const consultationData = data?.counts?.consultations || {};
   const overallData = data?.overall || {};
-  const casesList = data?.recent?.cases || [];
-  const consultationsList = data?.recent?.consultations || [];
+
 
   const caseStatCards = [
-    {
-      label: t("Total"),
-      value: caseData?.total ?? 0,
-      color: "#000",
-    },
     {
       label: t("Draft"),
       value: caseData?.by_status?.draft ?? 0,
@@ -52,11 +46,6 @@ function DashboardCrypto() {
 
 
   const consoltationStatCards = [
-    {
-      label: t("Total"),
-      value: consultationData?.total ?? 0,
-      color: "#000",
-    },
     {
       label: t("Pending"),
       value: consultationData?.by_status?.pending ?? 0,

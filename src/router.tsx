@@ -17,6 +17,8 @@ import CaseDocuments from
 import AdminStaff from 'src/content/pages/adminstaff';
 import Clients from 'src/content/pages/client';
 import StaffDetailsCard from 'src/content/pages/adminstaff/components/datils';
+import ClientDetails from 'src/content/pages/client/clientDetails';
+import DeleteAccount from 'src/content/pages/auth/deleteAccount';
 
 
 const Loader = (Component) => (props) =>
@@ -103,6 +105,10 @@ const routes: RouteObject[] = [
       {
         path: 'resetPassword',
         element: <ResetPassword />
+      },
+            {
+        path: 'delete-account',
+        element: <DeleteAccount />
       }
     ]
   },
@@ -261,6 +267,12 @@ const routes: RouteObject[] = [
 {
         path: 'client',
         element: <Clients/>
+},
+  {
+        path: 'client-datail/:id',
+        element: <ClientDetails/>
+},
+
   {
         path: 'staff-datail/:id',
         element: <StaffDetailsCard/>

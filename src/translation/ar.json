@@ -356,7 +356,7 @@
   "Deactive": "غير نشط",
   "DeleteConfirm": "هل أنت متأكد من الحذف؟",
   "Client": "العملاء",
-  "Search": "البحث"
+  "Search": "البحث",
   
   
   "staffDetails": "تفاصيل الموظف",
@@ -379,7 +379,9 @@
 
   "loading": "جارٍ التحميل...",
   "failedToLoadStaff": "فشل في تحميل بيانات الموظف",
-  "Edit_Staff":"تحرير الموظفين"
+  "Edit_Staff":"تحرير الموظفين",
+
+  "client_details":"تفاصيل العميل"
 
 
 }
