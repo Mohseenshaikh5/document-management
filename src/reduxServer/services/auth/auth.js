@@ -16,13 +16,6 @@ export const loginAuth = createApi({
       }),
       invalidatesTags: ['Auth']
     }),
-    signUp: builder.mutation({
-      query: (bodyData) => ({
-        url: apiUrl.signUp,
-        method: "POST",
-        body: bodyData,
-      }),
-    }),
 
     sendResetEmail: builder.mutation({
       query: (body) => ({

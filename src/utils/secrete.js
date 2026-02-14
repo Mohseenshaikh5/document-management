@@ -1,8 +1,8 @@
 import { decode as base64Decode } from "base-64";
 import CryptoJS from "crypto-js";
 
-const secureKey = "TEVHQUxfQURWSUNFX1NZUw==";
-const secureIv = "TEVHQUxfQURWSUNFX1NZUw==";
+const secureKey = 'TEVHQUxfQURWSUNFX1NZUw==';
+const secureIv = 'U1lTX0xFR0FMX0FEVklDRQ==';
 
 export const encryptText = (text) => {
   const decodedKey = base64Decode(secureKey);

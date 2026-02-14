@@ -5,15 +5,24 @@ const baseUrl = "https://api.oonksa.com/";
 
 const apiUrl = {
   baseUrl: `${baseUrl}`,
-  login: `${baseUrl}auth/sign-in/`,
-  signUp:`${baseUrl}auth/sign-up/`,
+  login: `${baseUrl}auth/secure/sign-in/`,
+  sendResetEmail: `${baseUrl}auth/reset-send-email/`,
+  verifyOtp: `${baseUrl}auth/verify-email-otp/`,
+  resetPassword: `${baseUrl}auth/reset-password-email/`,
+
+  // login: 'auth/secure/sign-in/',
+  // sendEmail: 'auth/secure/reset-send-email/',
+  // verifyOTP: 'auth/secure/verify-email-otp/',
+  // resetPassword: 'auth/secure/reset-password/',
+  // checkEmail: 'auth/secure/check-email/',
+  // checkMobile: 'auth/secure/check-mobile/',
+
+
   faqUrl:`${baseUrl}core/faqs/`,
   specializations:`${baseUrl}core/specializations/`,
   consultations:`${baseUrl}workflow/consultations/`,
   
-  sendResetEmail: `${baseUrl}auth/reset-send-email/`,
-  verifyOtp: `${baseUrl}auth/verify-email-otp/`,
-  resetPassword: `${baseUrl}auth/reset-password-email/`,
+
   imgUrl:`${baseUrl}accounts`,
 
   // user Account
