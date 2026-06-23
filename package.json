@@ -1,11 +1,13 @@
 {
   "name": "tokyo-free-white-react-admin-dashboard",
   "version": "2.0.0",
+  "main": "electron/main.js",
   "title": "Tokyo Free White React Typescript Admin Dashboard",
   "description": "This free and open source admin dashboard template is built for React and it’s bootstrapped from Facebook’s create-react-app. All NPM dependencies are up to date and it contains multiple fully customized components based on the popular frontend components framework, Material-UI.",
   "author": {
     "name": "BloomUI.com",
     "url": "https://bloomui.com"
+    
   },
   "dependencies": {
     "@emotion/react": "11.9.0",
@@ -53,7 +55,8 @@
     "eject": "react-scripts eject",
     "lint": "eslint .",
     "lint:fix": "eslint --fix",
-    "format": "prettier --write \"./**/*.{ts,tsx,js,jsx,json}\" --config ./.prettierrc"
+    "format": "prettier --write \"./**/*.{ts,tsx,js,jsx,json}\" --config ./.prettierrc",
+    "electron": "electron ."
   },
   "browserslist": {
     "production": [
@@ -72,6 +75,7 @@
     "@types/node": "^24.10.1",
     "@types/react": "^17.0.90",
     "@types/react-dom": "^17.0.26",
+    "electron": "^39.8.10",
     "eslint-config-airbnb-typescript": "17.0.0",
     "eslint-config-prettier": "8.5.0",
     "eslint-plugin-import": "2.26.0",

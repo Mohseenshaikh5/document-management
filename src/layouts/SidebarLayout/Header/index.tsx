@@ -97,7 +97,7 @@ const lang = useSelector((state:RootState) => state.language.lang);
         spacing={2}
       >
         {/* <HeaderMenu /> */}
-          <Box sx={{ display: "flex", gap: "10px" }}>
+          {/* <Box sx={{ display: "flex", gap: "10px" }}>
       <Button 
        onClick={() => changeLang("en")}
         disabled={lang === "en"}
@@ -106,13 +106,13 @@ const lang = useSelector((state:RootState) => state.language.lang);
       onClick={() => changeLang("ar")}
         disabled={lang === "ar"}
       >العربية</Button>
-    </Box>
+    </Box> */}
         
       </Stack>
       <Box display="flex" alignItems="center">
-        <IconButton color="primary" onClick={handleThemeToggle}>
+        {/* <IconButton color="primary" onClick={handleThemeToggle}>
           {mode === "light" ? <Brightness4Icon /> : <LightModeIcon />}
-        </IconButton>
+        </IconButton> */}
         {/* <HeaderButtons /> */}
         <HeaderUserbox />
         <Box

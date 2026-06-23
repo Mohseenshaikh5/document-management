@@ -19,7 +19,7 @@ import Clients from 'src/content/pages/client';
 import StaffDetailsCard from 'src/content/pages/adminstaff/components/datils';
 import ClientDetails from 'src/content/pages/client/clientDetails';
 import DeleteAccount from 'src/content/pages/auth/deleteAccount';
-
+import {DocumentDetailsScreeen} from 'src/content/pages/Cases/documentDetails'
 
 const Loader = (Component) => (props) =>
   (
@@ -267,6 +267,10 @@ const routes: RouteObject[] = [
 {
         path: 'client',
         element: <Clients/>
+},
+{
+        path: 'Details',
+        element: <DocumentDetailsScreeen/>
 },
   {
         path: 'client-datail/:id',

@@ -10,9 +10,9 @@ import {
   styled  
 } from '@mui/material';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
-import PeopleTwoToneIcon from '@mui/icons-material/PeopleTwoTone';
-import GavelTwoToneIcon from '@mui/icons-material/GavelTwoTone';
-import WorkTwoToneIcon from '@mui/icons-material/WorkTwoTone';
+import FolderTwoToneIcon from '@mui/icons-material/FolderTwoTone';
+import DescriptionTwoToneIcon from '@mui/icons-material/DescriptionTwoTone';
+import CloudUploadTwoToneIcon from '@mui/icons-material/CloudUploadTwoTone'
 import AssignmentIndTwoToneIcon from '@mui/icons-material/AssignmentIndTwoTone';
 import { useTranslation } from "react-i18next";
 
@@ -46,27 +46,26 @@ const AvatarWrapper = styled(Avatar)(
 
 function LegalStats( {data}:any) {
   const { t } = useTranslation();
-  const stats = [
-    {
-      title: t('Lawyers'),
-      value: data?.total_lawyers,
-      icon: <GavelTwoToneIcon color="warning" />,
-      label: t('Professionals')
-    },
-    {
-      title: t('Cases'),
-      value: data?.total_cases,
-      icon: <WorkTwoToneIcon color="success" />,
-      label: t('Legal Matters')
-    },
-    {
-      title: t('Consultations'),
-      value: data?.total_consultations,
-      icon: <AssignmentIndTwoToneIcon color="info" />,
-      label: t('Appointments')
-    }
-  ];
-
+ const stats = [
+  {
+    title: t('Total Documents'),
+    value: data?.totalDocuments || 2450,
+    icon: <DescriptionTwoToneIcon color="primary" />,
+    label: t('Files')
+  },
+  {
+    title: t('Total Folders'),
+    value: data?.totalFolders || 125,
+    icon: <FolderTwoToneIcon color="warning" />,
+    label: t('Categories')
+  },
+  {
+    title: t('Recent Uploads'),
+    value: data?.recentUploads || 48,
+    icon: <CloudUploadTwoToneIcon color="success" />,
+    label: t('Last 7 Days')
+  }
+];
   return (
     <>
       <Grid container spacing={3} mt={1}>

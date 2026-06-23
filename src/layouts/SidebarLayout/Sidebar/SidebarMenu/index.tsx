@@ -295,7 +295,7 @@ const roles: string[] = JSON.parse(
                 </Button>
               </ListItem>
             </List>
-            <List component="div">
+            {/* <List component="div">
               <ListItem component="div">
                 <Button
                   disableRipple
@@ -306,8 +306,8 @@ const roles: string[] = JSON.parse(
                   {t("FAQ")}
                 </Button>
               </ListItem>
-            </List>
-            <List component="div">
+            </List> */}
+            {/* <List component="div">
               <ListItem component="div">
                 <Button
                   disableRipple
@@ -318,8 +318,8 @@ const roles: string[] = JSON.parse(
                   {t("Specializations")}
                 </Button>
               </ListItem>
-            </List>
-            <List component="div">
+            </List> */}
+            {/* <List component="div">
               <ListItem component="div">
                 <Button
                   disableRipple
@@ -330,7 +330,7 @@ const roles: string[] = JSON.parse(
                   {t("Consultations")}
                 </Button>
               </ListItem>
-              </List>
+              </List> */}
               <List>
               <ListItem component="div">
                 <Button
@@ -339,12 +339,12 @@ const roles: string[] = JSON.parse(
                   onClick={closeSidebar}
                   to="/Page/cases"
                 >
-                  {t("Cases")}
+                  {"Documents"}
                 </Button>
               </ListItem>
               </List>
               <List>
-              <ListItem component="div">
+              {/* <ListItem component="div">
                 <Button
                   disableRipple
                   component={RouterLink}
@@ -354,9 +354,9 @@ const roles: string[] = JSON.parse(
                   {t("Lawyers")}
 
                 </Button>
-              </ListItem>
+              </ListItem> */}
               </List>
-              <List>
+              {/* <List>
               <ListItem component="div">
                 <Button
                   disableRipple
@@ -367,8 +367,8 @@ const roles: string[] = JSON.parse(
                   {t("Banners")}
                 </Button>
               </ListItem>
-              </List>
-              <List>
+              </List> */}
+              {/* <List>
               <ListItem component="div">
                 <Button
                   disableRipple
@@ -379,7 +379,7 @@ const roles: string[] = JSON.parse(
                   {t("Notifications")}
                 </Button>
               </ListItem>
-            </List>
+            </List> */}
             {
               roles.includes("Admin") && (
                   <List>

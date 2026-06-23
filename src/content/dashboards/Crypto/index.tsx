@@ -104,13 +104,13 @@ function DashboardCrypto() {
           <Grid item xs={12}>
             <Wallets data={overallData} />
           </Grid>
-          <Grid item xs={12}>
+          {/* <Grid item xs={12}>
             <AccountBalance caseData={caseStatCards} consultationData={consoltationStatCards} />
-          </Grid>
+          </Grid> */}
 
-          <Grid item xs={12}>
+          {/* <Grid item xs={12}>
             <AccountSecurity />
-          </Grid>
+          </Grid> */}
         </Grid>
       </Container>
       <Footer />

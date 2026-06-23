@@ -18,12 +18,16 @@ function App() {
 
   return (
     <>
+    <div style={{backgroundColor:'#F8FAFC'}}>
+
+    
     <ThemeProvider>
       <LocalizationProvider dateAdapter={AdapterDateFns}>
         <CssBaseline />
         {content}
       </LocalizationProvider>
     </ThemeProvider>
+    </div>
     <ToastContainer
       position="top-right"
       autoClose={5000}

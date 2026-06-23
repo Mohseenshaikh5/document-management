@@ -126,7 +126,7 @@ function Logo() {
   }}
 >
   {/* Logo */}
-  <Avatar
+  {/* <Avatar
     src={AligalLogo}
     alt="App Logo"
     sx={{
@@ -134,7 +134,7 @@ function Logo() {
       height: 40,
 
     }}
-  />
+  /> */}
 
   {/* Heading */}
   <PageTypography
@@ -143,7 +143,8 @@ function Logo() {
     sx={{ whiteSpace: "nowrap",color:"#ffff" }}
   >
    
-   {t("logo_heading")}
+   {/* {t("logo_heading")} */}
+   Document Management 
   </PageTypography>
 </Box>
 
